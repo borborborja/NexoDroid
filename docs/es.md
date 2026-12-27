@@ -14,7 +14,7 @@ Busca, instala y actualiza apps de F-Droid en tu reloj Wear OS o en Android TV. 
 
 ## Qué instalar
 
-Empieza por [**NexoDroid-0.1.4-phone.apk**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.4/NexoDroid-0.1.4-phone.apk) en un móvil con Android 8 o posterior. El paquete lleva dentro las versiones de Wear OS y Android TV. Puedes [compilarlo](build.md) usando el código del repositorio. Los APK independientes del reloj y la tele sirven para instalaciones manuales.
+Empieza por [**NexoDroid-0.1.5-phone.apk**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.5/NexoDroid-0.1.5-phone.apk) en un móvil con Android 8 o posterior. El paquete lleva dentro las versiones de Wear OS y Android TV. Puedes [compilarlo](build.md) usando el código del repositorio. Los APK independientes del reloj y la tele sirven para instalaciones manuales.
 
 El reloj necesita Android API 28 o posterior y la tele Android TV o Google TV con API 26 o posterior. La instalación guiada depende de las opciones de depuración del fabricante. Para instalar otras apps, el dispositivo necesita un instalador de paquetes accesible.
 
@@ -89,7 +89,7 @@ Cada teléfono tiene su propia autorización. Para retirar el acceso a uno, sele
 
 ### Si has instalado la versión de móvil en el reloj
 
-**¿Sigues en NexoDroid 0.1.4?** Para Haul, selecciona el reloj y envía el [APK de Wear OS 1.15.0 de Borja · Apps](https://borborborja.github.io/fdroid/repo/com.bor_devs.shoplist_11500_wear.apk) desde **Mis apps → Elegir un APK**. Comprueba los 2,2 MB. Para detectar la edición instalada, usa la [compilación 0.1.5](build.md#reproduce-a-published-release).
+**¿Sigues en NexoDroid 0.1.4?** Para Haul, selecciona el reloj y envía el [APK de Wear OS 1.15.0 de Borja · Apps](https://borborborja.github.io/fdroid/repo/com.bor_devs.shoplist_11500_wear.apk) desde **Mis apps → Elegir un APK**. Comprueba los 2,2 MB. Para detectar la edición instalada, usa [NexoDroid 0.1.5](https://github.com/borborborja/NexoDroid/releases/download/v0.1.5/NexoDroid-0.1.5-phone.apk).
 
 En la 0.1.5, el nombre de arriba indica el destino. La etiqueta **Para Wear OS** identifica el APK del reloj. **Android genérico** significa que podría ser la versión de móvil. Para verla en un repositorio, elige **Todas las apps**.
 

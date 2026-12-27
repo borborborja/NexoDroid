@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Build guide](build.md) · [Privacy](../PRIVACY.md) · [Security](../SECURITY.md)
 
-NexoDroid is an independent F-Droid client. The first public distribution is on [GitHub Releases](https://github.com/borborborja/NexoDroid/releases). The files in this repository are draft packaging materials. They have not been submitted to or approved by the F-Droid project.
+NexoDroid is an independent F-Droid client. The same signed APKs are available on [GitHub Releases](https://github.com/borborborja/NexoDroid/releases) and in [Borja · Apps](https://fdroid.link/#https://borborborja.github.io/fdroid/repo?fingerprint=d4d0019541d8043e98534a6ce28688bc205c8585eeda401dca66aa3de4134d5d), an independent repository. The files in this repository are draft packaging materials. They have not been submitted to or approved by the F-Droid project.
 
 ## What to submit
 

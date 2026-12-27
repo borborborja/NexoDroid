@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.1.5](docs/releases/v0.1.5.md) · Choose the right APK
+## [0.1.5](https://github.com/borborborja/NexoDroid/releases/tag/v0.1.5) · Choose the right APK
 
 - Open repositories with the device filter on and check the selected source for new builds. Keep phone apps available under **All apps**.
 - Label the APK separately from the destination. Warn about possible phone versions in search, local file transfers and installation reviews. Offer a matching build from the same signer for separate review.

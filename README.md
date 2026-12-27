@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/borborborja/NexoDroid/releases/download/v0.1.4/NexoDroid-0.1.4-phone.apk">Download the phone APK · 0.1.4</a></strong> · <a href="https://github.com/borborborja/NexoDroid/releases/latest">All downloads</a> · <a href="docs/build.md#check-a-download">Verify</a><br>
+  <strong><a href="https://github.com/borborborja/NexoDroid/releases/download/v0.1.5/NexoDroid-0.1.5-phone.apk">Download the phone APK · 0.1.5</a></strong> · <a href="https://github.com/borborborja/NexoDroid/releases/latest">All downloads</a> · <a href="docs/build.md#check-a-download">Verify</a><br>
   <a href="https://github.com/borborborja/NexoDroid/actions/workflows/android.yml"><img src="https://github.com/borborborja/NexoDroid/actions/workflows/android.yml/badge.svg?branch=main" alt="Android build status"></a>
 </p>
 
@@ -31,7 +31,7 @@
   </tr>
 </table>
 
-**0.1.4 · Optional repositories.** Start with [the Android phone APK](https://github.com/borborborja/NexoDroid/releases/download/v0.1.4/NexoDroid-0.1.4-phone.apk). It contains the signed watch and TV apps. A build from source also includes both companions. The three apps run without an account, analytics SDK, relay server or cloud pairing service.
+**0.1.5 · Choose the right APK.** Start with [the Android phone APK](https://github.com/borborborja/NexoDroid/releases/download/v0.1.5/NexoDroid-0.1.5-phone.apk). It contains the signed watch and TV apps. A build from source also includes both companions. The three apps run without an account, analytics SDK, relay server or cloud pairing service.
 
 Already using F-WearDroid or an earlier NexoDroid release? Install the new phone APK over it, open **Devices** and use **Update NexoDroid** for each connected watch and TV. [Keep your existing links and repositories](docs/setup.md#upgrading-from-f-weardroid).
 
@@ -48,7 +48,7 @@ Already installed the separate watch or TV APK? Use step 4, including for the fi
 
 **Adding a repository?** Choose the device and open **Repos**. [Alternative repositories](docs/setup.md#alternative-repositories) are off by default. Review a source and its fingerprint before choosing **Enable**. To add your own source, paste the full F-Droid link, including the fingerprint. After saving, use **Explore** on its card. [How to verify and browse a repository](docs/setup.md#add-a-custom-repository).
 
-**Installed the phone version on a watch?** In the [0.1.5 source build](docs/build.md#reproduce-a-published-release), **My apps** can switch to a Wear OS build even when the version numbers match. [Check the APK and fix a wrong installation](docs/setup.md#choosing-the-right-apk).
+**Installed the phone version on a watch?** In [NexoDroid 0.1.5](https://github.com/borborborja/NexoDroid/releases/tag/v0.1.5), **My apps** can switch to a Wear OS build even when the version numbers match. [Check the APK and fix a wrong installation](docs/setup.md#choosing-the-right-apk).
 
 ## One phone, several devices. One TV, several phones.
 
@@ -112,7 +112,7 @@ See the [build guide](docs/build.md), [architecture](docs/architecture.md), [tes
 
 GitHub Actions rebuilds all three release APKs from source and verifies their signatures and exact checksums. The private key stays with the maintainer. See [how to reproduce a release](docs/build.md#reproduce-a-published-release).
 
-NexoDroid uses the F-Droid catalog. NexoDroid itself is distributed on [GitHub Releases](https://github.com/borborborja/NexoDroid/releases). The [draft F-Droid build recipes](docs/fdroid.md) and localized store listings are available for review. The apps have not yet been submitted to the official repository.
+Download the signed APKs from [GitHub Releases](https://github.com/borborborja/NexoDroid/releases) or add [Borja · Apps](https://fdroid.link/#https://borborborja.github.io/fdroid/repo?fingerprint=d4d0019541d8043e98534a6ce28688bc205c8585eeda401dca66aa3de4134d5d) to your F-Droid client. This independent repository lists the phone, Wear OS and Android TV apps separately. The [draft F-Droid build recipes](docs/fdroid.md) and localized store listings are available for review. The apps have not yet been submitted to the official repository.
 
 ## Public domain and attribution
 

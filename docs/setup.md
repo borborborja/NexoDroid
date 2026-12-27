@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Español](es.md) · [Català](ca.md) · [Security](../SECURITY.md)
 
-Start by installing [**NexoDroid for the phone**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.4/NexoDroid-0.1.4-phone.apk). This one APK includes the watch and TV installers. The watch and TV are called receivers below. They keep working independently after setup.
+Start by installing [**NexoDroid for the phone**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.5/NexoDroid-0.1.5-phone.apk). This one APK includes the watch and TV installers. The watch and TV are called receivers below. They keep working independently after setup.
 
 ## Upgrading from F-WearDroid
 
@@ -59,9 +59,9 @@ If wireless installation is unavailable, install the matching standalone APK usi
 
 ```sh
 adb devices
-adb -s SERIAL install -r NexoDroid-0.1.4-wear.apk
+adb -s SERIAL install -r NexoDroid-0.1.5-wear.apk
 # For a TV, use this command instead
-adb -s SERIAL install -r NexoDroid-0.1.4-tv.apk
+adb -s SERIAL install -r NexoDroid-0.1.5-tv.apk
 ```
 
 Open the installed app and use the QR procedure below. A device without a usable system package installer may still browse the catalog but cannot complete normal installs.
@@ -103,7 +103,7 @@ Review the request, enable installation from this source in Android if prompted,
 
 ### Choosing the right APK
 
-**Still on NexoDroid 0.1.4?** For Haul, select your watch and send the [Wear OS 1.15.0 APK from Borja · Apps](https://borborborja.github.io/fdroid/repo/com.bor_devs.shoplist_11500_wear.apk) through **My apps → Choose an APK**. Check the 2.2 MB file size. Use the [0.1.5 build](build.md#reproduce-a-published-release) to detect the installed edition.
+**Still on NexoDroid 0.1.4?** For Haul, select your watch and send the [Wear OS 1.15.0 APK from Borja · Apps](https://borborborja.github.io/fdroid/repo/com.bor_devs.shoplist_11500_wear.apk) through **My apps → Choose an APK**. Check the 2.2 MB file size. Use [NexoDroid 0.1.5](https://github.com/borborborja/NexoDroid/releases/download/v0.1.5/NexoDroid-0.1.5-phone.apk) to detect the installed edition.
 
 In 0.1.5, check the device name at the top and the APK label below the app name. **Made for Wear OS** and **Made for Android TV** refer to the build. **Standard Android** means the APK may be a phone build. The device label comes from declared features. An icon, version number or screenshot alone cannot identify the right file.
 

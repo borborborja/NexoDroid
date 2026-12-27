@@ -22,7 +22,7 @@ Explora F-Droid, instal·la APK i actualitza les aplicacions del rellotge Wear O
 
 ## Comença pel mòbil
 
-Instal·la [**NexoDroid-0.1.4-phone.apk**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.4/NexoDroid-0.1.4-phone.apk) en un telèfon amb Android 8 o posterior. Inclou els dos instal·ladors. També pots [compilar l’aplicació](build.md). El rellotge ha de tenir Android API 28 o superior i el televisor Android TV o Google TV amb API 26 o superior. Les opcions de depuració i l’instal·lador del sistema depenen del fabricant.
+Instal·la [**NexoDroid-0.1.5-phone.apk**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.5/NexoDroid-0.1.5-phone.apk) en un telèfon amb Android 8 o posterior. Inclou els dos instal·ladors. També pots [compilar l’aplicació](build.md). El rellotge ha de tenir Android API 28 o superior i el televisor Android TV o Google TV amb API 26 o superior. Les opcions de depuració i l’instal·lador del sistema depenen del fabricant.
 
 1. Connecta el mòbil i el rellotge o televisor a la mateixa xarxa wifi de confiança. Mantén les pantalles enceses. Toca **Vincula un dispositiu** i tria **Wear OS** o **Android TV**.
 2. Al rellotge, obre **Configuració → Sistema → Informació → Versions** i toca set vegades el número de compilació. Als Galaxy Watch, busca la versió del programari. Al televisor, ves a **Configuració → Sistema → Informació** i prem set vegades la compilació d’Android TV amb el comandament.
@@ -62,7 +62,7 @@ Per treure l’accés d’un mòbil, selecciona’l a **Telèfons vinculats** de
 
 ### Si has instal·lat la versió de mòbil al rellotge
 
-**Encara tens NexoDroid 0.1.4?** Per a Haul, selecciona el rellotge i envia l’[APK de Wear OS 1.15.0 de Borja · Apps](https://borborborja.github.io/fdroid/repo/com.bor_devs.shoplist_11500_wear.apk) des de **Les meves apps → Tria un APK**. Comprova que ocupa 2,2 MB. Per detectar l’edició instal·lada, fes servir la [compilació 0.1.5](build.md#reproduce-a-published-release).
+**Encara tens NexoDroid 0.1.4?** Per a Haul, selecciona el rellotge i envia l’[APK de Wear OS 1.15.0 de Borja · Apps](https://borborborja.github.io/fdroid/repo/com.bor_devs.shoplist_11500_wear.apk) des de **Les meves apps → Tria un APK**. Comprova que ocupa 2,2 MB. Per detectar l’edició instal·lada, fes servir [NexoDroid 0.1.5](https://github.com/borborborja/NexoDroid/releases/download/v0.1.5/NexoDroid-0.1.5-phone.apk).
 
 A la versió 0.1.5, el nom de dalt indica el dispositiu de destinació. L’etiqueta **Per a Wear OS** identifica l’APK del rellotge. Si hi diu **Android genèric**, podria ser la versió de mòbil. Per veure també aquests APK en un repositori, tria **Totes les aplicacions**.
 
