@@ -227,4 +227,14 @@
     <string name="no_repos_note">Включите репозиторий для проверки обновлений.</string>
     <string name="enable">Включить</string>
     <string name="disable">Отключить</string>
+    <string name="warning_ads">Содержит рекламу</string>
+    <string name="warning_weak_signature">Слабый алгоритм подписи</string>
+    <string name="warning_known_risk">Известная уязвимость</string>
+    <string name="warning_no_source">Исходный код больше недоступен</string>
+    <string name="warning_addons">Рекламирует несвободные дополнения</string>
+    <string name="warning_assets">Содержит несвободные ресурсы</string>
+    <string name="warning_dependencies">Требует несвободные приложения</string>
+    <string name="warning_service">Использует или рекомендует несвободный онлайн-сервис</string>
+    <string name="warning_tracking">Отслеживает ваши действия и передаёт данные о них</string>
+    <string name="warning_server">Требуется конкретный сервер</string>
 </resources>

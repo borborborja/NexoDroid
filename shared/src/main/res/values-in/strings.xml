@@ -227,4 +227,14 @@
     <string name="no_repos_note">Aktifkan repositori untuk memeriksa pembaruan.</string>
     <string name="enable">Aktifkan</string>
     <string name="disable">Nonaktifkan</string>
+    <string name="warning_ads">Berisi iklan</string>
+    <string name="warning_weak_signature">Algoritme tanda tangan lemah</string>
+    <string name="warning_known_risk">Celah keamanan yang diketahui</string>
+    <string name="warning_no_source">Kode sumber tidak lagi tersedia</string>
+    <string name="warning_addons">Mempromosikan pengaya berpemilik</string>
+    <string name="warning_assets">Menyertakan aset berlisensi nonbebas</string>
+    <string name="warning_dependencies">Memerlukan aplikasi berpemilik</string>
+    <string name="warning_service">Menggunakan atau menyarankan layanan daring berpemilik</string>
+    <string name="warning_tracking">Melacak dan melaporkan aktivitas Anda</string>
+    <string name="warning_server">Memerlukan server tertentu</string>
 </resources>

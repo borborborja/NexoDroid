@@ -227,4 +227,14 @@
     <string name="no_repos_note">Activa un repositori per cercar actualitzacions.</string>
     <string name="enable">Activa</string>
     <string name="disable">Desactiva</string>
+    <string name="warning_ads">Inclou publicitat</string>
+    <string name="warning_weak_signature">Algoritme de signatura poc segur</string>
+    <string name="warning_known_risk">Vulnerabilitat de seguretat coneguda</string>
+    <string name="warning_no_source">El codi font ja no està disponible</string>
+    <string name="warning_addons">Promou complements privatius</string>
+    <string name="warning_assets">Inclou recursos no lliures</string>
+    <string name="warning_dependencies">Requereix aplicacions privatives</string>
+    <string name="warning_service">Fa servir o recomana un servei en línia privatiu</string>
+    <string name="warning_tracking">Registra i comunica la teva activitat</string>
+    <string name="warning_server">Requereix un servidor concret</string>
 </resources>

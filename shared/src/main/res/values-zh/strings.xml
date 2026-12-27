@@ -227,4 +227,14 @@
     <string name="no_repos_note">请启用软件源以检查更新。</string>
     <string name="enable">启用</string>
     <string name="disable">停用</string>
+    <string name="warning_ads">含广告</string>
+    <string name="warning_weak_signature">签名算法安全性较低</string>
+    <string name="warning_known_risk">存在已知安全漏洞</string>
+    <string name="warning_no_source">源代码已不再公开</string>
+    <string name="warning_addons">推广非自由软件扩展</string>
+    <string name="warning_assets">含非自由授权的资源</string>
+    <string name="warning_dependencies">依赖非自由软件</string>
+    <string name="warning_service">使用或推荐专有在线服务</string>
+    <string name="warning_tracking">跟踪并上报你的活动</string>
+    <string name="warning_server">依赖特定服务器</string>
 </resources>

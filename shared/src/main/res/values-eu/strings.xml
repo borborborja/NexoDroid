@@ -227,4 +227,14 @@
     <string name="no_repos_note">Gaitu biltegi bat eguneratzeak bilatzeko.</string>
     <string name="enable">Gaitu</string>
     <string name="disable">Desgaitu</string>
+    <string name="warning_ads">Iragarkiak ditu</string>
+    <string name="warning_weak_signature">Sinadura-algoritmo ahula</string>
+    <string name="warning_known_risk">Segurtasun-akats ezaguna</string>
+    <string name="warning_no_source">Iturburu-kodea ez dago jada eskuragarri</string>
+    <string name="warning_addons">Gehigarri jabedunak sustatzen ditu</string>
+    <string name="warning_assets">Baliabide ez-libreak ditu</string>
+    <string name="warning_dependencies">Aplikazio jabedunak behar ditu</string>
+    <string name="warning_service">Lineako zerbitzu jabedun bat erabiltzen edo gomendatzen du</string>
+    <string name="warning_tracking">Zure jarduera erregistratu eta jakinarazten du</string>
+    <string name="warning_server">Zerbitzari jakin bat behar du</string>
 </resources>

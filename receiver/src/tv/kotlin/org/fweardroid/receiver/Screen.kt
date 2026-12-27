@@ -58,7 +58,7 @@ import org.fweardroid.shared.R.string as S
     LaunchedEffect(managed) { if (managed == null) { selectedRepo = ""; removingRepo = false } }
     val device by engine.inventory.collectAsStateWithLifecycle()
     val review by engine.review.collectAsStateWithLifecycle()
-    val receipt by engine.receipt.collectAsStateWithLifecycle()
+    val receipt = engine.receipt.collectAsStateWithLifecycle().value.visibleNotice()
     val library by engine.catalog.library.collectAsStateWithLifecycle()
     val loading by engine.progress.collectAsStateWithLifecycle()
     val invitation by engine.window.collectAsStateWithLifecycle()
@@ -157,9 +157,10 @@ import org.fweardroid.shared.R.string as S
             val archive = pending.apk
             Heading(t(S.review))
             Text(archive.app.name, fontSize = 27.sp, color = Lime, fontWeight = FontWeight.SemiBold)
-            Text(archive.app.id + " · " + archive.app.version + " · " + bytes(archive.file.length()))
+            Text(archive.app.id + " · " + archive.versionLabel(device) + " · " + bytes(archive.file.length()))
             Text(pending.repository.ifBlank { t(S.local_apk) } +
                 if (pending.from.isBlank()) "" else " · " + t(S.from_phone, pending.from))
+            if (pending.warnings.isNotEmpty()) Text(warningText(pending.warnings), Modifier.focusable(), color = Mint)
             if (!device.canInstall) Text(t(S.permission_help))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!device.canInstall) TvButton(t(S.grant_settings), Icons.Rounded.Settings, auto = true, click = installAccess)
@@ -313,7 +314,7 @@ import org.fweardroid.shared.R.string as S
                                 item { TvButton(t(S.full_index), Icons.Rounded.CloudDownload) { engine.catalog.complete() } }
                             }
                             items(library.updates) { row ->
-                                TvButton(row.app.name + " · " + row.release.version, Icons.Rounded.Update) { show(row) }
+                                TvButton(row.app.name + " · " + row.versionLabel(), Icons.Rounded.Update) { show(row) }
                             }
                             item { Heading(t(S.installed)) }
                             if (device.installed.isEmpty()) item { SmallText(t(S.no_installed)) }
@@ -413,8 +414,9 @@ import org.fweardroid.shared.R.string as S
                 Icons.Rounded.Download, auto = true) { engine.download(row) }
             if (row.installed != null) TvButton(t(S.open), Icons.Rounded.Apps, auto = !row.hasUpdate) { context.openPackage(row.app.id) }
         }
-        if (receipt?.packageId == row.app.id && receipt.outcome == Outcome.INSTALLED) Text(t(S.success), color = Mint)
-        if (row.release.warnings.isNotEmpty()) SmallText(t(S.warnings) + " · " + row.release.warnings.joinToString())
+        if (receipt?.packageId == row.app.id && receipt.outcome == Outcome.INSTALLED &&
+            row.installed != null && !row.hasUpdate) Text(t(S.success), color = Mint)
+        if (row.release.warnings.isNotEmpty()) SmallText(t(S.warnings) + " · " + warningText(row.release.warnings))
         val shots = row.app.shots(Platform.TV)
         if (shots.isNotEmpty()) LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             items(shots) {

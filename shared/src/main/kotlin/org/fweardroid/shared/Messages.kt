@@ -8,6 +8,25 @@ import org.fweardroid.shared.R.string as S
 
 @Composable fun t(@StringRes res: Int, vararg args: Any) = stringResource(res, *args)
 
+/** Keep unknown anti-feature IDs visible for third-party repositories. */
+@StringRes fun warningLabel(id: String): Int? = when (id) {
+    "Ads" -> S.warning_ads
+    "DisabledAlgorithm" -> S.warning_weak_signature
+    "KnownVuln" -> S.warning_known_risk
+    "NoSourceSince" -> S.warning_no_source
+    "NonFreeAdd" -> S.warning_addons
+    "NonFreeAssets" -> S.warning_assets
+    "NonFreeDep" -> S.warning_dependencies
+    "NonFreeNet" -> S.warning_service
+    "Tracking" -> S.warning_tracking
+    "TetheredNet" -> S.warning_server
+    else -> null
+}
+
+@Composable fun warningText(ids: List<String>) = ids.map { id ->
+    warningLabel(id)?.let { t(it) } ?: id.singleLine(80)
+}.joinToString(" · ")
+
 @StringRes fun Issue.label(): Int = when (this) {
     Issue.CONNECTION -> S.err_connection
     Issue.TIMEOUT -> S.err_timeout

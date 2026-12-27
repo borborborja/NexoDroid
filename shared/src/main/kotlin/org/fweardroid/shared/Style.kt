@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import kotlinx.coroutines.delay
 import org.fweardroid.core.*
 import org.fweardroid.shared.R.string as S
 import java.text.DateFormat
@@ -76,7 +77,33 @@ fun shortDate(value: Long): String = DateFormat.getDateInstance(DateFormat.MEDIU
 fun shortTime(value: Long): String = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(value))
 @Composable fun bytes(value: Long) = Formatter.formatShortFileSize(LocalContext.current, value)
 @Composable fun Transfer.text() = t(stage.label()) + item.takeIf { it.isNotBlank() }?.let { " · $it" }.orEmpty()
-@Composable fun Listing.info() = release.version + "   ·   " + bytes(release.file.bytes)
+
+// Two builds may share a version name. Show the codes when the names would hide an update.
+private fun versionLabel(before: Installed?, name: String, code: Long): String {
+    val next = name.ifBlank { code.toString() }
+    if (before == null || before.code >= code) return next.ltr()
+    val previous = before.version.ifBlank { before.code.toString() }
+    return (if (previous == next) "${before.code} → $code" else "$previous → $next").ltr()
+}
+
+fun Listing.versionLabel() = versionLabel(installed, release.version, release.code)
+fun Archive.versionLabel(device: Device) =
+    versionLabel(device.installed.firstOrNull { it.id == app.id }, app.version, app.code)
+@Composable fun Listing.info() = versionLabel() + "   ·   " + bytes(release.file.bytes)
+
+/** Leave outstanding requests visible. A completed transfer is a temporary notification. */
+@Composable fun Receipt?.visibleNotice(): Receipt? {
+    val event = this ?: return null
+    if (outcome == Outcome.INSTALLING || outcome == Outcome.REVIEW) return event
+    val duration = 10 * 60_000L
+    val left = (duration - (System.currentTimeMillis() - time)).coerceIn(0L, duration)
+    var visible by remember(event) { mutableStateOf(left > 0) }
+    if (visible) LaunchedEffect(event) {
+        delay(left)
+        visible = false
+    }
+    return event.takeIf { visible }
+}
 
 @Composable fun Mark(size: Dp = 38.dp) {
     Icon(painterResource(R.drawable.brand), null, Modifier.size(size).background(Forest, CircleShape), tint = Color.Unspecified)

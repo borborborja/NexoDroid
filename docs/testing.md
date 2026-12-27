@@ -26,7 +26,7 @@ The signed full index used for the starter contained 5,184 package entries and w
 | --- | --- |
 | [Immich Wear](https://f-droid.org/packages/fi.nikosavola.immichwear/) 0.1.6 | Downloaded and installed directly from the Wear OS catalog. |
 | [ClockifyWearOS](https://f-droid.org/packages/fi.nikosavola.clockifywear.fdroid/) 0.1.4 | Selected on a phone, transferred and approved on the watch. |
-| [GlucoWatch](https://f-droid.org/packages/io.github.antonkulaga.glucowatch/) 0.1.42 → 0.1.44 | Installed as a selected APK, then updated through the phone catalog. Android reported the new version and F-WearDroid as installer. |
+| [GlucoWatch](https://f-droid.org/packages/io.github.antonkulaga.glucowatch/) 0.1.42 → 0.1.44 | Sent the earlier APK from a phone, then updated it through the phone catalog. Repeated the upgrade directly on the watch with the phone app in the background. Android reported the new version and F-WearDroid as installer. |
 | [CastBay](https://f-droid.org/packages/com.weenas.castbay/) 1.15.0 | Installed on Android TV using the remote and Android's confirmation UI. |
 
 These observations cover installation and version detection. They do not evaluate the apps' functionality, online services or suitability for any particular purpose.

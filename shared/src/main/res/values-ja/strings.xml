@@ -227,4 +227,14 @@
     <string name="no_repos_note">更新を確認するにはリポジトリを有効にしてください。</string>
     <string name="enable">有効にする</string>
     <string name="disable">無効にする</string>
+    <string name="warning_ads">広告を含みます</string>
+    <string name="warning_weak_signature">安全性の低い署名方式</string>
+    <string name="warning_known_risk">既知の脆弱性があります</string>
+    <string name="warning_no_source">ソースコードは公開を終了しています</string>
+    <string name="warning_addons">非自由なアドオンを推奨します</string>
+    <string name="warning_assets">非自由な素材を含みます</string>
+    <string name="warning_dependencies">非自由なアプリが必要です</string>
+    <string name="warning_service">独自仕様のオンラインサービスを利用または推奨します</string>
+    <string name="warning_tracking">利用状況を追跡して送信します</string>
+    <string name="warning_server">特定のサーバーが必要です</string>
 </resources>

@@ -73,7 +73,7 @@ import org.fweardroid.shared.R.string as S
     val library by engine.catalog.library.collectAsStateWithLifecycle()
     val all by engine.showAll.collectAsStateWithLifecycle()
     val keep by engine.background.collectAsStateWithLifecycle()
-    val receipt by engine.receipt.collectAsStateWithLifecycle()
+    val receipt = engine.receipt.collectAsStateWithLifecycle().value.visibleNotice()
     val toggle = connectionToggle(engine)
     val access = installAccess(engine)
     val showDetail: (Listing) -> Unit = { id = it.app.id; prior = screen; screen = Screen.DETAILS }
@@ -169,9 +169,10 @@ import org.fweardroid.shared.R.string as S
             val apk = pending.apk
             item { Label(t(S.review), primary = true) }
             item { Label(apk.app.name, large = true) }
-            item { Label(apk.app.version + " · " + bytes(apk.file.length())) }
+            item { Label(apk.versionLabel(device) + "\n" + bytes(apk.file.length())) }
             item { Label(pending.repository.ifBlank { t(S.local_apk) }) }
             if (pending.from.isNotBlank()) item { Label(t(S.from_phone, pending.from)) }
+            if (pending.warnings.isNotEmpty()) item { Label(warningText(pending.warnings), primary = true) }
             if (!device.canInstall) {
                 item { Label(t(S.permission_help)) }
                 item { Chip(t(S.grant_settings), Icons.Rounded.Settings, true, onClick = access) }
@@ -261,16 +262,17 @@ import org.fweardroid.shared.R.string as S
                         else {
                             item { AppIcon(row, 43.dp) }
                             item { Label(row.app.name, large = true) }
-                            item { Label(row.info()) }
+                            item { Label(if (row.hasUpdate) row.versionLabel() + "\n" + bytes(row.release.file.bytes) else row.info()) }
                             if (row.support(Platform.WEAR) != Support.NATIVE) item { Label(t(S.untested)) }
                             if (row.installed == null || row.hasUpdate) item {
                                 Chip(t(if (row.hasUpdate) S.update else S.install), Icons.Rounded.FileDownload, true) { engine.download(row) }
                             }
                             if (row.installed != null) item { Chip(t(S.open), Icons.AutoMirrored.Rounded.OpenInNew, true) { context.openPackage(id) } }
-                            if (receipt?.packageId == id && receipt?.outcome == Outcome.INSTALLED) item { Label(t(S.success)) }
+                            if (receipt?.packageId == id && receipt.outcome == Outcome.INSTALLED &&
+                                row.installed != null && !row.hasUpdate) item { Label(t(S.success)) }
                             item { Label(row.app.summary) }
                             item { Label(row.repo.title + " · " + row.app.license, primary = true) }
-                            if (row.release.warnings.isNotEmpty()) item { Label(row.release.warnings.joinToString()) }
+                            if (row.release.warnings.isNotEmpty()) item { Label(warningText(row.release.warnings)) }
                             item { Label(row.app.id) }
                         }
                         item { Chip(t(S.back), Icons.AutoMirrored.Rounded.Undo, onClick = back) }
@@ -376,10 +378,13 @@ import org.fweardroid.shared.R.string as S
 }
 
 @Composable private fun Bubble(icon: ImageVector, label: String, main: Boolean = false, badge: Int = 0, onClick: () -> Unit) {
-    Box(Modifier.size(46.dp).clip(CircleShape).background(if (main) Lime else colors.primaryContainer)
-        .clickable(onClick = onClick), contentAlignment = Alignment.Center) {
-        Icon(icon, label, tint = if (main) Forest else Mint)
-        if (badge > 0) Box(Modifier.size(9.dp).align(Alignment.TopEnd).background(Lime, CircleShape))
+    Box(Modifier.size(46.dp)) {
+        Box(Modifier.matchParentSize().clip(CircleShape).background(if (main) Lime else colors.primaryContainer)
+            .clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+            Icon(icon, if (badge > 0) "$label · $badge" else label, tint = if (main) Forest else Mint)
+        }
+        if (badge > 0) Box(Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 2.dp)
+            .size(10.dp).background(Lime, CircleShape))
     }
 }
 

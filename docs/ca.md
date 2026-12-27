@@ -10,7 +10,13 @@ Explora F-Droid, instal·la APK i actualitza les aplicacions del rellotge Wear O
     <td align="center"><img src="images/tv-ca.png" alt="Catàleg d’aplicacions a Android TV"></td>
   </tr>
   <tr>
-    <td align="center"><img src="images/watch-ca.png" width="38%" alt="Aplicacions al dia al rellotge"></td>
+    <td align="center">
+      <img src="images/update-ca.png" width="29%" alt="El punt verd indica que hi ha una actualització">
+      &nbsp;
+      <img src="images/update-detail-ca.png" width="29%" alt="GlucoWatch es pot actualitzar de la versió 0.1.42 a la 0.1.44">
+      &nbsp;
+      <img src="images/watch-ca.png" width="29%" alt="Aplicacions al dia al rellotge">
+    </td>
   </tr>
 </table>
 
@@ -41,6 +47,7 @@ Per treure l’accés d’un mòbil, selecciona’l a **Telèfons vinculats** de
 - A **Explora**, filtra per repositori o categoria. El catàleg inicial inclou [Immich Wear](https://f-droid.org/packages/fi.nikosavola.immichwear/), [ClockifyWearOS](https://f-droid.org/packages/fi.nikosavola.clockifywear.fdroid/) i [GlucoWatch](https://f-droid.org/packages/io.github.antonkulaga.glucowatch/). Les aplicacions que només mostren captures del rellotge poden necessitar un APK diferent.
 - A **Les meves apps**, sincronitza les dades per veure les actualitzacions disponibles. Tria **Consulta el catàleg complet** per comprovar altres aplicacions instal·lades. La primera baixada de l’índex complet pot ocupar desenes de megabytes. Si el repositori ho permet i la memòria cau es conserva, les properes baixades poden incloure només els canvis signats.
 - Per enviar un fitxer local, tria **Les meves apps → Tria un APK**. També pots triar l’arxiu a Baixades i tocar **Comparteix → F-WearDroid**. Cal un únic APK signat i autònom de fins a 512 MiB. No s’admeten paquets dividits, XAPK ni AAB.
+- Un punt verd al botó d’actualitzacions del rellotge indica que hi ha una versió nova. Comprova les dues versions abans d’actualitzar. Si una baixada del repositori coincideix amb el catàleg del receptor, hi veuràs els avisos sobre publicitat, seguiment o serveis privatius. Un fitxer local pot no tenir avisos.
 - Revisa l’aplicació rebuda i confirma la instal·lació al rellotge o al televisor. Si Android t’ho demana, autoritza F-WearDroid a instal·lar aplicacions desconegudes i torna a la pantalla de revisió.
 - Obre F-WearDroid al receptor per gestionar-lo. **Mantén la connexió** permet que continuï disponible en segon pla. Consumeix més bateria i s’ha de tornar a activar després d’un reinici.
 

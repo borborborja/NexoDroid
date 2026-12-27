@@ -227,4 +227,14 @@
     <string name="no_repos_note">Aktiviere eine Paketquelle, um nach Updates zu suchen.</string>
     <string name="enable">Aktivieren</string>
     <string name="disable">Deaktivieren</string>
+    <string name="warning_ads">Enthält Werbung</string>
+    <string name="warning_weak_signature">Schwacher Signaturalgorithmus</string>
+    <string name="warning_known_risk">Bekannte Sicherheitslücke</string>
+    <string name="warning_no_source">Quellcode nicht mehr verfügbar</string>
+    <string name="warning_addons">Bewirbt proprietäre Erweiterungen</string>
+    <string name="warning_assets">Enthält unfreie Inhalte</string>
+    <string name="warning_dependencies">Benötigt proprietäre Apps</string>
+    <string name="warning_service">Nutzt oder empfiehlt einen proprietären Onlinedienst</string>
+    <string name="warning_tracking">Erfasst und übermittelt deine Aktivitäten</string>
+    <string name="warning_server">Benötigt einen bestimmten Server</string>
 </resources>

@@ -227,4 +227,14 @@
     <string name="no_repos_note">فعّل مستودعًا للبحث عن التحديثات.</string>
     <string name="enable">تفعيل</string>
     <string name="disable">تعطيل</string>
+    <string name="warning_ads">يحتوي على إعلانات</string>
+    <string name="warning_weak_signature">خوارزمية توقيع ضعيفة</string>
+    <string name="warning_known_risk">ثغرة أمنية معروفة</string>
+    <string name="warning_no_source">لم تعد الشفرة المصدرية متاحة</string>
+    <string name="warning_addons">يروّج لإضافات غير حرة</string>
+    <string name="warning_assets">يحتوي على موارد غير حرة</string>
+    <string name="warning_dependencies">يتطلب تطبيقات غير حرة</string>
+    <string name="warning_service">يستخدم خدمة غير حرة عبر الإنترنت أو يوصي بها</string>
+    <string name="warning_tracking">يتتبّع نشاطك ويرسل بيانات عنه</string>
+    <string name="warning_server">يتطلب خادمًا محددًا</string>
 </resources>

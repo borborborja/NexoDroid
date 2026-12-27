@@ -227,4 +227,14 @@
     <string name="no_repos_note">Activa un repositorio para buscar actualizacións.</string>
     <string name="enable">Activar</string>
     <string name="disable">Desactivar</string>
+    <string name="warning_ads">Inclúe publicidade</string>
+    <string name="warning_weak_signature">Algoritmo de sinatura pouco seguro</string>
+    <string name="warning_known_risk">Vulnerabilidade de seguridade coñecida</string>
+    <string name="warning_no_source">O código fonte xa non está dispoñible</string>
+    <string name="warning_addons">Promove complementos privativos</string>
+    <string name="warning_assets">Inclúe recursos non libres</string>
+    <string name="warning_dependencies">Require aplicacións privativas</string>
+    <string name="warning_service">Usa ou recomenda un servizo en liña privativo</string>
+    <string name="warning_tracking">Rexistra e comunica a túa actividade</string>
+    <string name="warning_server">Require un servidor concreto</string>
 </resources>

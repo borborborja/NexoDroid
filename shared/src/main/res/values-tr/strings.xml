@@ -227,4 +227,14 @@
     <string name="no_repos_note">Güncellemeleri denetlemek için bir depoyu etkinleştirin.</string>
     <string name="enable">Etkinleştir</string>
     <string name="disable">Devre dışı bırak</string>
+    <string name="warning_ads">Reklam içerir</string>
+    <string name="warning_weak_signature">Zayıf imza algoritması</string>
+    <string name="warning_known_risk">Bilinen güvenlik açığı</string>
+    <string name="warning_no_source">Kaynak kodu artık erişilebilir değil</string>
+    <string name="warning_addons">Özgür olmayan eklentileri tanıtır</string>
+    <string name="warning_assets">Özgür olmayan içerikler barındırır</string>
+    <string name="warning_dependencies">Özgür olmayan uygulamalar gerektirir</string>
+    <string name="warning_service">Özgür olmayan bir çevrim içi hizmet kullanır veya önerir</string>
+    <string name="warning_tracking">Etkinliğinizi izler ve bildirir</string>
+    <string name="warning_server">Belirli bir sunucu gerektirir</string>
 </resources>

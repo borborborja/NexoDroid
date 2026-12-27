@@ -227,4 +227,14 @@
     <string name="no_repos_note">Enable a repository to check for updates.</string>
     <string name="enable">Enable</string>
     <string name="disable">Disable</string>
+    <string name="warning_ads">Contains ads</string>
+    <string name="warning_weak_signature">Weak signing algorithm</string>
+    <string name="warning_known_risk">Known security vulnerability</string>
+    <string name="warning_no_source">Source code no longer available</string>
+    <string name="warning_addons">Promotes proprietary add-ons</string>
+    <string name="warning_assets">Includes non-free assets</string>
+    <string name="warning_dependencies">Requires proprietary apps</string>
+    <string name="warning_service">Uses or promotes a proprietary online service</string>
+    <string name="warning_tracking">Tracks and reports your activity</string>
+    <string name="warning_server">Requires a specific server</string>
 </resources>

@@ -46,7 +46,7 @@ class BootstrapReceiver : BroadcastReceiver() {
 }
 
 data class Prompt(val request: Approval, val response: CompletableFuture<Boolean>)
-data class Review(val apk: Archive, val from: String, val repository: String = "")
+data class Review(val apk: Archive, val from: String, val repository: String, val warnings: List<String>)
 
 class ReceiverEngine(val app: ReceiverApp) : TargetHost {
     val platform = Platform.entries.single { it.packageId == app.packageName }
@@ -98,7 +98,8 @@ class ReceiverEngine(val app: ReceiverApp) : TargetHost {
                             record(Receipt(apk.app.id, Outcome.REVIEW))
                         }
                         check(receipt.value?.outcome in listOf(Outcome.REVIEW, Outcome.FAILED, Outcome.INSTALLING))
-                        review.value = Review(apk, prefs.getString("from", "").orEmpty(), prefs.getString("repo", "").orEmpty())
+                        review.value = Review(apk, prefs.getString("from", "").orEmpty(), prefs.getString("repo", "").orEmpty(),
+                            prefs.getStringSet("warnings", emptySet()).orEmpty().sorted())
                     }
                 }.onFailure {
                     if (receipt.value?.outcome in listOf(Outcome.REVIEW, Outcome.INSTALLING)) {
@@ -277,22 +278,25 @@ class ReceiverEngine(val app: ReceiverApp) : TargetHost {
         val verified = catalog.library.value.rows.firstOrNull {
             it.repo.key == offer.repoKey && it.app.id == offer.id && it.release.file.hash == offer.hash
         }
-        stage(apk, phone, verified?.repo?.title.orEmpty(), offer.repoKey)
+        stage(apk, phone, verified, offer.repoKey)
     }
 
-    @Synchronized private fun stage(apk: Archive, phone: Controller?, source: String, repoKey: String) {
+    @Synchronized private fun stage(apk: Archive, phone: Controller?, verified: Listing?, repoKey: String) {
         check(review.value == null) { Issue.BUSY.name }
         if (phone != null) check(controller(phone.pin) == phone) { Issue.CERTIFICATE.name }
         if (repoKey.isNotEmpty()) check(config.value.sources.repos.any { it.key == repoKey && it.enabled }) {
             Issue.REPO_CONFLICT.name
         }
         val sender = phone?.name.orEmpty()
+        val source = verified?.repo?.title.orEmpty()
+        val warnings = verified?.release?.warnings.orEmpty().map { it.singleLine(80) }.distinct()
         val next = Receipt(apk.app.id, Outcome.REVIEW)
         Files.move(apk.file.toPath(), staged.toPath(), StandardCopyOption.REPLACE_EXISTING)
         check(prefs.edit().putString("from", sender).putString("repo", source).putString("hash", apk.hash)
-            .putString("receipt", codec.encodeToString(next)).remove("session").commit()) { Issue.NO_SPACE.name }
+            .putStringSet("warnings", warnings.toSet()).putString("receipt", codec.encodeToString(next))
+            .remove("session").commit()) { Issue.NO_SPACE.name }
         receipt.value = next
-        review.value = Review(apk.copy(file = staged), sender, source)
+        review.value = Review(apk.copy(file = staged), sender, source, warnings)
         if (!visible && background.value) runCatching { ConnectionService.notifyReview(app) }
     }
 
@@ -315,7 +319,7 @@ class ReceiverEngine(val app: ReceiverApp) : TargetHost {
                 stop.checkActive()
                 progress.value = Transfer(Stage.VALIDATE)
                 val archive = app.inspectApk(file, app.inventory(platform), row)
-                stage(archive, null, row.repo.title, row.repo.key)
+                stage(archive, null, row, row.repo.key)
             } catch (e: Exception) {
                 error.value = e.issue(Issue.INVALID_APK)
             } finally {

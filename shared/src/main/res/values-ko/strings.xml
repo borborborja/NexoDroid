@@ -227,4 +227,14 @@
     <string name="no_repos_note">업데이트를 확인하려면 저장소를 활성화하세요.</string>
     <string name="enable">사용 설정</string>
     <string name="disable">사용 중지</string>
+    <string name="warning_ads">광고 포함</string>
+    <string name="warning_weak_signature">취약한 서명 알고리즘</string>
+    <string name="warning_known_risk">알려진 보안 취약점</string>
+    <string name="warning_no_source">소스 코드를 더 이상 구할 수 없음</string>
+    <string name="warning_addons">독점 확장 기능 홍보</string>
+    <string name="warning_assets">비자유 라이선스 자료 포함</string>
+    <string name="warning_dependencies">독점 앱 필요</string>
+    <string name="warning_service">독점 온라인 서비스를 사용하거나 추천함</string>
+    <string name="warning_tracking">사용자 활동을 추적하고 전송함</string>
+    <string name="warning_server">특정 서버 필요</string>
 </resources>

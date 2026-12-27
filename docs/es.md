@@ -46,15 +46,17 @@ Cada teléfono tiene su propia autorización. Para retirar el acceso a uno, sele
 - En **Mis apps** verás las instaladas y las actualizaciones compatibles. Sincroniza para comprobar cambios. Usa **Consultar el catálogo completo** para buscar actualizaciones de otras apps instaladas. La primera descarga completa puede ocupar decenas de megabytes. Las siguientes pueden descargar solo los cambios firmados si el repositorio los ofrece y se conserva la caché.
 - En **Repos** añade la URL HTTPS de un repositorio F-Droid v2 o escanea su QR. Contrasta la huella SHA-256 con la publicada por su responsable antes de pulsar **Confiar y añadir**. El orden, las altas y las bajas se aplican al dispositivo seleccionado y se comparten con sus teléfonos. Si alguien ha cambiado la lista, sincroniza y revisa los cambios.
 - Para un archivo local elige **Mis apps → Elegir un APK** o el botón de archivo junto al selector de dispositivo. También puedes seleccionar el archivo en Descargas y tocar **Compartir → F-WearDroid**. Se admite un APK firmado e independiente de hasta 512 MiB. No se admiten conjuntos de APK divididos, XAPK ni AAB. Revisa el destino, la firma y los permisos.
-- Confirma cada solicitud en el reloj o tele y luego en el instalador de Android. Si Android lo pide, permite a F-WearDroid instalar apps desconocidas y vuelve a la revisión. Para desinstalar una app usa los ajustes de Android.
+- Un punto verde sobre el botón de actualizaciones del reloj indica que hay una versión nueva. Comprueba las dos versiones antes de actualizar. Si una descarga del repositorio coincide con el catálogo del receptor, verás sus avisos sobre publicidad, seguimiento o servicios privativos. Un archivo local puede carecer de avisos.
+- Confirma cada solicitud en el reloj o la tele y luego en el instalador de Android. Si Android lo pide, permite a F-WearDroid instalar apps desconocidas y vuelve a la revisión. Para desinstalar una app usa los ajustes de Android.
 
 <table>
   <tr>
-    <td width="28%" rowspan="2"><img src="images/apk-es.png" alt="Destino del APK, huella y permisos en castellano antes del envío"></td>
+    <td width="25%" rowspan="2"><img src="images/update-es.png" alt="El móvil muestra GlucoWatch 0.1.42 en el reloj y permite actualizar a la versión 0.1.44"></td>
+    <td width="25%" rowspan="2"><img src="images/apk-es.png" alt="Destino del APK, huella y permisos en castellano antes del envío"></td>
     <td align="center"><img src="images/tv-es.png" alt="Tienda en Android TV en castellano"></td>
   </tr>
   <tr>
-    <td align="center"><img src="images/watch-es.png" width="36%" alt="Tienda en el reloj en castellano"></td>
+    <td align="center"><img src="images/watch-es.png" width="48%" alt="Tienda en el reloj en castellano"></td>
   </tr>
 </table>
 

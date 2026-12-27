@@ -227,4 +227,14 @@
     <string name="no_repos_note">Włącz repozytorium, aby sprawdzić aktualizacje.</string>
     <string name="enable">Włącz</string>
     <string name="disable">Wyłącz</string>
+    <string name="warning_ads">Zawiera reklamy</string>
+    <string name="warning_weak_signature">Słaby algorytm podpisu</string>
+    <string name="warning_known_risk">Znana luka w zabezpieczeniach</string>
+    <string name="warning_no_source">Kod źródłowy nie jest już dostępny</string>
+    <string name="warning_addons">Promuje niewolne dodatki</string>
+    <string name="warning_assets">Zawiera niewolne zasoby</string>
+    <string name="warning_dependencies">Wymaga niewolnych aplikacji</string>
+    <string name="warning_service">Korzysta z niewolnej usługi internetowej lub ją poleca</string>
+    <string name="warning_tracking">Rejestruje i przekazuje dane o Twojej aktywności</string>
+    <string name="warning_server">Wymaga konkretnego serwera</string>
 </resources>

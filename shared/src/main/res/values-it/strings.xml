@@ -227,4 +227,14 @@
     <string name="no_repos_note">Attiva un repository per cercare aggiornamenti.</string>
     <string name="enable">Attiva</string>
     <string name="disable">Disattiva</string>
+    <string name="warning_ads">Contiene pubblicità</string>
+    <string name="warning_weak_signature">Algoritmo di firma debole</string>
+    <string name="warning_known_risk">Vulnerabilità di sicurezza nota</string>
+    <string name="warning_no_source">Il codice sorgente non è più disponibile</string>
+    <string name="warning_addons">Promuove estensioni proprietarie</string>
+    <string name="warning_assets">Include risorse non libere</string>
+    <string name="warning_dependencies">Richiede app proprietarie</string>
+    <string name="warning_service">Usa o consiglia un servizio online proprietario</string>
+    <string name="warning_tracking">Registra e comunica la tua attività</string>
+    <string name="warning_server">Richiede un server specifico</string>
 </resources>

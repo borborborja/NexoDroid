@@ -73,13 +73,15 @@ To revoke access, select the phone in **Linked phones** on the receiver and conf
 - **From the TV**, use the directional pad to select a section and move into the app grid. Press the center button to open an app. Use Back to return.
 - **From a file**, on the phone open **My apps → Choose an APK** or use the file icon next to your device. You can also select an APK in an Android file manager, tap **Share → F-WearDroid** and choose a destination. Check the recipient, signer and digest before sending. Only send a single signed APK you trust. The app does not extract APK bundles.
 
-The receiver checks the package again. Review the request, enable installation from this source in Android if prompted, return and choose **Install**. Confirm in the system installer. Declining a request deletes the pending file. The result appears under **My apps** on the linked phone.
+The receiver checks the package again. When a repository download matches its local catalog, the review shows that repository's warnings, including ads, tracking or reliance on a proprietary service. A local file or a transfer without a matching catalog entry might have no warnings. Check the source and permissions yourself.
+
+Review the request, enable installation from this source in Android if prompted, return and choose **Install**. Confirm in the system installer. Declining a request deletes the pending file. Recent results appear under **My apps** on the linked phone.
 
 <p align="center"><img src="images/app.png" width="31%" alt="Immich Wear details, screenshots, package name and install action on the phone"> &nbsp; <img src="images/review.png" width="40%" alt="The watch requests review of the APK received from the phone"></p>
 
 ## 4. Updates and repositories
 
-Open **My apps** and refresh. Select an available update and confirm it like a new installation. A newer stable version must match the installed signing certificate and the target's basic requirements. A signing key change or missing repository metadata can prevent an update from appearing.
+Open **My apps** and refresh. On the watch, a green dot on the updates button means an update is available. Check the old and new versions before approving the installation. If both builds use the same name, the app shows the Android version codes. A newer stable version must match the installed signing certificate and the target's basic requirements. A signing key change or missing repository metadata can prevent an update from appearing.
 
 When the starter index cannot cover an installed app, **Check the full catalog** fetches the complete index. The official index used during testing was about 76 MiB before compression. Allow time and free storage. The store retains a compact copy. After the first full download, it can apply smaller signed updates when the repository provides them and Android retains the cache.
 

@@ -39,7 +39,10 @@ import java.util.Locale
     }
     val installed = dest.target.installed
     val known = remember(library.rows) { library.rows.associateBy { it.app.id } }
-    val receipt = link.state.receipt
+    val receipt = link.state.receipt.visibleNotice()?.takeUnless { event ->
+        event.outcome == Outcome.INSTALLED &&
+            (installed.none { it.id == event.packageId } || known[event.packageId]?.hasUpdate == true)
+    }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 20.dp)) {
         if (!dest.connected) item {
             SmallText(t(S.open_target), Modifier.padding(horizontal = 20.dp, vertical = 10.dp))
@@ -52,7 +55,10 @@ import java.util.Locale
                 Outcome.DECLINED -> t(S.err_cancelled)
                 Outcome.INSTALLING -> t(S.stage_install)
             }
-            Box(Modifier.padding(16.dp)) { Notice(result + "\n" + receipt.packageId) }
+            val app = installed.firstOrNull { it.id == receipt.packageId }
+            val title = if (receipt.outcome == Outcome.INSTALLED && app != null)
+                app.name + " · " + app.version.ltr() else receipt.packageId.ltr()
+            Box(Modifier.padding(16.dp)) { Notice(result + "\n" + title) }
         }
         item {
             ListHeading(t(S.updates), library.updates.size)
@@ -114,10 +120,10 @@ import java.util.Locale
                 Text(title, style = if (title == id) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge)
                 if (title != id) SmallText(id.ltr())
                 if (!dest.connected) Notice(t(S.open_target))
-                Text((row?.repo?.title ?: t(S.local_apk)) + " · " + (row?.release?.version ?: local!!.app.version) +
+                Text((row?.repo?.title ?: t(S.local_apk)) + " · " + (row?.versionLabel() ?: local!!.versionLabel(dest.target)) +
                     " · " + bytes(row?.release?.file?.bytes ?: local!!.file.length()))
                 if (row?.support(dest.target.platform) != Support.NATIVE && local?.dedicated != true) Notice(t(S.untested))
-                if (row?.release?.warnings?.isNotEmpty() == true) SmallText(row.release.warnings.joinToString())
+                if (row?.release?.warnings?.isNotEmpty() == true) SmallText(warningText(row.release.warnings))
                 Fingerprint(t(S.file_sha), hash)
                 if (local != null) {
                     Fingerprint(t(S.signer), local.app.signer)

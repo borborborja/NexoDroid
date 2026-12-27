@@ -227,4 +227,14 @@
     <string name="no_repos_note">Activez un dépôt pour rechercher des mises à jour.</string>
     <string name="enable">Activer</string>
     <string name="disable">Désactiver</string>
+    <string name="warning_ads">Contient des publicités</string>
+    <string name="warning_weak_signature">Algorithme de signature faible</string>
+    <string name="warning_known_risk">Faille de sécurité connue</string>
+    <string name="warning_no_source">Le code source n’est plus disponible</string>
+    <string name="warning_addons">Recommande des extensions propriétaires</string>
+    <string name="warning_assets">Inclut des ressources non libres</string>
+    <string name="warning_dependencies">Nécessite des applis propriétaires</string>
+    <string name="warning_service">Utilise ou recommande un service en ligne propriétaire</string>
+    <string name="warning_tracking">Enregistre et transmet votre activité</string>
+    <string name="warning_server">Nécessite un serveur particulier</string>
 </resources>

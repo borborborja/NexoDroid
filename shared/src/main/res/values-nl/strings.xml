@@ -227,4 +227,14 @@
     <string name="no_repos_note">Schakel een pakketbron in om naar updates te zoeken.</string>
     <string name="enable">Inschakelen</string>
     <string name="disable">Uitschakelen</string>
+    <string name="warning_ads">Bevat advertenties</string>
+    <string name="warning_weak_signature">Zwak algoritme voor ondertekening</string>
+    <string name="warning_known_risk">Bekend beveiligingslek</string>
+    <string name="warning_no_source">De broncode is niet meer beschikbaar</string>
+    <string name="warning_addons">Promoot niet-vrije uitbreidingen</string>
+    <string name="warning_assets">Bevat niet-vrij materiaal</string>
+    <string name="warning_dependencies">Vereist niet-vrije apps</string>
+    <string name="warning_service">Gebruikt een niet-vrije onlinedienst of raadt deze aan</string>
+    <string name="warning_tracking">Volgt en deelt je activiteit</string>
+    <string name="warning_server">Vereist een specifieke server</string>
 </resources>

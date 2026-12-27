@@ -6,6 +6,9 @@ import org.fweardroid.core.*
 import org.fweardroid.shared.LocalIdentity
 import org.fweardroid.shared.localized
 import org.fweardroid.shared.supportedLanguages
+import org.fweardroid.shared.ltr
+import org.fweardroid.shared.versionLabel
+import org.fweardroid.shared.warningLabel
 import org.fweardroid.shared.R.string as S
 import org.junit.Assert.*
 import org.junit.Test
@@ -67,6 +70,12 @@ class PlatformTest {
         val apk = context.inspectForReceiver(file, target)
         val newer = apk.app.copy(code = apk.app.code + 1)
         val other = apk.app.copy(signer = "0".repeat(64))
+        val previous = apk.app.copy(code = apk.app.code - 1)
+        assertEquals(apk.app.version.ltr(), apk.versionLabel(target))
+        assertEquals("${previous.code} → ${apk.app.code}".ltr(),
+            apk.versionLabel(target.copy(installed = listOf(previous))))
+        assertEquals("older → ${apk.app.version}".ltr(),
+            apk.versionLabel(target.copy(installed = listOf(previous.copy(version = "older")))))
         expect(Issue.DOWNGRADE) { context.inspectForReceiver(file, target.copy(installed = listOf(newer))) }
         expect(Issue.SIGNATURE) { context.inspectForReceiver(file, target.copy(installed = listOf(other))) }
         expect(Issue.HASH) { context.inspectForReceiver(file, target, offer = apk.offer().copy(hash = "0".repeat(64))) }
@@ -82,6 +91,9 @@ class PlatformTest {
         assertEquals("هل يتطابق الرقمان؟", words["ar"])
         assertEquals("Do the numbers match?", words["en"])
         assertTrue(words.values.toSet().size >= languages.size - 2)
+        assertNull(warningLabel("CustomRepoTag"))
+        assertEquals("Registra y comunica tu actividad", context.localized(Locale.forLanguageTag("es"))
+            .getString(checkNotNull(warningLabel("Tracking"))))
         assertTrue(LocalIdentity.instance.pin.matches(SHA256))
     }
 

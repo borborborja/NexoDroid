@@ -227,4 +227,14 @@
     <string name="no_repos_note">Увімкніть репозиторій, щоб перевірити оновлення.</string>
     <string name="enable">Увімкнути</string>
     <string name="disable">Вимкнути</string>
+    <string name="warning_ads">Містить рекламу</string>
+    <string name="warning_weak_signature">Слабкий алгоритм підпису</string>
+    <string name="warning_known_risk">Відома вразливість безпеки</string>
+    <string name="warning_no_source">Вихідний код більше недоступний</string>
+    <string name="warning_addons">Рекламує невільні доповнення</string>
+    <string name="warning_assets">Містить невільні ресурси</string>
+    <string name="warning_dependencies">Потребує невільних застосунків</string>
+    <string name="warning_service">Використовує або рекомендує невільний онлайн-сервіс</string>
+    <string name="warning_tracking">Відстежує й передає дані про ваші дії</string>
+    <string name="warning_server">Потребує певного сервера</string>
 </resources>

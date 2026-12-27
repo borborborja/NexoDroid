@@ -227,4 +227,14 @@
     <string name="no_repos_note">अपडेट जाँचने के लिए एक रिपॉज़िटरी चालू करें।</string>
     <string name="enable">चालू करें</string>
     <string name="disable">बंद करें</string>
+    <string name="warning_ads">विज्ञापन शामिल हैं</string>
+    <string name="warning_weak_signature">हस्ताक्षर का एल्गोरिदम कमज़ोर है</string>
+    <string name="warning_known_risk">सुरक्षा की ज्ञात खामी</string>
+    <string name="warning_no_source">सोर्स कोड अब उपलब्ध नहीं है</string>
+    <string name="warning_addons">मालिकाना ऐड-ऑन का प्रचार करता है</string>
+    <string name="warning_assets">गैर-मुक्त सामग्री शामिल है</string>
+    <string name="warning_dependencies">मालिकाना ऐप्लिकेशन ज़रूरी हैं</string>
+    <string name="warning_service">मालिकाना ऑनलाइन सेवा का उपयोग या प्रचार करता है</string>
+    <string name="warning_tracking">आपकी गतिविधि ट्रैक करके उसकी जानकारी भेजता है</string>
+    <string name="warning_server">एक खास सर्वर ज़रूरी है</string>
 </resources>

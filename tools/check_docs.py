@@ -18,7 +18,9 @@ def headings(document):
 
 
 def main():
-    guides = sorted(ROOT.glob("*.md")) + sorted((ROOT / "docs").rglob("*.md"))
+    guides = sorted(ROOT.glob("*.md"))
+    for folder in ("docs", ".github"):
+        guides.extend(sorted((ROOT / folder).rglob("*.md")))
     images = set()
     errors = []
     count = 0

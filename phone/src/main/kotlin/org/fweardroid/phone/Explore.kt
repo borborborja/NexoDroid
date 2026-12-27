@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -232,7 +233,7 @@ fun LazyListScope.appRows(rows: List<Listing>, dest: Destination, details: (List
                 Text(row.app.name, fontSize = 17.sp, lineHeight = 21.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     fontWeight = FontWeight.Medium, letterSpacing = (-.2).sp)
                 SmallText(row.app.summary.ifEmpty { row.app.id }, lines = 2)
-                val version = if (row.hasUpdate) "${row.installed?.version} → ${row.release.version}" else row.info()
+                val version = if (row.hasUpdate) row.versionLabel() else row.info()
                 Text(if (showSupport && row.support(dest.target.platform) != Support.NATIVE) t(S.untested) else version,
                     style = MaterialTheme.typography.labelMedium, color = colors.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -279,11 +280,12 @@ fun LazyListScope.appRows(rows: List<Listing>, dest: Destination, details: (List
             })
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            listOf(t(S.version) to row.release.version, t(S.size) to bytes(row.release.file.bytes),
+            listOf(t(S.version) to row.versionLabel(), t(S.size) to bytes(row.release.file.bytes),
                 "Android" to "API ${row.release.minApi}+").forEach { (key, value) ->
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                     SmallText(key)
-                    Text(value, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(value, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center,
+                        maxLines = 3, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -298,7 +300,7 @@ fun LazyListScope.appRows(rows: List<Listing>, dest: Destination, details: (List
             SectionTitle(t(S.about))
             Text(app.description, style = MaterialTheme.typography.bodyMedium)
         }
-        if (row.release.warnings.isNotEmpty()) Notice(t(S.warnings) + " · " + row.release.warnings.joinToString())
+        if (row.release.warnings.isNotEmpty()) Notice(t(S.warnings) + " · " + warningText(row.release.warnings))
         if (row.release.permissions.isNotEmpty()) {
             SectionTitle(t(S.permissions))
             SmallText(permissionLabels(row.release.permissions).joinToString("\n") { "• $it" })
