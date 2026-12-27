@@ -1,1 +1,1 @@
-Lehen bertsio publikoa mugikorretarako, Wear OS eta Android TV gailuetarako. Interfazea 20 hizkuntzatan dago.
+Biltegi bat gehitzean erlojua edo telebista deskonektatzen bada, saiatu berriro mugikorretik egiaztatutako datuak galdu gabe. Arakatu biltegi bakoitza bereizita edozein gailutan. Beste pantaila batzuetan erabiltzeko zailak izan daitezkeen mugikorreko aplikazioak ere agertzen dira.

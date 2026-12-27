@@ -2,11 +2,11 @@
 
 [Home](../README.md) · [Español](es.md) · [Català](ca.md) · [Security](../SECURITY.md)
 
-Start by installing [**NexoDroid for the phone**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.2/NexoDroid-0.1.2-phone.apk). This one APK includes the watch and TV installers. The watch and TV are called receivers below. They keep working independently after setup.
+Start by installing [**NexoDroid for the phone**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.3/NexoDroid-0.1.3-phone.apk). This one APK includes the watch and TV installers. The watch and TV are called receivers below. They keep working independently after setup.
 
 ## Upgrading from F-WearDroid
 
-1. Install `NexoDroid-0.1.2-phone.apk` over the existing 0.1.0 or 0.1.1 phone app. Keep the installed app and its data. Each additional phone can update separately.
+1. Install `NexoDroid-0.1.3-phone.apk` over the existing 0.1.0, 0.1.1 or 0.1.2 phone app. Keep the installed app and its data. Each additional phone can update separately.
 2. Open the installed app on the linked watch or TV. Connect the phone to the same trusted network. On your phone open **Devices** and choose **Update NexoDroid** on the receiver's card.
 3. Check the destination and confirm on the phone. Approve the APK on the watch or TV and confirm the Android update. The old name can still appear during this step.
 4. Open NexoDroid again on the receiver. The devices reconnect using the existing keys. The update button disappears after synchronization. Repeat for your other receivers.
@@ -59,9 +59,9 @@ If wireless installation is unavailable, install the matching standalone APK usi
 
 ```sh
 adb devices
-adb -s SERIAL install -r NexoDroid-0.1.2-wear.apk
+adb -s SERIAL install -r NexoDroid-0.1.3-wear.apk
 # For a TV, use this command instead
-adb -s SERIAL install -r NexoDroid-0.1.2-tv.apk
+adb -s SERIAL install -r NexoDroid-0.1.3-tv.apk
 ```
 
 Open the installed app and use the QR procedure below. A device without a usable system package installer may still browse the catalog but cannot complete normal installs.
@@ -111,8 +111,28 @@ Select a device before opening **Repos** on the phone. For example, keeping only
 
 1. Choose **Add repository**. Paste an HTTPS F-Droid v2 URL or tap **Scan QR code** to fill the form from a repository QR. A `?fingerprint=…` parameter is supported. Scanning alone never enables a source.
 2. Get the SHA-256 certificate fingerprint from an independent, trusted publication by the repository owner. Compare all 64 hexadecimal digits. A matching fingerprint proves continuity with that key. The owner chooses which apps to distribute.
-3. Select **Verify**, review the result and select **Trust and add**. If a simultaneous edit is reported, refresh and check the new list before retrying.
-4. Tap a repository to inspect its fingerprint and change priority. The top enabled repository has priority for a new app. Removing the repository keeps installed apps.
+3. Tap **Verify**. The phone can check the signature and package count even while a paired receiver is offline. To save, open NexoDroid on the watch or TV and connect both devices to the same Wi-Fi.
+4. Choose **Trust and add**. The phone checks the receiver again and appends the repository to its current list. If the device is unavailable, the form keeps the verified details. Use **Try again** to check the connection, then confirm. Reconnecting alone never adds a source. You can leave ADB off.
+5. On the repository card, select **Explore**. On a watch or TV, open **Repositories**, select the source and choose **Explore**. The source name appears above the results. Use the × to return to the regular catalog.
+
+<table>
+  <tr>
+    <th width="25%">Verified while offline</th>
+    <th width="25%">Ready to confirm</th>
+    <th width="25%">Saved on the TV</th>
+    <th width="25%">Explore one source</th>
+  </tr>
+  <tr>
+    <td><img src="images/repo-offline.png" alt="The signature matches while the TV is offline. Try again is available."></td>
+    <td><img src="images/repo-connected.png" alt="The same repository is ready to add after reconnecting to the TV."></td>
+    <td><img src="images/repo-saved.png" alt="F-Droid and IzzyOnDroid each have an Explore action."></td>
+    <td><img src="images/repo-browse.png" alt="The IzzyOnDroid filter is active. The list includes phone apps."></td>
+  </tr>
+</table>
+
+The package count from verification includes every app in the signed index. **All apps** includes phone builds whose compatibility with the screen is unconfirmed. Android version, hardware requirements, installed signatures and repository priority still apply. Some apps need a touchscreen or a larger display.
+
+Tap a repository to inspect its fingerprint and change priority. The first enabled source takes priority for a new app. Removing a source keeps installed apps. If another phone edits the list at the same time and you see a conflict, refresh and review the list before trying again.
 
 ## Troubleshooting
 

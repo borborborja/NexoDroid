@@ -71,7 +71,8 @@ import org.fweardroid.shared.R.string as S
     val review by engine.review.collectAsStateWithLifecycle()
     val error by engine.error.collectAsStateWithLifecycle()
     val library by engine.catalog.library.collectAsStateWithLifecycle()
-    val all by engine.showAll.collectAsStateWithLifecycle()
+    val options = engine.currentSearch(screen, repos)
+    val all = options.all
     val keep by engine.background.collectAsStateWithLifecycle()
     val receipt = engine.receipt.collectAsStateWithLifecycle().value.visibleNotice()
     val toggle = connectionToggle(engine)
@@ -87,6 +88,7 @@ import org.fweardroid.shared.R.string as S
             managed != null -> selectedRepo = ""
             confirmRemove.isNotBlank() -> confirmRemove = ""
             screen == Screen.DETAILS -> screen = prior
+            screen == Screen.SEARCH && options.source != null -> screen = Screen.REPOS
             screen == Screen.REPO_ADD -> screen = Screen.REPOS
             else -> screen = Screen.STORE
         }
@@ -200,8 +202,16 @@ import org.fweardroid.shared.R.string as S
             item { Label(managed.url.ltr()) }
             library.errors[managed.key]?.let { issue -> item { Label(t(issue.label())) } }
             library.dates[managed.key]?.let { date -> item { Label(t(S.checked, shortDate(date))) } }
+            if (managed.enabled) item {
+                Chip(t(S.explore), Icons.Rounded.Explore, true) {
+                    selectedRepo = ""
+                    query = ""
+                    engine.searchOptions.value = SearchOptions(all = true, source = managed)
+                    screen = Screen.SEARCH
+                }
+            }
             item {
-                Chip(t(if (managed.enabled) S.disable else S.enable), Icons.Rounded.PowerSettingsNew, true) {
+                Chip(t(if (managed.enabled) S.disable else S.enable), Icons.Rounded.PowerSettingsNew, !managed.enabled) {
                     saveRepos(repos.map { if (it == managed) it.copy(enabled = !it.enabled) else it })
                 }
             }
@@ -241,14 +251,17 @@ import org.fweardroid.shared.R.string as S
                     }
                 }
                 Screen.SEARCH -> {
-                    val results = remember(query, library.rows, all) {
-                        library.rows.search(query).filter { all || it.support(Platform.WEAR) != Support.OTHER }
+                    val results = remember(query, library.rows, options) {
+                        library.rows.browse(query, Platform.WEAR, all, options.key)
                     }
                     WristList("search") {
-                        item { Label(t(S.search), primary = true) }
+                        if (options.source == null) item { Label(t(S.search), primary = true) }
+                        else item {
+                            Chip(options.source.title, Icons.Rounded.Close) { engine.searchOptions.value = SearchOptions() }
+                        }
                         item { WristInput(query, t(S.search_hint)) { query = it } }
                         item { Chip(t(S.all_apps), if (all) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked) {
-                            engine.showAll.value = !all
+                            engine.searchOptions.value = options.copy(all = !all)
                         } }
                         if (all) item { Label(t(S.all_note)) }
                         library.loading?.let { item { ProgressLine(it) } }

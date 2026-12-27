@@ -2,13 +2,25 @@ package org.fweardroid.core
 
 import kotlinx.serialization.encodeToString
 import okhttp3.tls.HeldCertificate
+import java.io.EOFException
 import java.io.File
+import java.net.SocketTimeoutException
 import java.nio.file.Files
+import java.security.cert.CertificateException
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicReference
+import javax.net.ssl.SSLHandshakeException
 import kotlin.test.*
 
 class LinkTest {
+    @Test fun connectionErrorsDuringHandshakeKeepCertificateFailuresDistinct() {
+        fun handshake(cause: Throwable) = SSLHandshakeException("TLS").apply { initCause(cause) }.issue()
+        assertEquals(Issue.CONNECTION, handshake(EOFException()))
+        assertEquals(Issue.TIMEOUT, handshake(SocketTimeoutException()))
+        assertEquals(Issue.CERTIFICATE, handshake(CertificateException()))
+        assertEquals(Issue.CERTIFICATE, SSLHandshakeException("unknown").issue())
+    }
+
     private fun identity() = HeldCertificate.Builder().commonName("FWD").build().let {
         Identity(it.keyPair.private, it.certificate)
     }
@@ -81,6 +93,38 @@ class LinkTest {
             assertEquals(Platform.TV, clientA.sync(linkedA).state.device.platform)
             assertFails { clientA.sync(linkedA.copy(pin = b.pin)) }
             assertEquals(1, host.config.controllers.size)
+        }
+        host.inbox.deleteRecursively()
+    }
+
+    @Test fun addingAfterReconnectionPreservesTheOtherPhonesChangesAndIsSafeToRetry() {
+        val tv = identity()
+        val a = identity()
+        val b = identity()
+        val host = FakeHost()
+        host.config = host.config.bootstrap(Controller(a.pin, "A")).authorize(Controller(b.pin, "B"))
+        val clientA = LinkClient(a)
+        val clientB = LinkClient(b)
+        val repo = Repo("https://example.test/fdroid/repo", "a".repeat(64), "Custom")
+        val other = Repo("https://other.test/repo", "b".repeat(64), "Other")
+        LinkServer(tv, host, port = 0, bindHost = "127.0.0.1").use { server ->
+            val link = Link(tv.pin, Endpoint("127.0.0.1", server.actualPort), host.status())
+            val stale = clientA.sync(link)
+            val changed = listOf(other, Repo.OFFICIAL.copy(enabled = false))
+            clientB.sync(link, link.state.sources.propose(changed))
+            val fresh = clientA.sync(stale)
+            val proposal = assertNotNull(fresh.state.sources.proposeAddition(repo))
+            assertEquals(1L, proposal.revision)
+            clientA.sync(fresh, proposal) // Simulate a lost acknowledgement.
+            val saved = clientA.sync(stale).state.sources
+            assertEquals(changed + repo, saved.repos)
+            assertEquals(2L, saved.revision)
+            assertNull(saved.proposeAddition(repo.copy(title = "Different local label")))
+            assertFails { saved.proposeAddition(repo.copy(pin = "c".repeat(64))) }
+            assertFails { saved.proposeAddition(Repo.OFFICIAL) }
+            assertFails { clientA.sync(fresh, proposal) }
+            assertFails { clientA.sync(stale.copy(pin = b.pin)) }
+            assertEquals(saved, clientB.sync(link).state.sources)
         }
         host.inbox.deleteRecursively()
     }

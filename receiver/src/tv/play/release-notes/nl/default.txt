@@ -1,1 +1,1 @@
-Eerste openbare versie voor telefoon, Wear OS en Android TV. De interface is beschikbaar in 20 talen.
+Als de verbinding met je horloge of tv wegvalt terwijl je een pakketbron toevoegt, kun je het op je telefoon opnieuw proberen met behoud van de gecontroleerde gegevens. Blader op elk apparaat door één bron tegelijk. Je ziet ook telefoonapps die op andere schermen lastig te bedienen kunnen zijn.

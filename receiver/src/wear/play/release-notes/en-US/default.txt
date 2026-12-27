@@ -1,1 +1,1 @@
-First public release with phone, Wear OS and Android TV apps. Keep existing links when updating. The interface supports 20 languages.
+If the watch or TV disconnects while you add a repository, retry from the phone without losing the verified details. Explore one repository at a time on any device, including phone apps that may be hard to use on other screens.

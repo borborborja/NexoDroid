@@ -122,8 +122,7 @@ private fun Phone(vm: PhoneModel, theme: Int, onTheme: (Int) -> Unit, onLanguage
     var menu by remember { mutableStateOf(false) }
     var success by remember { mutableStateOf(false) }
     var query by rememberSaveable(dest.selected, dest.preview) { mutableStateOf("") }
-    var filters by remember(dest.selected, dest.preview) { mutableStateOf(Filters()) }
-    val exploreScroll = rememberSaveable(dest.selected, dest.preview, query, filters, dest.all, saver = LazyListState.Saver) {
+    val exploreScroll = rememberSaveable(dest.selected, dest.preview, query, dest.filters, saver = LazyListState.Saver) {
         LazyListState()
     }
     val snackbar = remember { SnackbarHostState() }
@@ -158,7 +157,10 @@ private fun Phone(vm: PhoneModel, theme: Int, onTheme: (Int) -> Unit, onLanguage
         }
     }
     BackHandler(enabled = page != Page.HOME || tab != Tab.EXPLORE || query.isNotEmpty()) { back() }
-    LaunchedEffect(tab, page) { vm.deviceListVisible(page == Page.HOME && tab == Tab.DEVICES) }
+    LaunchedEffect(tab, page) {
+        vm.deviceListVisible(page == Page.HOME && tab == Tab.DEVICES)
+        if (page == Page.REPO) snackbar.currentSnackbarData?.dismiss()
+    }
     LaunchedEffect(vm, resources) {
         vm.events.collect { event ->
             val message = when (event) {
@@ -172,7 +174,9 @@ private fun Phone(vm: PhoneModel, theme: Int, onTheme: (Int) -> Unit, onLanguage
                 PhoneModel.Event.SENT -> { page = Page.HOME; tab = Tab.APPS; S.sent }
                 PhoneModel.Event.REPOS -> { page = Page.HOME; S.repo_saved }
                 PhoneModel.Event.REMOVED -> S.unlinked
-                PhoneModel.Event.SYNCED -> S.synced
+                // The editor already displays the receiver's current state above
+                // its confirmation button. A snackbar would cover that button.
+                PhoneModel.Event.SYNCED -> if (page == Page.REPO) null else S.synced
             }
             if (message != null) notifications.launch { snackbar.showSnackbar(resources.getString(message)) }
         }
@@ -225,11 +229,15 @@ private fun Phone(vm: PhoneModel, theme: Int, onTheme: (Int) -> Unit, onLanguage
                             color = colors.error, modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
                     }
                     when (tab) {
-                        Tab.EXPLORE -> ExploreScreen(dest, library, vm, exploreScroll, query, { query = it }, filters, { filters = it },
+                        Tab.EXPLORE -> ExploreScreen(dest, library, vm, exploreScroll, query, { query = it },
                             linkDevice, details, openInstall)
                         Tab.APPS -> AppsScreen(dest, library, linkDevice, sendApk, details, openInstall, vm.catalog::complete)
                         Tab.DEVICES -> DeviceScreen(dest, vm, linkDevice, sendApk, onSelect = { vm.select(it); tab = Tab.EXPLORE })
-                        Tab.REPOS -> ReposScreen(dest, library, vm, linkDevice) { page = Page.REPO }
+                        Tab.REPOS -> ReposScreen(dest, library, vm, linkDevice, { page = Page.REPO }) { repo ->
+                            query = ""
+                            vm.filter(Filters(repo = repo.key, all = true))
+                            tab = Tab.EXPLORE
+                        }
                     }
                 } else {
                     val heading = when (page) {
@@ -244,7 +252,7 @@ private fun Phone(vm: PhoneModel, theme: Int, onTheme: (Int) -> Unit, onLanguage
                     when (page) {
                         Page.DETAILS -> if (selected != null) DetailScreen(selected, dest) { openInstall(selected) }
                             else if (library.ready) EmptyBlock(Icons.Rounded.SearchOff, t(S.no_results))
-                        Page.REPO -> RepoEditor(dest, vm)
+                        Page.REPO -> key(dest.selected) { RepoEditor(dest, vm) }
                         Page.SETTINGS -> SettingsScreen(theme, onTheme, onLanguage) { page = Page.LICENSES }
                         Page.LICENSES -> LicenseReader(close = { page = Page.SETTINGS })
                         Page.SETUP -> SetupScreen(vm, setup, platform, { setup = it }, { platform = it })

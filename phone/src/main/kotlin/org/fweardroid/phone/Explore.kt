@@ -36,19 +36,19 @@ import org.fweardroid.core.*
 import org.fweardroid.shared.*
 import org.fweardroid.shared.R.string as S
 
-data class Filters(val sort: Int = 0, val native: Boolean = false, val category: String = "", val repo: String = "")
+data class Filters(val sort: Int = 0, val native: Boolean = false, val category: String = "", val repo: String = "",
+                   val all: Boolean = false)
 
 @Composable fun ExploreScreen(dest: Destination, library: Library, vm: PhoneModel, scroll: LazyListState, query: String, onQuery: (String) -> Unit,
-                             filters: Filters, change: (Filters) -> Unit, connect: () -> Unit, details: (Listing) -> Unit,
-                             install: (Listing) -> Unit) {
+                             connect: () -> Unit, details: (Listing) -> Unit, install: (Listing) -> Unit) {
     var filtering by remember { mutableStateOf(false) }
+    val filters = dest.filters
     val platform = dest.target.platform
     val native = t(S.for_device, platform.label)
-    val rows = remember(library.rows, query, filters, platform, dest.all) {
-        val filtered = library.rows.search(query).filter {
-            (filters.repo.isBlank() || it.repo.key == filters.repo) &&
-                (filters.category.isBlank() || filters.category in it.app.categories) &&
-                (if (filters.native) it.support(platform) == Support.NATIVE else dest.all || it.support(platform) != Support.OTHER)
+    val rows = remember(library.rows, query, filters, platform) {
+        val filtered = library.rows.browse(query, platform, filters.all, filters.repo).filter {
+            (filters.category.isBlank() || filters.category in it.app.categories) &&
+                (!filters.native || it.support(platform) == Support.NATIVE)
         }
         when (filters.sort) {
             S.alphabetical -> filtered.sortedBy { it.titleKey }
@@ -59,7 +59,14 @@ data class Filters(val sort: Int = 0, val native: Boolean = false, val category:
     }
     val dedicated = remember(rows, platform) { rows.filter { it.support(platform) == Support.NATIVE } }
     val suggested = remember(rows, platform) { rows.filter { it.support(platform) == Support.SUGGESTED } }
-    SearchField(query, onQuery, filters != Filters() || dest.all) { filtering = true }
+    SearchField(query, onQuery, filters != Filters()) { filtering = true }
+    dest.sources.repos.firstOrNull { it.key == filters.repo }?.let { repo ->
+        InputChip(selected = true, onClick = { vm.filter(filters.copy(repo = "", all = false)) },
+            label = { Text(repo.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            leadingIcon = { Icon(Icons.Rounded.Dns, null, Modifier.size(18.dp)) },
+            trailingIcon = { Icon(Icons.Rounded.Close, t(S.clear), Modifier.size(18.dp)) },
+            modifier = Modifier.padding(horizontal = 18.dp))
+    }
     LazyColumn(Modifier.fillMaxSize(), scroll, contentPadding = PaddingValues(bottom = 24.dp)) {
         if (dest.link == null) {
             item {
@@ -80,10 +87,10 @@ data class Filters(val sort: Int = 0, val native: Boolean = false, val category:
         if (rows.isEmpty() && library.ready) item {
             EmptyBlock(Icons.Rounded.SearchOff, t(if (library.rows.isEmpty()) S.empty_catalog else S.no_results))
         }
-        if (dest.all || query.isNotBlank()) {
+        if (filters.all || query.isNotBlank()) {
             if (rows.isNotEmpty()) item {
-                ListHeading(t(if (dest.all) S.all_apps else S.explore), rows.size)
-                if (dest.all) SmallText(t(S.all_note), Modifier.padding(horizontal = 20.dp, vertical = 5.dp))
+                ListHeading(t(if (filters.all) S.all_apps else S.explore), rows.size)
+                if (filters.all) SmallText(t(S.all_note), Modifier.padding(horizontal = 20.dp, vertical = 5.dp))
             }
             appRows(rows, dest, details, install, true)
         } else {
@@ -95,13 +102,12 @@ data class Filters(val sort: Int = 0, val native: Boolean = false, val category:
             }
             appRows(suggested, dest, details, install)
         }
-        if (!dest.all && library.ready && !filters.native) item {
-            OutlinedButton({ vm.showAll(true) }, Modifier.padding(18.dp).fillMaxWidth()) { Text(t(S.all_apps)) }
+        if (!filters.all && library.ready && !filters.native) item {
+            OutlinedButton({ vm.filter(filters.copy(all = true)) }, Modifier.padding(18.dp).fillMaxWidth()) { Text(t(S.all_apps)) }
         }
     }
-    if (filtering) FilterOptions(filters, library, dest, { filtering = false }) { selected, all ->
-        change(selected)
-        vm.showAll(all)
+    if (filtering) FilterOptions(library, dest, { filtering = false }) { selected ->
+        vm.filter(selected)
         filtering = false
     }
 }
@@ -131,10 +137,8 @@ data class Filters(val sort: Int = 0, val native: Boolean = false, val category:
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable private fun FilterOptions(initial: Filters, library: Library, dest: Destination, close: () -> Unit,
-                                      submit: (Filters, Boolean) -> Unit) {
-    var value by remember { mutableStateOf(initial) }
-    var all by remember { mutableStateOf(dest.all) }
+@Composable private fun FilterOptions(library: Library, dest: Destination, close: () -> Unit, submit: (Filters) -> Unit) {
+    var value by remember { mutableStateOf(dest.filters) }
     val categories = remember(library.rows) { library.rows.flatMap { it.app.categories }.distinct().sorted() }
     ModalBottomSheet(onDismissRequest = close, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 22.dp).verticalScroll(rememberScrollState()).padding(bottom = 28.dp),
@@ -142,11 +146,11 @@ data class Filters(val sort: Int = 0, val native: Boolean = false, val category:
             Text(t(S.filters), style = MaterialTheme.typography.headlineSmall)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(t(S.native_only), Modifier.weight(1f))
-                Switch(value.native, { value = value.copy(native = it); if (it) all = false })
+                Switch(value.native, { value = value.copy(native = it, all = false) })
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(t(S.all_apps), Modifier.weight(1f))
-                Switch(all, { all = it; if (it) value = value.copy(native = false) })
+                Switch(value.all, { value = value.copy(all = it, native = false) })
             }
             SmallText(t(S.all_note))
             SectionTitle(t(S.sort))
@@ -175,8 +179,8 @@ data class Filters(val sort: Int = 0, val native: Boolean = false, val category:
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                TextButton({ submit(Filters(), false) }) { Text(t(S.clear)) }
-                Button({ submit(value, all) }, Modifier.weight(1f)) { Text(t(S.done)) }
+                TextButton({ submit(Filters()) }) { Text(t(S.clear)) }
+                Button({ submit(value) }, Modifier.weight(1f)) { Text(t(S.done)) }
             }
         }
     }
@@ -202,10 +206,10 @@ data class Filters(val sort: Int = 0, val native: Boolean = false, val category:
     }
 }
 
-@Composable fun OfflineNotice(dest: Destination, retry: () -> Unit) {
-    Surface(Modifier.padding(16.dp), color = colors.surfaceContainer, shape = MaterialTheme.shapes.medium) {
+@Composable fun OfflineNotice(dest: Destination, retry: () -> Unit, modifier: Modifier = Modifier.padding(16.dp)) {
+    Surface(modifier, color = colors.surfaceContainer, shape = MaterialTheme.shapes.medium) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            SectionTitle(t(S.offline))
+            SectionTitle(dest.title + " · " + t(S.offline))
             SmallText(t(S.open_target))
             dest.link?.seen?.takeIf { it > 0 }?.let { SmallText(t(S.last_seen, shortTime(it))) }
             TextButton(retry) { Text(t(S.try_again)) }

@@ -250,7 +250,8 @@ import java.util.Locale
     }
 }
 
-@Composable fun ReposScreen(dest: Destination, library: Library, vm: PhoneModel, connect: () -> Unit, add: () -> Unit) {
+@Composable fun ReposScreen(dest: Destination, library: Library, vm: PhoneModel, connect: () -> Unit,
+                            add: () -> Unit, explore: (Repo) -> Unit) {
     val link = dest.link
     if (link == null) {
         LinkCard(connect)
@@ -262,7 +263,7 @@ import java.util.Locale
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item { SmallText(t(S.changes, link.name)) }
-        if (!dest.connected) item { SmallText(t(S.open_target)) }
+        if (!dest.connected) item { OfflineNotice(dest, vm::reconnect, Modifier.fillMaxWidth()) }
         if (repos.none { it.enabled }) item { Notice(t(S.no_repos)) }
         itemsIndexed(repos, key = { _, repo -> repo.key }) { index, repo ->
             var expand by rememberSaveable { mutableStateOf(false) }
@@ -287,18 +288,23 @@ import java.util.Locale
                             Text(t(S.priority))
                         }
                     }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        TextButton({ expand = !expand }) {
-                            Text(t(S.fingerprint))
-                            Icon(if (expand) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.weight(1f)) {
+                            if (repo.enabled) TextButton({ explore(repo) }) {
+                                Icon(Icons.Rounded.Explore, null, Modifier.size(19.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text(t(S.explore))
+                            }
                         }
-                        Spacer(Modifier.weight(1f))
+                        IconButton({ expand = !expand }) {
+                            Icon(if (expand) Icons.Rounded.ExpandLess else Icons.Rounded.Fingerprint, t(S.fingerprint))
+                        }
                         IconButton({ remove = repo }, enabled = dest.connected) { Icon(Icons.Rounded.DeleteOutline, t(S.remove)) }
                     }
                 }
             }
         }
-        item { Button(add, Modifier.fillMaxWidth().heightIn(min = 50.dp), enabled = dest.connected) {
+        item { Button(add, Modifier.fillMaxWidth().heightIn(min = 50.dp)) {
             Icon(Icons.Rounded.Add, null); Spacer(Modifier.width(7.dp)); Text(t(S.add_repo)) } }
         if (repos.none { it.url == Repo.OFFICIAL.url }) item {
             OutlinedButton({ vm.applySources(link, repos + Repo.OFFICIAL) }, Modifier.fillMaxWidth(), enabled = dest.connected) {
@@ -342,18 +348,41 @@ import java.util.Locale
             Spacer(Modifier.width(8.dp))
             Text(t(S.scan))
         }
-        Input(address, { address = it; vm.found.value = null }, t(S.address), KeyboardType.Uri, "https://example.org/fdroid/repo")
+        Input(address, { raw ->
+            address = raw
+            vm.found.value = null
+            // Make a pasted fingerprint visible, just like scanning a QR. Never
+            // replace a separately supplied fingerprint or hide a conflict.
+            if (pin.isBlank() && "?fingerprint=" in raw) {
+                runCatching { Repo.address(raw) }.getOrNull()?.let { (base, fingerprint) ->
+                    if (fingerprint.isNotBlank()) {
+                        address = base
+                        pin = fingerprint
+                    }
+                }
+            }
+        }, t(S.address), KeyboardType.Uri, "https://example.org/fdroid/repo")
         Input(name, { name = it; vm.found.value = null }, t(S.repo_name))
         Input(pin, { pin = it; vm.found.value = null }, t(S.fingerprint_hint), KeyboardType.Ascii)
-        val result = info
+        val result = info?.takeIf { it.devicePin == link.pin }
         if (result != null) {
             if (result.provided) SmallText(t(S.matched))
             if (!result.repo.usesOfficialKey) Notice(t(S.external_source))
             Notice(t(S.repo_trust))
             Text(result.repo.title + " · " + t(S.count, result.count))
             Fingerprint(t(S.fingerprint), result.repo.pin)
-            Button({ vm.applySources(link, dest.sources.repos + result.repo) }, Modifier.fillMaxWidth(),
-                enabled = dest.connected && result.pin == dest.selected) { Text(t(S.trust)) }
+            if (!dest.connected) {
+                OfflineNotice(dest, vm::reconnect, Modifier.fillMaxWidth())
+            } else {
+                SmallText(link.name + " · " + t(S.online))
+            }
+            // The status badge reflects a periodic poll. Confirmation always checks
+            // the paired receiver again and never queues a write for later.
+            Button({ vm.addRepository(result) }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(t(S.trust)) }
+            LaunchedEffect(result, dest.connected) {
+                withFrameNanos { }
+                scroll.animateScrollTo(scroll.maxValue)
+            }
         } else Button({ vm.inspectRepo(address, pin, name) }, Modifier.fillMaxWidth(), enabled = address.isNotBlank()) { Text(t(S.verify)) }
     }
 }

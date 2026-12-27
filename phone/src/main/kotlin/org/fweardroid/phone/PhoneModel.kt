@@ -19,7 +19,7 @@ data class Destination(
     val selected: String,
     val preview: Platform,
     val online: Set<String> = emptySet(),
-    val all: Boolean = false
+    val filters: Filters = Filters()
 ) {
     val link: Link? get() = links.firstOrNull { it.pin == selected }
     val target get() = link?.state?.device ?: Device.preview(preview)
@@ -30,7 +30,7 @@ data class Destination(
 
 data class Selection(val row: Listing? = null, val archive: Archive? = null, val pin: String,
                      val companionUpdate: Boolean = false)
-data class Found(val repo: Repo, val count: Int, val provided: Boolean, val pin: String)
+data class Found(val repo: Repo, val count: Int, val provided: Boolean, val devicePin: String)
 
 class PhoneModel(private val app: Application) : AndroidViewModel(app) {
     private val preferences = app.getSharedPreferences("phones", Application.MODE_PRIVATE)
@@ -61,9 +61,8 @@ class PhoneModel(private val app: Application) : AndroidViewModel(app) {
 
     init {
         viewModelScope.launch {
-            destination.map { Triple(it.target, it.sources, it.all) }.distinctUntilChanged().collect { (target, sources, all) ->
-                catalog.refresh(target, sources, all)
-            }
+            destination.map { CatalogQuery(it.target, it.sources, it.filters.all, it.filters.repo) }
+                .distinctUntilChanged().collect { catalog.refresh(it) }
         }
         app.cacheDir.listFiles()?.filter { it.name.startsWith("out-") || it.name.startsWith("agent") }?.forEach { it.delete() }
     }
@@ -80,19 +79,27 @@ class PhoneModel(private val app: Application) : AndroidViewModel(app) {
         if (!choose && existing == null) return
         val updated = link.copy(alias = alias ?: existing?.alias ?: link.alias)
         val links = if (existing == null) old.links + updated else old.links.map { if (it.pin == link.pin) updated else it }
+        val filterRemoved = old.selected == link.pin && old.filters.repo.isNotEmpty() &&
+            link.state.sources.repos.none { it.enabled && it.key == old.filters.repo }
         save(old.copy(links = links,
             selected = if (choose) link.pin else old.selected,
             online = if (online) old.online + link.pin else old.online - link.pin,
-            all = if (choose) false else old.all))
+            filters = if (choose || filterRemoved) Filters() else old.filters))
     }
 
     fun select(link: Link) {
-        save(destination.value.copy(selected = link.pin, all = false))
+        save(destination.value.copy(selected = link.pin, filters = Filters()))
         synchronize(false)
     }
 
-    fun preview(platform: Platform) = save(destination.value.copy(selected = "", preview = platform, all = false))
-    fun showAll(all: Boolean) { destination.update { it.copy(all = all) } }
+    fun preview(platform: Platform) = save(destination.value.copy(selected = "", preview = platform, filters = Filters()))
+    fun filter(filters: Filters) {
+        destination.update { dest ->
+            if (filters.repo.isEmpty() || dest.sources.repos.any { it.enabled && it.key == filters.repo }) {
+                dest.copy(filters = filters)
+            } else dest.copy(filters = Filters())
+        }
+    }
 
     fun edit(link: Link, name: String, address: String) {
         val alias = name.singleLine(48)
@@ -160,18 +167,26 @@ class PhoneModel(private val app: Application) : AndroidViewModel(app) {
         }
     }
 
+    // Only read-only requests may fall back to another address. Each connection
+    // authenticates the same paired receiver, even when discovery supplied the IP.
+    private suspend fun readStatus(current: Link): Link = withContext(Dispatchers.IO) {
+        val address = discovered.value[current.pin.take(16)]
+        if (address != null && address != current.endpoint) {
+            try {
+                return@withContext remote.sync(current.copy(endpoint = address))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                ensureActive()
+            }
+        }
+        remote.sync(current)
+    }
+
     private suspend fun sync(link: Link, silent: Boolean) = lock(link.pin).withLock {
         val current = destination.value.links.find { it.pin == link.pin } ?: return@withLock
-        val address = discovered.value[link.pin.take(16)]
-        val candidate = if (address != null) current.copy(endpoint = address) else current
         try {
-            val result = withContext(Dispatchers.IO) {
-                try { remote.sync(candidate) } catch (e: Exception) {
-                    if (candidate == current) throw e
-                    remote.sync(current)
-                }
-            }
-            remember(result)
+            remember(readStatus(current))
             if (!silent) events.tryEmit(Event.SYNCED)
         } catch (e: CancellationException) {
             throw e
@@ -179,6 +194,10 @@ class PhoneModel(private val app: Application) : AndroidViewModel(app) {
             destination.update { it.copy(online = it.online - link.pin) }
             if (!silent) error.value = e.issue(Issue.CONNECTION)
         }
+    }
+
+    fun reconnect() = work(Stage.CONNECT) {
+        destination.value.link?.let { sync(it, silent = false) }
     }
 
     fun synchronize(manual: Boolean = true) {
@@ -257,7 +276,7 @@ class PhoneModel(private val app: Application) : AndroidViewModel(app) {
             val old = destination.value
             val links = old.links.filterNot { it.pin == link.pin }
             save(old.copy(links = links, selected = if (old.selected == link.pin) links.firstOrNull()?.pin.orEmpty() else old.selected,
-                online = old.online - link.pin, all = false))
+                online = old.online - link.pin, filters = Filters()))
         }
         events.emit(Event.REMOVED)
     }
@@ -271,17 +290,40 @@ class PhoneModel(private val app: Application) : AndroidViewModel(app) {
         require(link.state.sources.repos.none { it.url == url }) { Issue.DUPLICATE.name }
         val info = withContext(Dispatchers.IO) { catalog.store.inspect(url, expected) }
         val title = name.singleLine(80).ifBlank { if (url == Repo.OFFICIAL.url) "F-Droid" else URI(url).host }
+        require(destination.value.selected == link.pin) { Issue.WRONG_DEVICE.name }
         found.value = Found(Repo(url, info.fingerprint, title).validated(), info.count, expected.isNotEmpty(), link.pin)
     }
 
-    fun applySources(original: Link, repos: List<Repo>) = work(Stage.SYNC) {
-        require(original.pin == destination.value.selected) { Issue.WRONG_DEVICE.name }
-        lock(original.pin).withLock {
-            val revision = original.state.sources.revision
-            val proposed = original.state.sources.change(revision, repos).copy(revision = revision)
-            val snapshot = withContext(Dispatchers.IO) { remote.sync(original, proposed) }
-            remember(snapshot)
-            found.value = null
+    fun addRepository(verified: Found) = editSources(verified.devicePin) { link ->
+        // The last heartbeat can have expired while reviewing the fingerprint.
+        // Re-read before appending so another phone's changes are preserved.
+        require(found.value == verified) { Issue.BAD_REPO.name }
+        val fresh = readStatus(link)
+        remember(fresh)
+        require(destination.value.selected == fresh.pin) { Issue.WRONG_DEVICE.name }
+        require(found.value == verified) { Issue.BAD_REPO.name }
+        val proposed = fresh.state.sources.proposeAddition(verified.repo) ?: return@editSources fresh
+        withContext(Dispatchers.IO) { remote.sync(fresh, proposed) }
+    }
+
+    fun applySources(original: Link, repos: List<Repo>) = editSources(original.pin) { link ->
+        // Destructive edits must still match the exact revision the user saw.
+        val proposed = original.state.sources.propose(repos)
+        withContext(Dispatchers.IO) { remote.sync(link, proposed) }
+    }
+
+    private fun editSources(pin: String, edit: suspend (Link) -> Link) = work(Stage.SYNC) {
+        lock(pin).withLock {
+            val link = requireNotNull(destination.value.link?.takeIf { it.pin == pin }) { Issue.WRONG_DEVICE.name }
+            try {
+                remember(edit(link))
+                found.value = null
+            } catch (e: Exception) {
+                if (e.issue() in listOf(Issue.CONNECTION, Issue.TIMEOUT, Issue.CERTIFICATE)) {
+                    destination.update { it.copy(online = it.online - pin) }
+                }
+                throw e
+            }
         }
         events.emit(Event.REPOS)
     }
@@ -296,7 +338,7 @@ class PhoneModel(private val app: Application) : AndroidViewModel(app) {
         val peer = checkNotNull(current.links.firstOrNull { it.pin == link.pin && it.pin in current.online }) {
             Issue.CONNECTION.name
         }
-        if (current.selected != peer.pin) save(current.copy(selected = peer.pin, all = false))
+        if (current.selected != peer.pin) save(current.copy(selected = peer.pin, filters = Filters()))
         val archive = withContext(Dispatchers.IO) { app.prepareCompanionUpdate(peer.state.device) }
         selection.value = Selection(archive = archive, pin = peer.pin, companionUpdate = true)
     }

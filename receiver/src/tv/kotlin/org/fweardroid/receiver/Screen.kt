@@ -67,7 +67,8 @@ import org.fweardroid.shared.R.string as S
     val error by engine.error.collectAsStateWithLifecycle()
     val prompt by engine.prompt.collectAsStateWithLifecycle()
     val keep by engine.background.collectAsStateWithLifecycle()
-    val all by engine.showAll.collectAsStateWithLifecycle()
+    val options = engine.currentSearch(page, repos)
+    val all = options.all
     val context = LocalContext.current
     val changeConnection = connectionToggle(engine)
     val installAccess = installAccess(engine)
@@ -82,6 +83,7 @@ import org.fweardroid.shared.R.string as S
             managed != null -> selectedRepo = ""
             remove != null -> remove = null
             page == Screen.DETAILS -> page = prior
+            page == Screen.SEARCH && options.source != null -> page = Screen.REPOS
             page == Screen.REPO_ADD -> page = Screen.REPOS
             else -> page = Screen.STORE
         }
@@ -184,7 +186,13 @@ import org.fweardroid.shared.R.string as S
             Text(managed.url.ltr(), color = Mint)
             SmallText(t(S.fingerprint) + " · " + managed.pin.chunked(8).joinToString(" ").ltr())
             FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                TvButton(t(if (managed.enabled) S.disable else S.enable), Icons.Rounded.PowerSettingsNew, auto = true) {
+                if (managed.enabled) TvButton(t(S.explore), Icons.Rounded.Explore, auto = true) {
+                    selectedRepo = ""
+                    query = ""
+                    engine.searchOptions.value = SearchOptions(all = true, source = managed)
+                    page = Screen.SEARCH
+                }
+                TvButton(t(if (managed.enabled) S.disable else S.enable), Icons.Rounded.PowerSettingsNew, auto = !managed.enabled) {
                     saveRepos(repos.map { if (it == managed) it.copy(enabled = !it.enabled) else it })
                 }
                 if (managed != repos.firstOrNull()) TvButton(t(S.priority), Icons.Rounded.VerticalAlignTop) {
@@ -232,13 +240,19 @@ import org.fweardroid.shared.R.string as S
                                     OutlinedTextField(query, { query = it }, Modifier.weight(1f), placeholder = { Text(t(S.search_hint)) },
                                         leadingIcon = { Icon(Icons.Rounded.Search, null) }, singleLine = true)
                                     TvButton(t(S.all_apps), if (all) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked) {
-                                        engine.showAll.value = !all
+                                        engine.searchOptions.value = options.copy(all = !all)
+                                    }
+                                }
+                                if (options.source != null) {
+                                    TvButton(options.source.title, Icons.Rounded.Close, Modifier.padding(bottom = 10.dp)) {
+                                        engine.searchOptions.value = SearchOptions()
                                     }
                                 }
                             }
                             val search = page == Screen.SEARCH
-                            val rows = remember(library.rows, query, page, all) {
-                                library.rows.search(if (search) query else "").filter { search && all || it.support(Platform.TV) != Support.OTHER }
+                            val rows = remember(library.rows, query, page, options) {
+                                if (search) library.rows.browse(query, Platform.TV, all, options.key)
+                                else library.rows.browse("", Platform.TV, all = false)
                             }
                             TvStore(rows, library.ready, search, all, show)
                         }

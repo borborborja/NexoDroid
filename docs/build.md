@@ -6,7 +6,7 @@
 
 Download from [GitHub Releases](https://github.com/borborborja/NexoDroid/releases). The **phone APK** includes both receivers. The standalone **wear** and **tv** APKs are useful for a manual installation or for testing. A release folder also includes the application sources, the LGPL library sources and `SHA256SUMS`.
 
-Download [SHA256SUMS](https://github.com/borborborja/NexoDroid/releases/download/v0.1.2/SHA256SUMS) alongside the files you want to check in an otherwise empty directory. Use [Android SDK Build Tools](https://developer.android.com/tools/apksigner) to verify each APK. On Linux, run these commands with Build Tools on your path. Check for an `OK` line for each downloaded file.
+Download [SHA256SUMS](https://github.com/borborborja/NexoDroid/releases/download/v0.1.3/SHA256SUMS) alongside the files you want to check in an otherwise empty directory. Use [Android SDK Build Tools](https://developer.android.com/tools/apksigner) to verify each APK. On Linux, run these commands with Build Tools on your path. Check for an `OK` line for each downloaded file.
 
 ```sh
 sha256sum --ignore-missing -c SHA256SUMS
@@ -15,7 +15,7 @@ for apk in NexoDroid-*.apk; do
 done
 ```
 
-All three **0.1.2** distribution APKs have the same signer certificate SHA-256 digest as the 0.1.0 release.
+All three **0.1.3** distribution APKs have the same signer certificate SHA-256 digest as the 0.1.0 release.
 
 ```text
 308917e09425ac73ab08152157820373b88ec11d793aa0dc1cf3747fffc5b62b
@@ -63,7 +63,7 @@ Open the app and follow [the setup guide](setup.md). Debug and release builds us
 Use a fresh checkout on Linux. Check out the release tag and build with JDK 21, Android platform 36, Build Tools 35.0.0, Git, Python 3.12 and the SDK tools described above. Keep the virtual environment outside the tracked source tree.
 
 ```sh
-git clone --branch v0.1.2 --depth 1 https://github.com/borborborja/NexoDroid.git
+git clone --branch v0.1.3 --depth 1 https://github.com/borborborja/NexoDroid.git
 cd NexoDroid
 python3 -m venv .local/repro
 . .local/repro/bin/activate
@@ -72,15 +72,15 @@ tools/release.sh --reproduce
 (cd dist && sha256sum -c SHA256SUMS)
 ```
 
-[The release manifest](../signatures/v0.1.2.json) holds only public APK signing blocks, offsets and SHA-256 digests. The build first compiles both receivers from source. [apksigcopier](https://github.com/obfusk/apksigcopier) applies their public signatures and Android verifies them before they enter the phone assets. The phone itself is then built unsigned. The release script applies the phone signature, checks the expected signer and compares each complete APK with its recorded digest. An altered payload cannot pass these checks. This procedure only reproduces an existing signed build. Use a debug build or your own key for modified code.
+[The release manifest](../signatures/v0.1.3.json) holds only public APK signing blocks, offsets and SHA-256 digests. The build first compiles both receivers from source. [apksigcopier](https://github.com/obfusk/apksigcopier) applies their public signatures and Android verifies them before they enter the phone assets. The phone itself is then built unsigned. The release script applies the phone signature, checks the expected signer and compares each complete APK with its recorded digest. An altered payload cannot pass these checks. This procedure only reproduces an existing signed build. Use a debug build or your own key for modified code.
 
 Release builds omit AGP's encrypted dependency data and the Git revision field. The latter would make the release commit depend on its own hash since it contains the public signatures. The tag and source archive identify the release. The script starts from a clean compiler state to avoid differences from incremental Compose compilation.
 
 The three signed APKs should be byte-identical across builds. Git's gzip implementation can vary between systems, so two source downloads can differ in compressed size even when the tar streams match. Always use the published checksum to verify the published download. To compare a local archive with the public tag independently, run these two commands in the checkout. The digests of the uncompressed streams should match.
 
 ```sh
-gzip -dc dist/NexoDroid-0.1.2-source.tar.gz | sha256sum
-git archive --format=tar --prefix=NexoDroid-0.1.2/ v0.1.2 | sha256sum
+gzip -dc dist/NexoDroid-0.1.3-source.tar.gz | sha256sum
+git archive --format=tar --prefix=NexoDroid-0.1.3/ v0.1.3 | sha256sum
 ```
 
 ## Sign a distribution
@@ -144,4 +144,4 @@ Run `tools/refresh_catalog.sh --refresh` to download the current official entry 
 
 Use `tools/refresh_catalog.sh --check` to reproduce the checked-in JSON Lines file from the exact locally cached `.local/catalog/entry.jar` and `.local/catalog/index.json`. The live index can change between downloads. A newer index will naturally generate a different list.
 
-The 0.1.2 starter catalog comes from F-Droid timestamp `1798305018932` and full index SHA-256 `3e3a9cade2fbf1b9d3e99a8137dad5627220bdd4f09918d9bbd321ca7e57e8ff`.
+The 0.1.3 starter catalog comes from F-Droid timestamp `1798305018932` and full index SHA-256 `3e3a9cade2fbf1b9d3e99a8137dad5627220bdd4f09918d9bbd321ca7e57e8ff`.

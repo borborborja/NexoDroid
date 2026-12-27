@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/borborborja/NexoDroid/releases/download/v0.1.2/NexoDroid-0.1.2-phone.apk">Download the phone APK · 0.1.2</a></strong> · <a href="https://github.com/borborborja/NexoDroid/releases/latest">All downloads</a> · <a href="docs/build.md#check-a-download">Verify</a><br>
+  <strong><a href="https://github.com/borborborja/NexoDroid/releases/download/v0.1.3/NexoDroid-0.1.3-phone.apk">Download the phone APK · 0.1.3</a></strong> · <a href="https://github.com/borborborja/NexoDroid/releases/latest">All downloads</a> · <a href="docs/build.md#check-a-download">Verify</a><br>
   <a href="https://github.com/borborborja/NexoDroid/actions/workflows/android.yml"><img src="https://github.com/borborborja/NexoDroid/actions/workflows/android.yml/badge.svg?branch=main" alt="Android build status"></a>
 </p>
 
@@ -31,9 +31,9 @@
   </tr>
 </table>
 
-**0.1.2 · First public release.** Start with [the Android phone APK](https://github.com/borborborja/NexoDroid/releases/download/v0.1.2/NexoDroid-0.1.2-phone.apk). It contains the signed watch and TV apps. A build from source also includes both companions. The three apps run without an account, analytics SDK, relay server or cloud pairing service.
+**0.1.3 · Custom repositories.** Start with [the Android phone APK](https://github.com/borborborja/NexoDroid/releases/download/v0.1.3/NexoDroid-0.1.3-phone.apk). It contains the signed watch and TV apps. A build from source also includes both companions. The three apps run without an account, analytics SDK, relay server or cloud pairing service.
 
-Already using F-WearDroid 0.1.0 or NexoDroid 0.1.1? Install the new phone APK over it, open **Devices** and use **Update NexoDroid** for each connected watch and TV. [Keep your existing links and repositories](docs/setup.md#upgrading-from-f-weardroid).
+Already using F-WearDroid or an earlier NexoDroid release? Install the new phone APK over it, open **Devices** and use **Update NexoDroid** for each connected watch and TV. [Keep your existing links and repositories](docs/setup.md#upgrading-from-f-weardroid).
 
 The screenshots above are from Android emulators running the apps. The project still needs feedback from physical watches and TVs. [Tested configurations and limits](docs/testing.md).
 
@@ -45,6 +45,8 @@ The screenshots above are from Android emulators running the apps. The project s
 4. **Add another phone.** Open **Linked phones → Add a phone** on the receiver. On the new phone, choose **Link a device → Scan QR code**. Compare the six digits on both screens. Approve on the watch or TV only if they match.
 
 Already installed the separate watch or TV APK? Use step 4, including for the first phone. The [illustrated setup guide](docs/setup.md) covers QR images, manual codes, manufacturer differences and reconnection.
+
+**Adding a repository?** Choose the device, open **Repos** and paste the full F-Droid link, including the fingerprint. If the device goes offline, open NexoDroid there on the same Wi-Fi and retry from the form. After saving, use **Explore** on the repository card to see its apps, including phone builds. [How to verify and browse a repository](docs/setup.md#4-updates-and-repositories).
 
 ## One phone, several devices. One TV, several phones.
 

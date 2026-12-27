@@ -4,6 +4,22 @@
 
 This is an emulator-tested preview. We used local Android SDK virtual devices, real Android package installers and repository data. The screenshots in this repository were captured from the running applications. The hardware, camera lens and power behavior of a retail device remain unverified.
 
+## Custom repositories · 0.1.3
+
+We reproduced a disabled **Trust and add** button on 0.1.2 by closing the receiver after opening the repository form. The phone could verify the remote index independently, but the next failed device check disabled confirmation without an explanation.
+
+We tested the fix on two Android 14 phone emulators, a round Wear OS 6 emulator and Android TV on API 36. We forwarded local connections between the isolated emulator networks. The primary phone and receivers used signed release APKs. The second phone used a debug build.
+
+| Test | Result |
+| --- | --- |
+| Upgrade in place | The primary phone kept both links. It delivered the new Wear OS and TV APKs through **Update NexoDroid**. After local confirmation, Android kept the original install times. Both receivers reconnected and retained their separate lists. |
+| Paste a signed HTTPS link or supply the fingerprint separately | The correct fingerprint matched a 12-package F-Droid v2 index. A one-digit change to the expected fingerprint prevented confirmation. |
+| Disconnect before saving | The editor retained the verified source while offline. After reopening the watch app, **Try again** restored the connection. Only **Trust and add** saved the source. |
+| Two phones sharing one TV | One phone disabled a source while the other reviewed a new one. Adding the new source preserved the disabled setting. Both phones showed the new list. The watch kept its own settings. |
+| Explore a source without watch or TV declarations | The phone showed all 12 entries for the emulated watch and TV, marked as having unconfirmed compatibility. Both receivers could open the repository directly. We did not test the operation of all 12 third-party apps. |
+
+The [illustrated walkthrough](setup.md#4-updates-and-repositories) uses a separate public example. The signed index there advertised 1,406 packages and the emulated TV had 1,298 results after filtering. Counts change as publishers update their indexes.
+
 ## First public release · 0.1.2
 
 We paired an Android 14 phone with a 454 × 454 Wear OS 6 watch and an Android TV on API 36, all running 0.1.1. We upgraded the phone to 0.1.2, then used **Devices → Update NexoDroid** for each receiver. Both receivers displayed the package details and Android's update prompt. We approved the TV update with the D-pad and the watch update on the round screen.

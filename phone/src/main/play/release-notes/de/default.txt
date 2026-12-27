@@ -1,1 +1,1 @@
-Erste öffentliche Version für Smartphone, Wear OS und Android TV. Die Oberfläche unterstützt 20 Sprachen.
+Wenn die Verbindung zur Uhr oder zum Fernseher abbricht, bleiben die geprüften Angaben beim erneuten Hinzufügen der Paketquelle auf dem Smartphone erhalten. Einzelne Paketquellen lassen sich auf allen Geräten durchsuchen. Auch Smartphone-Apps werden angezeigt, die sich auf dem jeweiligen Bildschirm eventuell schwer bedienen lassen.

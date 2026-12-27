@@ -1,1 +1,1 @@
-Rilis publik pertama untuk ponsel, Wear OS, dan Android TV. Antarmuka tersedia dalam 20 bahasa.
+Jika jam tangan atau TV terputus saat menambahkan repositori, coba lagi dari ponsel tanpa kehilangan data yang sudah diverifikasi. Jelajahi tiap repositori secara terpisah di semua perangkat. Aplikasi ponsel yang mungkin sulit digunakan di layar lain juga ditampilkan.

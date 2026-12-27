@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter
@@ -29,6 +30,18 @@ import org.fweardroid.shared.*
 import org.fweardroid.shared.R.string as S
 
 enum class Screen { STORE, SEARCH, DETAILS, APPS, PHONES, REPOS, REPO_ADD, LICENSES }
+
+@Composable fun ReceiverEngine.currentSearch(screen: Screen, repos: List<Repo>): SearchOptions {
+    val options by searchOptions.collectAsStateWithLifecycle()
+    // Keep the scope while reading app details, clear it on exit or a remote change.
+    LaunchedEffect(screen, options.source, repos) {
+        if (options.source != null &&
+            (options.source !in repos || (screen != Screen.SEARCH && screen != Screen.DETAILS))) {
+            searchOptions.value = SearchOptions()
+        }
+    }
+    return options
+}
 
 @Composable fun connectionToggle(engine: ReceiverEngine): () -> Unit {
     val context = LocalContext.current

@@ -1,1 +1,1 @@
-Primera versión pública para móvil, Wear OS y Android TV. Conserva los vínculos al actualizar. Interfaz en 20 idiomas.
+Si el reloj o la tele se desconectan al añadir un repositorio, puedes reintentarlo desde el móvil sin perder los datos verificados. Explora cada repositorio por separado en los tres dispositivos. Se incluyen apps de móvil que pueden ser difíciles de usar en otras pantallas.

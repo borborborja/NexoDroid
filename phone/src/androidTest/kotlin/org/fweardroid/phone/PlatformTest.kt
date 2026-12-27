@@ -3,6 +3,7 @@ package org.fweardroid.phone
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.fweardroid.core.*
+import org.fweardroid.shared.CatalogQuery
 import org.fweardroid.shared.LocalIdentity
 import org.fweardroid.shared.localized
 import org.fweardroid.shared.ownPackage
@@ -15,9 +16,12 @@ import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import java.net.InetAddress
+import java.net.ServerSocket
 import java.nio.file.Files
 import java.util.Locale
 import java.util.zip.ZipFile
+import kotlin.concurrent.thread
 
 /** No device changes or network calls. The APKs under test are the actual embedded assets. */
 @RunWith(AndroidJUnit4::class)
@@ -38,6 +42,29 @@ class PlatformTest {
         val error = runCatching(operation).exceptionOrNull()
         assertNotNull(error)
         assertEquals(issue, error!!.issue())
+    }
+
+    @Test fun aDisconnectedReceiverIsNotReportedAsAnInvalidPairing() {
+        val target = Device.preview(Platform.TV)
+        val client = LinkClient(LocalIdentity.instance)
+        ServerSocket(0, 1, InetAddress.getByName("127.0.0.1")).use { server ->
+            val link = Link("a".repeat(64), Endpoint("127.0.0.1", server.localPort), Snapshot(target, Sources()))
+            val peer = thread { server.accept().use { it.getInputStream().read(ByteArray(4096)) } }
+            val failure = runCatching { client.sync(link) }.exceptionOrNull()
+            peer.join(3000)
+            assertNotNull(failure)
+            assertEquals(failure!!.stackTraceToString(), Issue.CONNECTION, failure.issue())
+        }
+    }
+
+    @Test fun aSingleRepositoryViewDoesNotRequestAnUnrelatedFullIndex() {
+        val repo = Repo("https://example.test/repo", "b".repeat(64), "Custom")
+        val sources = Sources(repos = listOf(Repo.OFFICIAL, repo))
+        val query = CatalogQuery(Device.preview(Platform.WEAR), sources, all = true, focus = repo.key)
+        assertTrue(query.needsFull(repo))
+        assertFalse(query.needsFull(Repo.OFFICIAL))
+        assertTrue(query.copy(focus = "").needsFull(Repo.OFFICIAL))
+        assertFalse(query.copy(all = false).needsFull(repo))
     }
 
     @Test fun companionsAreSignedForTheirOwnScreen() {

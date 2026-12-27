@@ -130,6 +130,34 @@ class CatalogTest {
         assertTrue(listings(listOf(own.copy(enabled = false) to listOf(app)), watch).isEmpty())
     }
 
+    @Test fun repositoryViewIncludesUnlabelledAppsButStillRequiresCompatibleHardware() {
+        val (url, pin) = Repo.address("https://example.test/fdroid/repo?fingerprint=${fingerprint.uppercase()}")
+        val repo = Repo(url, pin, "Custom").validated()
+        assertEquals("https://example.test/fdroid/repo/entry.jar", repo.resolve("entry.jar"))
+        assertEquals(fingerprint, repo.pin)
+        val touch = "android.hardware.touchscreen"
+        val source = dir.resolve("custom.json").apply {
+            writeText("""{"repo":{"timestamp":100},"packages":{
+                "$id":{"metadata":{"name":{"en-US":"Timer"}},"versions":{"v1":${version(1, touch)}}}
+            }}""")
+        }
+        val entry = IndexEntry(100, Blob("/index-v2.json", source.sha256(), source.length()), fingerprint, 1)
+        val cache = dir.resolve("custom.gz")
+        compactIndex(source, entry, cache, Locale.US)
+        val device = watch.copy(features = watch.features + touch)
+        assertTrue(cache.readCatalog(device, false).apps.isEmpty())
+        val row = listings(listOf(repo to cache.readCatalog(device, true).apps), device).single()
+        assertEquals(id, row.app.id)
+        assertEquals(Support.OTHER, row.support(Platform.WEAR))
+        val rows = listOf(row)
+        assertTrue(rows.browse("", Platform.WEAR, false, repo.key).isEmpty())
+        assertTrue(rows.browse("", Platform.WEAR, true, Repo.OFFICIAL.key).isEmpty())
+        assertEquals(rows, rows.browse("timer", Platform.WEAR, true, repo.key))
+        assertTrue(rows.browse("missing", Platform.WEAR, true, repo.key).isEmpty())
+        assertTrue(cache.readCatalog(watch, true).apps.isEmpty())
+        assertTrue(cache.readCatalog(device.copy(abis = listOf("x86_64")), true).apps.isEmpty())
+    }
+
     @Test fun rejectsIncompleteDownloadsAndKeepsLastVerifiedCatalog() {
         val source = dir.resolve("index.json").apply { writeBytes(index(50)) }
         val dest = dir.resolve("apps.fwd")

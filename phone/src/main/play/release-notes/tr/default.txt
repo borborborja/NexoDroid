@@ -1,1 +1,1 @@
-Telefon, Wear OS ve Android TV için herkese açık ilk sürüm. Arayüz 20 dili destekler.
+Depo eklerken saat veya TV bağlantısı kesilirse doğrulanan bilgileri kaybetmeden telefondan tekrar deneyin. Her cihazda depoları ayrı ayrı inceleyebilirsiniz. Diğer ekranlarda kullanımı zor olabilecek telefon uygulamaları da gösterilir.

@@ -25,6 +25,11 @@ data class Library(
     val updates get() = rows.filter { it.hasUpdate }
 }
 
+data class CatalogQuery(val target: Device, val sources: Sources, val all: Boolean = false, val focus: String = "") {
+    // Opening one repository must not require replacing unrelated starter indexes.
+    fun needsFull(repo: Repo) = all && (focus.isEmpty() || focus == repo.key)
+}
+
 class CatalogModel(private val context: Context, private val scope: CoroutineScope) {
     private var locale = context.resources.configuration.locales[0]
     private fun catalogStore() = CatalogStore(File(context.filesDir, "catalogs/${locale.toLanguageTag()}"),
@@ -36,9 +41,9 @@ class CatalogModel(private val context: Context, private val scope: CoroutineSco
         locale = next
         store = catalogStore()
         seeded = false
-        current?.let { (device, sources, all) ->
+        current?.let { query ->
             current = null
-            refresh(device, sources, all)
+            refresh(query)
         }
     }
     private val lastChecked = context.getSharedPreferences("last-check", Context.MODE_PRIVATE)
@@ -46,11 +51,11 @@ class CatalogModel(private val context: Context, private val scope: CoroutineSco
     val library = MutableStateFlow(Library())
     private var seeded = false
     private var load: Job? = null
-    private var current: Triple<Device, Sources, Boolean>? = null
+    private var current: CatalogQuery? = null
 
     /** All UI callers run on the main thread. A switch of receiver must never show the previous inventory. */
-    fun refresh(target: Device, sources: Sources, all: Boolean = false, force: Boolean = false, full: Boolean = all) {
-        val key = Triple(target, sources, all)
+    fun refresh(key: CatalogQuery, force: Boolean = false, full: Boolean = false) {
+        val (target, sources, all) = key
         if (!force && key == current && (library.value.ready || load?.isActive == true)) return
         if (key != current) library.value = Library()
         current = key
@@ -71,7 +76,8 @@ class CatalogModel(private val context: Context, private val scope: CoroutineSco
                 val results = linkedMapOf<Repo, Catalog>()
                 fun publish(busy: Transfer? = null) {
                     task.ensureActive()
-                    library.value = Library(listings(results.map { it.key to it.value.apps }, target),
+                    // A focused source may finish first. Preserve the configured priority.
+                    library.value = Library(listings(repos.mapNotNull { repo -> results[repo]?.let { repo to it.apps } }, target),
                         results.mapKeys { it.key.key }.mapValues { it.value.header.timestamp },
                         errors.toMap(), busy, true, results.size == repos.size && results.values.all { it.header.complete })
                 }
@@ -91,13 +97,14 @@ class CatalogModel(private val context: Context, private val scope: CoroutineSco
                 }
                 for (repo in repos) read(repo)
                 publish()
-                for (repo in repos) {
+                for (repo in repos.sortedByDescending { it.key == key.focus }) {
                     val now = System.currentTimeMillis()
-                    val missing = results[repo] == null || full && results[repo]?.header?.complete != true
+                    val needFull = full || key.needsFull(repo)
+                    val missing = results[repo] == null || needFull && results[repo]?.header?.complete != true
                     if (!force && !missing && now - lastChecked.getLong(repo.key, 0) in 0 until TimeUnit.HOURS.toMillis(6)) continue
                     task.ensureActive()
                     try {
-                        val changed = selected.sync(repo, full) { transfer ->
+                        val changed = selected.sync(repo, needFull) { transfer ->
                             task.ensureActive()
                             library.update { it.copy(loading = transfer) }
                         }
@@ -116,6 +123,6 @@ class CatalogModel(private val context: Context, private val scope: CoroutineSco
         }
     }
 
-    fun reload() { current?.let { refresh(it.first, it.second, it.third, force = true) } }
-    fun complete() { current?.let { refresh(it.first, it.second, it.third, force = true, full = true) } }
+    fun reload() { current?.let { refresh(it, force = true) } }
+    fun complete() { current?.let { refresh(it, force = true, full = true) } }
 }

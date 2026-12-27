@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/borborborja/NexoDroid/releases/tag/v0.1.3) · Custom repositories
+
+- Fix a disabled **Trust and add** button when a paired watch or TV goes offline. The phone keeps the verified form open and checks the receiver again on confirmation.
+- Show the fingerprint from a pasted link in its own field. An independently entered fingerprint must still match.
+- Append to the receiver’s latest repository list so edits from another phone survive. Retrying after a lost reply preserves the existing source and its priority.
+- Open **Explore** from a repository on the phone, watch or TV to include eligible phone builds. Device requirements and signature checks still apply.
+
 ## [0.1.2](https://github.com/borborborja/NexoDroid/releases/tag/v0.1.2) · First public release
 
 - Download the phone APK with both companions, or install the separate Wear OS and Android TV packages. Existing installations can update in place.

@@ -4,6 +4,7 @@
 *.iml
 **/build/
 .local/
+/.codex-attachments/
 local.properties
 *.jks
 *.keystore

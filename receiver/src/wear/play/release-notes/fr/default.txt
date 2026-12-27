@@ -1,1 +1,1 @@
-Première version publique pour téléphone, Wear OS et Android TV. Interface en 20 langues.
+Si la montre ou le téléviseur se déconnecte pendant l’ajout d’un dépôt, réessayez depuis le téléphone sans perdre les informations vérifiées. Explorez chaque dépôt séparément sur les trois appareils. Certaines applications mobiles peuvent être difficiles à utiliser sur d’autres écrans.

@@ -1,1 +1,1 @@
-Primeira versión pública para móbil, Wear OS e Android TV. Interface en 20 idiomas.
+Se o reloxo ou a televisión se desconectan ao engadir un repositorio, podes tentalo de novo desde o móbil sen perder os datos verificados. Explora cada repositorio por separado nos tres dispositivos. Inclúense aplicacións de móbil que poden ser difíciles de usar noutras pantallas.

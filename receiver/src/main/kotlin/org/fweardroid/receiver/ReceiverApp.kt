@@ -46,6 +46,9 @@ class BootstrapReceiver : BroadcastReceiver() {
 }
 
 data class Prompt(val request: Approval, val response: CompletableFuture<Boolean>)
+data class SearchOptions(val all: Boolean = false, val source: Repo? = null) {
+    val key get() = source?.key.orEmpty()
+}
 data class Review(val apk: Archive, val from: String, val repository: String, val warnings: List<String>,
                   val officialSource: Boolean)
 
@@ -56,7 +59,7 @@ class ReceiverEngine(val app: ReceiverApp) : TargetHost {
     private val prefs = app.getSharedPreferences("receiver", Context.MODE_PRIVATE)
     val config = MutableStateFlow(prefs.getString("config", null)?.let { codec.decodeFromString<ReceiverConfig>(it) } ?: ReceiverConfig())
     val inventory = MutableStateFlow(Device(modelName, platform))
-    val showAll = MutableStateFlow(false)
+    val searchOptions = MutableStateFlow(SearchOptions())
     override val gate = PairingGate { SystemClock.elapsedRealtime() }
     override val inbox = File(app.filesDir, "inbox").apply { mkdirs() }
     private val staged = inbox.resolve("review.apk")
@@ -117,10 +120,11 @@ class ReceiverEngine(val app: ReceiverApp) : TargetHost {
             ready.set(true)
         }
         scope.launch {
-            combine(inventory, config.map { it.sources }, showAll) { target, sources, all -> Triple(target, sources, all) }
-                .distinctUntilChanged().collect { (target, sources, all) ->
-                    if (target.api > 0) catalog.refresh(target, sources, all)
-                }
+            combine(inventory, config.map { it.sources }, searchOptions) { target, sources, search ->
+                CatalogQuery(target, sources, search.all, search.key)
+            }.distinctUntilChanged().collect { query ->
+                if (query.target.api > 0) catalog.refresh(query)
+            }
         }
     }
 

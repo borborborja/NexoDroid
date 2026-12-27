@@ -116,6 +116,18 @@ data class Repo(val url: String, val pin: String, val title: String, val enabled
 
 @Serializable
 data class Sources(val revision: Long = 0, val repos: List<Repo> = listOf(Repo.OFFICIAL)) {
+    /** A controller validates its proposal, but only the receiver advances the revision. */
+    fun propose(next: List<Repo>) = change(revision, next).copy(revision = revision)
+
+    /** A lost reply can leave an already committed addition on the receiver. Never
+     * replace a different key, change priority or re-enable a disabled source on retry. */
+    fun proposeAddition(repo: Repo): Sources? {
+        repo.validated()
+        val existing = repos.firstOrNull { it.url == repo.url }
+        if (existing != null && existing.pin == repo.pin && existing.enabled) return null
+        return propose(repos + repo)
+    }
+
     fun change(previousRevision: Long, next: List<Repo>): Sources {
         require(revision == previousRevision) { Issue.REPO_CONFLICT.name }
         require(next.size <= 32 && next.distinctBy { it.url }.size == next.size) {
@@ -203,6 +215,13 @@ fun List<Listing>.search(query: String): List<Listing> {
     if (terms.isEmpty()) return this
     return filter { row -> terms.all(row.searchText::contains) }
 }
+
+/** Filter already ranked, compatible releases. A repository view cannot override
+ * the receiver's package priority, hardware requirements or installed signers. */
+fun List<Listing>.browse(query: String, platform: Platform, all: Boolean, repoKey: String = "") =
+    search(query).filter {
+        (repoKey.isEmpty() || it.repo.key == repoKey) && (all || it.support(platform) != Support.OTHER)
+    }
 
 fun listings(catalogs: List<Pair<Repo, List<App>>>, target: Device): List<Listing> {
     val installed = target.installed.associateBy { it.id }
