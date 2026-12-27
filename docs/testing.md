@@ -14,9 +14,9 @@ This is an emulator-tested preview. The following checks were performed during d
 | Wear OS 5, API 34 | 384 × 384 round | Manual and QR links, Arabic layout, approval, rejection, repository management, interrupted review recovery and full catalog search. |
 | Wear OS, API 28 | 384 × 384 round | Install and launch of the receiver and catalog UI. Some current watch apps require a newer API. |
 | Android TV, API 36 | 1920 × 1080 | ADB install, D-pad navigation, QR approval, two phones, custom repositories, background listener, revocation and system installation. |
-| Android TV, API 26 | 1920 × 1080 | Install, launch, local catalog, app images and remote focus. |
+| Android TV, API 26 | 1920 × 1080 | Legacy ADB installation from a phone, automatic first link, independent sync, local catalog, app images and remote focus. |
 
-The modern virtual devices used the emulator's shared Wi-Fi network. The virtual TV needed a test-only request for its secondary Wi-Fi transport because its default Ethernet address was isolated. The Android 8 phone used a forwarded loopback route to the receiver because its emulator network was separate. This verified the application protocol on API 26. It did not test LAN discovery on that older OS. The camera test fed the receiver's actual invitation to a virtual camera. File selection was tested separately with camera permission denied.
+The modern virtual devices used the emulator's shared Wi-Fi network. The virtual TV needed a test-only request for its secondary Wi-Fi transport because its default Ethernet address was isolated. The Android 8 phone used a forwarded loopback route to the receiver because its emulator network was separate. This verified the application protocol on API 26. It did not test LAN discovery on that older OS. The legacy TV test also used loopback port forwarding to reach the emulator’s ADB service. The phone registered itself with the TV and synchronized over the separate app link after the ADB route was removed. The camera test fed the receiver's actual invitation to a virtual camera. File selection was tested separately with camera permission denied.
 
 ## Findings from the official repository
 
@@ -45,10 +45,11 @@ python3 tools/check_docs.py
 tools/verify_apks.sh debug
 ```
 
-- The [JVM tests](../core/src/test/kotlin/org/fweardroid/core) cover local TLS with two phones, invitations and expiry, matching PINs, denial and disconnect during approval, conflicting edits, transfers, revocation and persistence. Catalog tests use signed local fixtures over HTTPS to check signer continuity, metadata, device requirements, stable releases, search, digests, updates and rollback.
+- The 16 [JVM tests](../core/src/test/kotlin/org/fweardroid/core) cover local TLS with two phones, invitations and expiry, matching PINs, denial and disconnect during approval, conflicting edits, transfers, revocation and persistence. Catalog tests use signed local fixtures over HTTPS to check signer continuity, metadata, device requirements, stable releases, search, digests, updates and rollback.
 - The translation checker requires the same keys and formatting parameters in every language. Phone and small-watch home screens were exercised in all 20 languages. This does not substitute for complete linguistic or accessibility review.
 - Android lint completed without errors. Warnings include dependency version suggestions, optional API attributes, Kotlin conveniences, locale qualifiers and the ADB library's trust manager. Read the [security notes](../SECURITY.md) before using ADB.
-- On a signed build, run `tools/verify_apks.sh release` as well. A successful verification checks both embedded APKs, shared signer, package IDs, APK alignment and packaged assets.
+- A clean export of the source built with the Gradle build cache disabled and no distribution key. The local AAR substitution was also tested with the upstream artifact.
+- On a signed build, run `tools/verify_apks.sh release` as well. A successful verification checks both embedded APKs, shared signer, package IDs, ZIP and 64-bit ELF alignment and packaged assets. A physical 16 KiB-page device was not available.
 
 ### Android instrumentation
 
