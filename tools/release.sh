@@ -29,7 +29,9 @@ commit="$(git rev-parse HEAD)"
 
 python3 tools/check_translations.py
 python3 tools/check_docs.py
-./gradlew :core:test :phone:assembleRelease :phone:lintDebug :shared:lintDebug \
+# Kotlin incremental output can differ from a fresh Compose build.
+./gradlew --no-build-cache -Pkotlin.incremental=false clean :core:test :phone:assembleRelease \
+    :phone:lintDebug :shared:lintDebug \
     :receiver:lintWearDebug :receiver:lintTvDebug
 version="$(python3 -c 'import json; print(json.load(open("phone/build/outputs/apk/release/output-metadata.json"))["elements"][0]["versionName"])')"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-._a-zA-Z0-9]*)$ ]]
