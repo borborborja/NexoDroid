@@ -25,7 +25,7 @@ python3 tools/check_docs.py
 tools/verify_apks.sh release
 version="$(python3 -c 'import json; print(json.load(open("phone/build/outputs/apk/release/output-metadata.json"))["elements"][0]["versionName"])')"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-._a-zA-Z0-9]*)$ ]]
-project="F-WearDroid-$version"
+project="NexoDroid-$version"
 cp phone/build/outputs/apk/release/phone-release.apk "$output/$project-phone.apk"
 for screen in wear tv; do
     cp "receiver/build/outputs/apk/$screen/release/receiver-$screen-release.apk" "$output/$project-$screen.apk"

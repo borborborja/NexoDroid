@@ -40,8 +40,8 @@ subprojects {
             bundle.language.enableSplit = false
             defaultConfig {
                 targetSdk = 36
-                versionCode = 1
-                versionName = "0.1.0"
+                versionCode = 2
+                versionName = "0.1.1"
             }
             if (signFile.isFile) {
                 val secrets = Properties().apply { signFile.inputStream().use(::load) }

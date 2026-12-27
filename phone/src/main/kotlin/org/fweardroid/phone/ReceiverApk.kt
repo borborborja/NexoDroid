@@ -9,6 +9,7 @@ import org.fweardroid.core.*
 import org.fweardroid.shared.ApkMetadata
 import org.fweardroid.shared.Archive
 import org.fweardroid.shared.inspectApk
+import org.fweardroid.shared.ownPackage
 import java.io.DataInputStream
 import java.io.File
 import java.nio.ByteBuffer
@@ -16,6 +17,29 @@ import java.util.zip.ZipFile
 
 fun Context.inspectForReceiver(file: File, device: Device, expected: Listing? = null, offer: Offer? = null): Archive =
     inspectApk(file, device, expected, offer, ::readNewerApk)
+
+val Device.hasCompanionUpdate: Boolean
+    get() = api > 0 && build in 1 until BuildConfig.VERSION_CODE
+
+/** Reuse the bundled installer over the existing link. Never accept a file path from the peer. */
+fun Context.prepareCompanionUpdate(device: Device): Archive {
+    require(device.hasCompanionUpdate) { Issue.DOWNGRADE.name }
+    val path = if (device.platform == Platform.WEAR) "wear.apk" else "tv.apk"
+    val file = File.createTempFile("out-", ".apk", cacheDir)
+    try {
+        assets.open(path).use { it.copyChecked(file, MAX_APK) }
+        val apk = inspectForReceiver(file, device)
+        val phone = ownPackage()
+        require(apk.dedicated && apk.app.id == device.platform.packageId) { Issue.WRONG_DEVICE.name }
+        require(apk.app.signer == phone.signer && apk.app.code == phone.code) { Issue.SIGNATURE.name }
+        // Android 8 cannot resolve @string/app_name in a newer Wear OS APK. Only
+        // use the phone label for a verified companion bundled in this release.
+        return if (apk.app.name == apk.app.id) apk.copy(app = apk.app.copy(name = phone.name)) else apk
+    } catch (e: Exception) {
+        file.delete()
+        throw e
+    }
+}
 
 /**
  * Old versions of PackageManager refuse to read archives whose minSdk exceeds the phone's API.

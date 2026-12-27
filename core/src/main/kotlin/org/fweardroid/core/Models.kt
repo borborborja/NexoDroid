@@ -9,6 +9,7 @@ import java.io.InputStream
 import java.security.MessageDigest
 import java.text.Normalizer
 
+const val PRODUCT_NAME = "NexoDroid"
 val codec = Json { ignoreUnknownKeys = true }
 
 enum class Platform(val label: String, val packageId: String) {

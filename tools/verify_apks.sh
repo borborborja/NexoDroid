@@ -9,6 +9,7 @@ sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
 build_tools="${BUILD_TOOLS:-$(find -L "$sdk/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)}"
 phone="phone/build/outputs/apk/$variant/phone-$variant.apk"
 identity=""
+version=""
 for screen in phone wear tv; do
     file="$phone"
     if [[ "$screen" != phone ]]; then
@@ -40,7 +41,13 @@ with ZipFile(argv[1]) as apk:
         if not loads or any(unpack_from("<Q", elf, offset + 48)[0] < 16384 for offset in loads):
             raise SystemExit(f"Check 16 KiB ELF alignment in {member}")
 PY
-    "$build_tools/aapt2" dump badging "$file" | sed -n '1p' | grep -F "package: name='org.fweardroid.$screen'"
+    badging="$("$build_tools/aapt2" dump badging "$file")"
+    grep -F "package: name='org.fweardroid.$screen'" <<<"$badging"
+    grep -Fxq "application-label:'NexoDroid'" <<<"$badging" || { echo "Wrong $screen app label" >&2; exit 1; }
+    release="$(sed -n "s/^package: .*\(versionCode='[0-9]*' versionName='[^']*'\).*/\1/p" <<<"$badging")"
+    [[ -n "$release" ]]
+    if [[ -z "$version" ]]; then version="$release"; fi
+    [[ "$version" == "$release" ]] || { echo "Versions differ for $screen and phone" >&2; exit 1; }
     unzip -tq "$file" 'assets/licenses/*' 'assets/official.jsonl' >/dev/null
     sha256sum "$file"
 done

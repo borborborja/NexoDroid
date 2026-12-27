@@ -5,6 +5,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import org.fweardroid.core.*
 import org.fweardroid.shared.LocalIdentity
 import org.fweardroid.shared.localized
+import org.fweardroid.shared.ownPackage
 import org.fweardroid.shared.supportedLanguages
 import org.fweardroid.shared.ltr
 import org.fweardroid.shared.versionLabel
@@ -63,6 +64,31 @@ class PlatformTest {
             }
         }
         assertEquals(1, signatures.size)
+    }
+
+    @Test fun anExistingLinkCanUpgradeBothCompanionsWithoutAdb() {
+        val phone = context.ownPackage()
+        assertEquals(PRODUCT_NAME, phone.name)
+        assertEquals(PRODUCT_NAME, context.getString(S.app_name))
+        for (platform in Platform.entries) {
+            // Version 0.1.0 omitted the default build number in stored snapshots.
+            val old = codec.decodeFromString<Device>("""{"name":"old","platform":"${platform.name}","api":34}""")
+            assertEquals(1, old.build)
+            assertTrue(old.hasCompanionUpdate)
+            assertFalse(Device.preview(platform).hasCompanionUpdate)
+            val upgrade = context.prepareCompanionUpdate(old)
+            try {
+                assertEquals(platform.packageId, upgrade.app.id)
+                assertEquals(phone.name, upgrade.app.name)
+                assertEquals(phone.code, upgrade.app.code)
+                assertEquals(phone.signer, upgrade.app.signer)
+                assertTrue(upgrade.dedicated)
+            } finally { upgrade.file.delete() }
+            val current = old.copy(build = BuildConfig.VERSION_CODE)
+            assertFalse(current.hasCompanionUpdate)
+            expect(Issue.DOWNGRADE) { context.prepareCompanionUpdate(current) }
+            expect(Issue.DOWNGRADE) { context.prepareCompanionUpdate(old.copy(build = BuildConfig.VERSION_CODE + 1)) }
+        }
     }
 
     @Test fun installedSignersDowngradesAndIntegrityAreCheckedOnAndroid() = embedded(Platform.WEAR) { file ->

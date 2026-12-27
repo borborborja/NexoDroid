@@ -64,7 +64,7 @@
     <string name="online">Verbonden</string>
     <string name="offline">Offline</string>
     <string name="last_seen">Laatst gesynchroniseerd · %1$s</string>
-    <string name="open_target">Open F-WearDroid op het andere apparaat en verbind beide met hetzelfde wifinetwerk.</string>
+    <string name="open_target">Open NexoDroid op het andere apparaat en verbind beide met hetzelfde wifinetwerk.</string>
     <string name="synced">Apparaat gesynchroniseerd</string>
     <string name="rename">Naam wijzigen</string>
     <string name="unlink">Ontkoppelen</string>
@@ -124,7 +124,7 @@
     <string name="compare">Komen de nummers overeen?</string>
     <string name="compare_phone">Controleer deze pincode op het andere scherm. Accepteer daar alleen als beide nummers gelijk zijn.</string>
     <string name="compare_target">Sta %1$s toe om apps en bronnen te beheren als de pincode overeenkomt.</string>
-    <string name="scan_target">Scan met F-WearDroid op je telefoon</string>
+    <string name="scan_target">Scan met NexoDroid op je telefoon</string>
     <string name="expired">Code verlopen</string>
     <string name="expires">Verloopt over %1$d s</string>
     <string name="no_phones">Geen gekoppelde telefoons</string>
@@ -149,11 +149,11 @@
     <string name="connect_address">IP-adres en poort</string>
     <string name="connection_help">Ga terug naar Draadloze foutopsporing. Voer het IP-adres en de verbindingspoort op het hoofdscherm in. De koppelpoort is een andere poort.</string>
     <string name="grant">Installatieverzoeken toestaan</string>
-    <string name="grant_note">Geef F-WearDroid dit recht via ADB als het horloge het verbergt. Je bevestigt nog steeds elke installatie.</string>
+    <string name="grant_note">Geef NexoDroid dit recht via ADB als het horloge het verbergt. Je bevestigt nog steeds elke installatie.</string>
     <string name="install_link">Installeren en koppelen</string>
     <string name="turn_off">Schakel ADB en draadloze foutopsporing uit. De koppeling blijft werken via wifi.</string>
     <string name="ip_hint">Gebruik het adres naast de QR-code.</string>
-    <string name="permission_help">Sta F-WearDroid toe onbekende apps te installeren, ga terug en kies Installeren.</string>
+    <string name="permission_help">Sta NexoDroid toe onbekende apps te installeren, ga terug en kies Installeren.</string>
     <string name="grant_settings">Instellingen openen</string>
     <string name="theme">Weergave</string>
     <string name="system">Systeemstandaard</string>
@@ -177,7 +177,7 @@
     <string name="err_connection">Kan geen verbinding maken. Controleer het netwerk en probeer opnieuw.</string>
     <string name="err_timeout">Geen antwoord. Controleer het adres en probeer opnieuw.</string>
     <string name="err_certificate">Onbekend apparaat of ingetrokken koppeling. Controleer het apparaat voordat je opnieuw koppelt.</string>
-    <string name="err_protocol">Werk F-WearDroid op beide apparaten bij.</string>
+    <string name="err_protocol">Werk NexoDroid op beide apparaten bij.</string>
     <string name="err_new_qr">Ongeldige of verlopen code. Toon een nieuwe QR-code.</string>
     <string name="err_wrong_code">Controleer de zescijferige code.</string>
     <string name="err_declined">Het verzoek is geweigerd of verlopen.</string>
@@ -203,7 +203,7 @@
     <string name="err_permission">Installatie geblokkeerd. Controleer het recht in Instellingen.</string>
     <string name="err_adb_pair">Koppelen mislukt. Controleer de koppelpoort en vraag een nieuwe code aan.</string>
     <string name="err_adb_connect">Geen ADB-verbinding. Controleer de verbindingspoort en accepteer het verzoek op het apparaat.</string>
-    <string name="err_adb_install">ADB kon F-WearDroid niet installeren. Controleer de vrije ruimte en de geïnstalleerde versie.</string>
+    <string name="err_adb_install">ADB kon NexoDroid niet installeren. Controleer de vrije ruimte en de geïnstalleerde versie.</string>
     <string name="err_no_installer">Het systeeminstallatieprogramma is niet beschikbaar. Controleer de instellingen op je telefoon.</string>
     <string name="err_no_camera">Camera niet beschikbaar. Open een afbeelding of voer de code handmatig in.</string>
     <string name="err_cancelled">Installatie geannuleerd</string>
@@ -237,4 +237,6 @@
     <string name="warning_service">Gebruikt een niet-vrije onlinedienst of raadt deze aan</string>
     <string name="warning_tracking">Volgt en deelt je activiteit</string>
     <string name="warning_server">Vereist een specifieke server</string>
+    <string name="update_companion">NexoDroid bijwerken · %1$s</string>
+    <string name="companion_note">De telefoonapp bevat deze update. Accepteer de update op het apparaat en open NexoDroid daar opnieuw. Koppelingen en pakketbronnen blijven behouden.</string>
 </resources>

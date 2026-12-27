@@ -64,7 +64,7 @@
     <string name="online">Konektatuta</string>
     <string name="offline">Konexiorik gabe</string>
     <string name="last_seen">Azken sinkronizazioa · %1$s</string>
-    <string name="open_target">Ireki F-WearDroid beste gailuan eta konektatu biak wifi-sare berera.</string>
+    <string name="open_target">Ireki NexoDroid beste gailuan eta konektatu biak wifi-sare berera.</string>
     <string name="synced">Gailua sinkronizatu da</string>
     <string name="rename">Aldatu izena</string>
     <string name="unlink">Kendu lotura</string>
@@ -124,7 +124,7 @@
     <string name="compare">Bat datoz zenbakiak?</string>
     <string name="compare_phone">Egiaztatu PINa beste pantailan. Onartu han zenbakiak bat badatoz soilik.</string>
     <string name="compare_target">PINa bat badator, baimendu %1$s telefonoari aplikazioak eta biltegiak kudeatzea.</string>
-    <string name="scan_target">Eskaneatu telefonoko F-WearDroid erabiliz</string>
+    <string name="scan_target">Eskaneatu telefonoko NexoDroid erabiliz</string>
     <string name="expired">Kodea iraungi da</string>
     <string name="expires">%1$d s barru iraungiko da</string>
     <string name="no_phones">Ez dago lotutako telefonorik</string>
@@ -149,11 +149,11 @@
     <string name="connect_address">IP helbidea eta ataka</string>
     <string name="connection_help">Itzuli haririk gabeko arazketara. Sartu pantaila nagusiko IPa eta konexio-ataka. Parekatzeko ataka beste bat da.</string>
     <string name="grant">Baimendu instalazio-eskaerak</string>
-    <string name="grant_note">Erlojuak baimena ezkutatzen badu, eman F-WearDroidi ADB bidez. Instalazio guztiak berretsi beharko dituzu.</string>
+    <string name="grant_note">Erlojuak baimena ezkutatzen badu, eman NexoDroidi ADB bidez. Instalazio guztiak berretsi beharko dituzu.</string>
     <string name="install_link">Instalatu eta lotu</string>
     <string name="turn_off">Desgaitu ADB eta haririk gabeko arazketa. Loturak wifi bidez funtzionatzen jarraituko du.</string>
     <string name="ip_hint">Erabili QR kodearen ondoan dagoen helbidea.</string>
-    <string name="permission_help">Baimendu F-WearDroidi aplikazio ezezagunak instalatzea. Ondoren, itzuli eta aukeratu Instalatu.</string>
+    <string name="permission_help">Baimendu NexoDroidi aplikazio ezezagunak instalatzea. Ondoren, itzuli eta aukeratu Instalatu.</string>
     <string name="grant_settings">Ireki ezarpenak</string>
     <string name="theme">Itxura</string>
     <string name="system">Sistemaren lehenetsia</string>
@@ -177,7 +177,7 @@
     <string name="err_connection">Ezin izan da konektatu. Egiaztatu sarea eta saiatu berriro.</string>
     <string name="err_timeout">Ez dago erantzunik. Egiaztatu helbidea eta saiatu berriro.</string>
     <string name="err_certificate">Gailu ezezaguna edo lotura ezeztatua. Egiaztatu gailua berriro parekatu aurretik.</string>
-    <string name="err_protocol">Eguneratu F-WearDroid bi gailuetan.</string>
+    <string name="err_protocol">Eguneratu NexoDroid bi gailuetan.</string>
     <string name="err_new_qr">Kode baliogabea edo iraungia. Erakutsi QR kode berria.</string>
     <string name="err_wrong_code">Egiaztatu sei zifrako kodea.</string>
     <string name="err_declined">Eskaera ukatu da edo iraungi egin da.</string>
@@ -203,7 +203,7 @@
     <string name="err_permission">Instalazioa blokeatuta dago. Begiratu baimena ezarpenetan.</string>
     <string name="err_adb_pair">Parekatzeak huts egin du. Egiaztatu parekatze-ataka eta eskatu kode berri bat.</string>
     <string name="err_adb_connect">ADB ez da konektatu. Egiaztatu konexio-ataka eta onartu eskaera gailuan.</string>
-    <string name="err_adb_install">ADBk ezin izan du F-WearDroid instalatu. Egiaztatu lekua eta instalatutako bertsioa.</string>
+    <string name="err_adb_install">ADBk ezin izan du NexoDroid instalatu. Egiaztatu lekua eta instalatutako bertsioa.</string>
     <string name="err_no_installer">Sistemaren instalatzailea ez dago erabilgarri. Begiratu konfigurazioa telefonoan.</string>
     <string name="err_no_camera">Kamera ez dago erabilgarri. Ireki irudi bat edo sartu kodea eskuz.</string>
     <string name="err_cancelled">Instalazioa bertan behera utzi da</string>
@@ -237,4 +237,6 @@
     <string name="warning_service">Lineako zerbitzu jabedun bat erabiltzen edo gomendatzen du</string>
     <string name="warning_tracking">Zure jarduera erregistratu eta jakinarazten du</string>
     <string name="warning_server">Zerbitzari jakin bat behar du</string>
+    <string name="update_companion">Eguneratu NexoDroid · %1$s</string>
+    <string name="companion_note">Mugikorreko aplikazioak eguneratze hau dakar. Onartu gailuan eta ireki berriro NexoDroid bertan. Loturak eta biltegiak mantenduko dira.</string>
 </resources>

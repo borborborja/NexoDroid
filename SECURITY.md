@@ -1,6 +1,6 @@
 # Security model
 
-F-WearDroid is a first testing release. It has not had an independent security audit. Use devices you own, a trusted local network and repositories whose publishers you trust.
+NexoDroid is a preview release. It has not had an independent security audit. Use devices you own, a trusted local network and repositories whose publishers you trust.
 
 ## Trust boundaries
 

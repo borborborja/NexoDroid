@@ -1,11 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180">
- <rect width="320" height="180" fill="#142e2a"/>
- <circle cx="318" cy="-10" r="87" fill="#1e4038"/>
- <circle cx="0" cy="197" r="76" fill="#1e4038"/>
- <g transform="translate(106 11) scale(1)">
-  <path fill="#ade6d0" d="M41 21H67L71 35H37ZM37 73H71L67 87H41Z"/>
-  <rect x="28" y="30" width="52" height="48" rx="14" fill="#c5f58b" stroke="#142e2a" stroke-width="4"/>
-  <path fill="none" stroke="#13332c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M54 42V63M44 54L54 64L64 54"/>
- </g>
- <text x="160" y="135" fill="#ebf6f1" font-family="DejaVu Sans" font-size="27" text-anchor="middle" font-weight="bold">F-WearDroid</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180" role="img" aria-label="NexoDroid">
+  <rect width="320" height="180" fill="#143D34"/>
+  <g stroke="#265449" stroke-width="2" fill="none">
+    <circle cx="333" cy="3" r="85"/><circle cx="333" cy="3" r="109"/>
+    <circle cx="-24" cy="191" r="77"/><circle cx="-24" cy="191" r="105"/>
+  </g>
+  <circle cx="252" cy="29" r="5" fill="#ACEAD3"/>
+  <circle cx="55" cy="122" r="5" fill="#C5F58B"/>
+  <g transform="translate(95.2 -.8) scale(1.2)">
+  <path fill="#C5F58B" d="M36,30H76Q85,30 85,39V60Q85,69 76,69H48V53Q48,44 39,44H27V39Q27,30 36,30Z"/>
+  <path stroke="#143D34" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M62,39.5V58M53,50L62,59L71,50"/>
+  <path fill="#C5F58B" d="M51,74H69A3,3 0,0 1,69 80H51A3,3 0,0 1,51 74Z"/>
+  <path fill="#ACEAD3" d="M28,49H37Q43,49 43,55V74Q43,80 37,80H28Q22,80 22,74V55Q22,49 28,49Z"/>
+  <path stroke="#143D34" stroke-width="3.5" stroke-linecap="round" fill="none" d="M30,74H35"/>
+  </g>
+  <text x="160" y="139" fill="#F1FFF8" font-family="DejaVu Sans" font-size="32" letter-spacing="-1.2" text-anchor="middle" font-weight="bold">NexoDroid</text>
 </svg>

@@ -1,4 +1,4 @@
-# Build and verify F-WearDroid
+# Build and verify NexoDroid
 
 [Home](../README.md) · [Setup](setup.md) · [Tests](testing.md) · [Third-party notices](../THIRD_PARTY_NOTICES.md)
 
@@ -10,12 +10,12 @@ From the release directory, use [Android SDK Build Tools](https://developer.andr
 
 ```sh
 sha256sum -c SHA256SUMS
-for apk in F-WearDroid-*.apk; do
+for apk in NexoDroid-*.apk; do
     apksigner verify --verbose --print-certs "$apk"
 done
 ```
 
-All three initial **0.1.0** distribution APKs have the same signer certificate SHA-256 digest.
+All three **0.1.1** distribution APKs have the same signer certificate SHA-256 digest as the 0.1.0 release.
 
 ```text
 308917e09425ac73ab08152157820373b88ec11d793aa0dc1cf3747fffc5b62b
@@ -45,6 +45,8 @@ tools/verify_apks.sh debug
 | `org.fweardroid.phone` | `phone/build/outputs/apk/debug/phone-debug.apk` |
 | `org.fweardroid.wear` | `receiver/build/outputs/apk/wear/debug/receiver-wear-debug.apk` |
 | `org.fweardroid.tv` | `receiver/build/outputs/apk/tv/debug/receiver-tv-debug.apk` |
+
+NexoDroid retains the original Android application IDs so an upgrade can keep installed data and device keys. The local signing directory and `FWD_` environment variables are also unchanged. Changing the ID installs a separate app. A build from another signing key cannot replace the original installation.
 
 For a development phone you control, identify its serial and install the debug APK.
 
@@ -99,7 +101,7 @@ Unpack `spake2-android-2.2.1-source.tar.gz` in a separate directory. It includes
 export FWD_SPAKE2_AAR="$PWD/android/build/outputs/aar/android-release.aar"
 ```
 
-Return to the F-WearDroid source root and run `./gradlew :phone:assembleDebug` in the same shell. The build substitutes the AAR for the transitive JitPack artifact. You can modify the library and install your self-signed build on a clean device. Include the corresponding modified library source if you distribute modified builds. Unset the variable to restore the upstream dependency.
+Return to the NexoDroid source root and run `./gradlew :phone:assembleDebug` in the same shell. The build substitutes the AAR for the transitive JitPack artifact. You can modify the library and install your self-signed build on a clean device. Include the corresponding modified library source if you distribute modified builds. Unset the variable to restore the upstream dependency.
 
 ## Rebuild the starter catalog
 
@@ -107,4 +109,4 @@ Run `tools/refresh_catalog.sh --refresh` to download the current official entry 
 
 Use `tools/refresh_catalog.sh --check` to reproduce the checked-in JSON Lines file from the exact locally cached `.local/catalog/entry.jar` and `.local/catalog/index.json`. The live index can change between downloads. A newer index will naturally generate a different list.
 
-The 0.1.0 starter catalog comes from F-Droid timestamp `1798305018932` and full index SHA-256 `3e3a9cade2fbf1b9d3e99a8137dad5627220bdd4f09918d9bbd321ca7e57e8ff`.
+The 0.1.1 starter catalog comes from F-Droid timestamp `1798305018932` and full index SHA-256 `3e3a9cade2fbf1b9d3e99a8137dad5627220bdd4f09918d9bbd321ca7e57e8ff`.

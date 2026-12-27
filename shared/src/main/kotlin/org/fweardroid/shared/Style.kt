@@ -66,7 +66,7 @@ val Night = darkColorScheme(
 )
 val colors @Composable get() = MaterialTheme.colorScheme
 
-@Composable fun FwdTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+@Composable fun NexoTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = if (dark) Night else Light,
         shapes = Shapes(small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(20.dp),
             large = RoundedCornerShape(28.dp)), content = content)

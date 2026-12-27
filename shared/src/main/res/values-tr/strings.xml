@@ -64,7 +64,7 @@
     <string name="online">Bağlı</string>
     <string name="offline">Çevrimdışı</string>
     <string name="last_seen">Son eşitleme · %1$s</string>
-    <string name="open_target">Diğer cihazda F-WearDroid’i açın ve iki cihazı aynı Wi-Fi ağına bağlayın.</string>
+    <string name="open_target">Diğer cihazda NexoDroid’i açın ve iki cihazı aynı Wi-Fi ağına bağlayın.</string>
     <string name="synced">Cihaz eşitlendi</string>
     <string name="rename">Yeniden adlandır</string>
     <string name="unlink">Bağlantıyı kaldır</string>
@@ -124,7 +124,7 @@
     <string name="compare">Sayılar eşleşiyor mu?</string>
     <string name="compare_phone">Diğer ekrandaki PIN’i kontrol edin. Yalnızca iki sayı eşleşiyorsa o ekranda onaylayın.</string>
     <string name="compare_target">PIN eşleşiyorsa %1$s telefonunun uygulamaları ve depoları yönetmesine izin verin.</string>
-    <string name="scan_target">Telefonunuzda F-WearDroid ile tarayın</string>
+    <string name="scan_target">Telefonunuzda NexoDroid ile tarayın</string>
     <string name="expired">Kodun süresi doldu</string>
     <string name="expires">Kalan süre · %1$d sn.</string>
     <string name="no_phones">Bağlı telefon yok</string>
@@ -149,11 +149,11 @@
     <string name="connect_address">IP adresi ve bağlantı noktası</string>
     <string name="connection_help">Kablosuz hata ayıklama bölümüne dönün. Ana ekrandaki IP adresini ve bağlantı noktasını girin. Bu bağlantı noktası eşleme için kullanılandan farklıdır.</string>
     <string name="grant">Yükleme isteklerine izin ver</string>
-    <string name="grant_note">Saat bu izni gizliyorsa ADB üzerinden F-WearDroid’e izin verin. Her yüklemeyi yine siz onaylarsınız.</string>
+    <string name="grant_note">Saat bu izni gizliyorsa ADB üzerinden NexoDroid’e izin verin. Her yüklemeyi yine siz onaylarsınız.</string>
     <string name="install_link">Yükle ve bağla</string>
     <string name="turn_off">ADB ve kablosuz hata ayıklamayı kapatın. Bağlantınız Wi-Fi üzerinden çalışmaya devam eder.</string>
     <string name="ip_hint">QR kodunun yanında görünen adresi kullanın.</string>
-    <string name="permission_help">F-WearDroid’in bilinmeyen uygulamaları yüklemesine izin verin, ardından geri dönüp Yükle’yi seçin.</string>
+    <string name="permission_help">NexoDroid’in bilinmeyen uygulamaları yüklemesine izin verin, ardından geri dönüp Yükle’yi seçin.</string>
     <string name="grant_settings">Ayarları aç</string>
     <string name="theme">Görünüm</string>
     <string name="system">Sistem varsayılanı</string>
@@ -177,7 +177,7 @@
     <string name="err_connection">Bağlanılamadı. Ağı kontrol edip tekrar deneyin.</string>
     <string name="err_timeout">Yanıt yok. Adresi kontrol edip tekrar deneyin.</string>
     <string name="err_certificate">Cihaz tanınmadı veya bağlantı kaldırıldı. Yeniden eşleştirmeden önce cihazı kontrol edin.</string>
-    <string name="err_protocol">Her iki cihazda F-WearDroid’i güncelleyin.</string>
+    <string name="err_protocol">Her iki cihazda NexoDroid’i güncelleyin.</string>
     <string name="err_new_qr">Kod geçersiz veya süresi dolmuş. Yeni bir QR kodu gösterin.</string>
     <string name="err_wrong_code">Altı haneli kodu kontrol edin.</string>
     <string name="err_declined">İstek reddedildi veya süresi doldu.</string>
@@ -203,7 +203,7 @@
     <string name="err_permission">Yükleme engellendi. Ayarlar’dan izni kontrol edin.</string>
     <string name="err_adb_pair">Eşleme başarısız oldu. Eşleme bağlantı noktasını kontrol edip yeni bir kod alın.</string>
     <string name="err_adb_connect">ADB bağlanamadı. Bağlantı noktasını kontrol edin ve cihazdaki isteği kabul edin.</string>
-    <string name="err_adb_install">ADB, F-WearDroid’i yükleyemedi. Kullanılabilir alanı ve yüklü sürümü kontrol edin.</string>
+    <string name="err_adb_install">ADB, NexoDroid’i yükleyemedi. Kullanılabilir alanı ve yüklü sürümü kontrol edin.</string>
     <string name="err_no_installer">Cihazda erişilebilir sistem yükleyicisi yok. Telefondaki kurulumu kontrol edin.</string>
     <string name="err_no_camera">Kamera kullanılamıyor. Bir görsel açın veya kodu elle girin.</string>
     <string name="err_cancelled">Yükleme iptal edildi</string>
@@ -237,4 +237,6 @@
     <string name="warning_service">Özgür olmayan bir çevrim içi hizmet kullanır veya önerir</string>
     <string name="warning_tracking">Etkinliğinizi izler ve bildirir</string>
     <string name="warning_server">Belirli bir sunucu gerektirir</string>
+    <string name="update_companion">NexoDroid’i güncelle · %1$s</string>
+    <string name="companion_note">Bu güncelleme telefon uygulamasına dahildir. Cihazda onaylayın ve NexoDroid’i orada yeniden açın. Bağlantılar ve depolar korunur.</string>
 </resources>

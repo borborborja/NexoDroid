@@ -64,7 +64,7 @@
     <string name="online">已连接</string>
     <string name="offline">离线</string>
     <string name="last_seen">上次同步 · %1$s</string>
-    <string name="open_target">在另一台设备上打开 F-WearDroid，并将两台设备连接到同一 Wi-Fi 网络。</string>
+    <string name="open_target">在另一台设备上打开 NexoDroid，并将两台设备连接到同一 Wi-Fi 网络。</string>
     <string name="synced">设备已同步</string>
     <string name="rename">重命名</string>
     <string name="unlink">解除关联</string>
@@ -124,7 +124,7 @@
     <string name="compare">数字是否一致？</string>
     <string name="compare_phone">请在另一个屏幕上核对 PIN 码。只有两个号码一致时才在该设备上接受。</string>
     <string name="compare_target">如果 PIN 码一致，允许 %1$s 管理应用和软件源。</string>
-    <string name="scan_target">用手机上的 F-WearDroid 扫码</string>
+    <string name="scan_target">用手机上的 NexoDroid 扫码</string>
     <string name="expired">代码已过期</string>
     <string name="expires">%1$d 秒后过期</string>
     <string name="no_phones">尚未关联手机</string>
@@ -149,11 +149,11 @@
     <string name="connect_address">IP 地址和端口</string>
     <string name="connection_help">返回“无线调试”。输入主页面上的 IP 和连接端口。连接端口与配对端口不同。</string>
     <string name="grant">允许请求安装</string>
-    <string name="grant_note">如果手表隐藏了该权限，可使用 ADB 为 F-WearDroid 启用。每次安装仍需你确认。</string>
+    <string name="grant_note">如果手表隐藏了该权限，可使用 ADB 为 NexoDroid 启用。每次安装仍需你确认。</string>
     <string name="install_link">安装并关联</string>
     <string name="turn_off">关闭 ADB 和无线调试。设备仍可通过 Wi-Fi 保持关联。</string>
     <string name="ip_hint">使用二维码旁边显示的地址。</string>
-    <string name="permission_help">允许 F-WearDroid 安装未知应用，然后返回并选择“安装”。</string>
+    <string name="permission_help">允许 NexoDroid 安装未知应用，然后返回并选择“安装”。</string>
     <string name="grant_settings">打开设置</string>
     <string name="theme">外观</string>
     <string name="system">跟随系统</string>
@@ -177,7 +177,7 @@
     <string name="err_connection">无法连接。请检查网络后重试。</string>
     <string name="err_timeout">没有响应。请检查地址后重试。</string>
     <string name="err_certificate">未知设备或关联已撤销。重新配对前请核对设备。</string>
-    <string name="err_protocol">请在两台设备上更新 F-WearDroid。</string>
+    <string name="err_protocol">请在两台设备上更新 NexoDroid。</string>
     <string name="err_new_qr">代码无效或已过期。请显示新的二维码。</string>
     <string name="err_wrong_code">请核对六位数代码。</string>
     <string name="err_declined">请求已被拒绝或已过期。</string>
@@ -203,7 +203,7 @@
     <string name="err_permission">安装被阻止。请在设置中检查权限。</string>
     <string name="err_adb_pair">配对失败。请检查配对端口并获取新代码。</string>
     <string name="err_adb_connect">ADB 连接失败。请检查连接端口并在设备上接受提示。</string>
-    <string name="err_adb_install">ADB 无法安装 F-WearDroid。请检查可用空间和已安装的版本。</string>
+    <string name="err_adb_install">ADB 无法安装 NexoDroid。请检查可用空间和已安装的版本。</string>
     <string name="err_no_installer">无法访问系统安装程序。请检查手机上的设置。</string>
     <string name="err_no_camera">相机不可用。请打开图片或手动输入代码。</string>
     <string name="err_cancelled">已取消安装</string>
@@ -237,4 +237,6 @@
     <string name="warning_service">使用或推荐专有在线服务</string>
     <string name="warning_tracking">跟踪并上报你的活动</string>
     <string name="warning_server">依赖特定服务器</string>
+    <string name="update_companion">更新 NexoDroid · %1$s</string>
+    <string name="companion_note">手机应用已包含此更新。请在设备上确认更新，然后在该设备上重新打开 NexoDroid。配对和软件源都会保留。</string>
 </resources>

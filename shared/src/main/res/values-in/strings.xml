@@ -64,7 +64,7 @@
     <string name="online">Terhubung</string>
     <string name="offline">Luring</string>
     <string name="last_seen">Sinkronisasi terakhir · %1$s</string>
-    <string name="open_target">Buka F-WearDroid di perangkat lain dan hubungkan keduanya ke Wi-Fi yang sama.</string>
+    <string name="open_target">Buka NexoDroid di perangkat lain dan hubungkan keduanya ke Wi-Fi yang sama.</string>
     <string name="synced">Perangkat disinkronkan</string>
     <string name="rename">Ganti nama</string>
     <string name="unlink">Putuskan tautan</string>
@@ -124,7 +124,7 @@
     <string name="compare">Apakah angkanya sama?</string>
     <string name="compare_phone">Periksa PIN ini di layar lain. Setujui di sana hanya jika kedua angka cocok.</string>
     <string name="compare_target">Izinkan %1$s mengelola aplikasi dan repositori jika PIN cocok.</string>
-    <string name="scan_target">Pindai dengan F-WearDroid di ponsel Anda</string>
+    <string name="scan_target">Pindai dengan NexoDroid di ponsel Anda</string>
     <string name="expired">Kode kedaluwarsa</string>
     <string name="expires">Kedaluwarsa dalam %1$d dtk</string>
     <string name="no_phones">Tidak ada ponsel tertaut</string>
@@ -149,11 +149,11 @@
     <string name="connect_address">Alamat IP dan port</string>
     <string name="connection_help">Kembali ke Proses debug nirkabel. Masukkan IP dan port koneksi di layar utama. Port ini berbeda dengan port penyambungan.</string>
     <string name="grant">Izinkan permintaan penginstalan</string>
-    <string name="grant_note">Gunakan ADB untuk memberikan izin ini kepada F-WearDroid jika jam tangan menyembunyikannya. Anda tetap perlu mengonfirmasi setiap penginstalan.</string>
+    <string name="grant_note">Gunakan ADB untuk memberikan izin ini kepada NexoDroid jika jam tangan menyembunyikannya. Anda tetap perlu mengonfirmasi setiap penginstalan.</string>
     <string name="install_link">Instal dan tautkan</string>
     <string name="turn_off">Nonaktifkan ADB dan proses debug nirkabel. Tautan tetap berfungsi lewat Wi-Fi.</string>
     <string name="ip_hint">Gunakan alamat di samping kode QR.</string>
-    <string name="permission_help">Izinkan F-WearDroid menginstal aplikasi tidak dikenal, lalu kembali dan pilih Instal.</string>
+    <string name="permission_help">Izinkan NexoDroid menginstal aplikasi tidak dikenal, lalu kembali dan pilih Instal.</string>
     <string name="grant_settings">Buka setelan</string>
     <string name="theme">Tampilan</string>
     <string name="system">Default sistem</string>
@@ -177,7 +177,7 @@
     <string name="err_connection">Tidak dapat terhubung. Periksa jaringan dan coba lagi.</string>
     <string name="err_timeout">Tidak ada balasan. Periksa alamat dan coba lagi.</string>
     <string name="err_certificate">Perangkat tidak dikenal atau tautan dicabut. Periksa perangkat sebelum memasangkannya lagi.</string>
-    <string name="err_protocol">Perbarui F-WearDroid di kedua perangkat.</string>
+    <string name="err_protocol">Perbarui NexoDroid di kedua perangkat.</string>
     <string name="err_new_qr">Kode tidak valid atau kedaluwarsa. Tampilkan kode QR baru.</string>
     <string name="err_wrong_code">Periksa kode enam digit.</string>
     <string name="err_declined">Permintaan ditolak atau kedaluwarsa.</string>
@@ -203,7 +203,7 @@
     <string name="err_permission">Penginstalan diblokir. Periksa izin di Setelan.</string>
     <string name="err_adb_pair">Gagal memasangkan. Periksa port penyambungan dan minta kode baru.</string>
     <string name="err_adb_connect">ADB tidak terhubung. Periksa port koneksi dan terima permintaan di perangkat.</string>
-    <string name="err_adb_install">ADB tidak dapat menginstal F-WearDroid. Periksa ruang kosong dan versi yang terinstal.</string>
+    <string name="err_adb_install">ADB tidak dapat menginstal NexoDroid. Periksa ruang kosong dan versi yang terinstal.</string>
     <string name="err_no_installer">Penginstal sistem tidak dapat diakses di perangkat ini. Periksa penyiapan di ponsel.</string>
     <string name="err_no_camera">Kamera tidak tersedia. Buka gambar atau masukkan kode secara manual.</string>
     <string name="err_cancelled">Penginstalan dibatalkan</string>
@@ -237,4 +237,6 @@
     <string name="warning_service">Menggunakan atau menyarankan layanan daring berpemilik</string>
     <string name="warning_tracking">Melacak dan melaporkan aktivitas Anda</string>
     <string name="warning_server">Memerlukan server tertentu</string>
+    <string name="update_companion">Perbarui NexoDroid · %1$s</string>
+    <string name="companion_note">Pembaruan ini disertakan dalam aplikasi ponsel. Setujui di perangkat, lalu buka kembali NexoDroid di sana. Tautan dan repositori tetap tersimpan.</string>
 </resources>

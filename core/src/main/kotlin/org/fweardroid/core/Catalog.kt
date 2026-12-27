@@ -189,7 +189,7 @@ class CatalogStore(val directory: File, private val http: OkHttpClient = OkHttpC
 
     private fun fetch(url: String, file: File, limit: Long, blob: Blob? = null,
                       stop: TransferStop? = null, progress: (Long) -> Unit = {}) {
-        val request = Request.Builder().url(url).header("User-Agent", "F-WearDroid/1").build()
+        val request = Request.Builder().url(url).header("User-Agent", "$PRODUCT_NAME/1").build()
         require(request.url.isHttps)
         val call = http.newCall(request)
         stop?.attach(call::cancel)

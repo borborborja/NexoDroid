@@ -1,8 +1,16 @@
-# Testing 0.1.0
+# Testing 0.1.1
 
 [Home](../README.md) · [Build guide](build.md) · [Setup](setup.md) · [Report a problem](../CONTRIBUTING.md)
 
-This is an emulator-tested preview. The following checks were performed during development of 0.1.0 using local Android SDK virtual devices, real Android package installers and repository data. The screenshots in this repository were captured from those running applications. The hardware, camera lens and power behavior of a retail device remain unverified.
+This is an emulator-tested preview. The matrix covers development of 0.1.0 and 0.1.1 using local Android SDK virtual devices, real Android package installers and repository data. The screenshots in this repository were captured from those running applications. The hardware, camera lens and power behavior of a retail device remain unverified.
+
+## Upgrading from 0.1.0 to 0.1.1
+
+Two Android 14 phones shared one Android TV. The first phone also managed a Wear OS 6 watch. With 0.1.0 installed, the TV had F-Droid and IzzyOnDroid, while the watch had only F-Droid. We installed the signed 0.1.1 phone APK over 0.1.0, used **Devices → Update NexoDroid** for each receiver and confirmed both updates in Android. The receivers installed their own updates through the existing app connection.
+
+The TV still listed both phones. The second phone synchronized while still on 0.1.0 and then upgraded separately. All four installations kept their original Android installation timestamps. Device aliases and the two different repository lists persisted. We also tested a fresh wireless ADB install and automatic first link on a 384 × 384 Wear OS 6 emulator. The phone still connected with wireless debugging disabled.
+
+We repeated the upgrade with an Android 8 phone and a 384 × 384 Wear OS 6 watch using forwarded loopback between the emulators. The phone kept its Spanish interface, dark theme and watch alias. It read the newer Wear APK, displayed the NexoDroid label, sent the update and showed the completion receipt after the watch reopened. Both installation timestamps stayed unchanged. See the [Spanish walkthrough](es.md#actualizar-desde-f-weardroid).
 
 ## Device matrix
 
@@ -26,7 +34,7 @@ The signed full index used for the starter contained 5,184 package entries and w
 | --- | --- |
 | [Immich Wear](https://f-droid.org/packages/fi.nikosavola.immichwear/) 0.1.6 | Downloaded and installed directly from the Wear OS catalog. |
 | [ClockifyWearOS](https://f-droid.org/packages/fi.nikosavola.clockifywear.fdroid/) 0.1.4 | Selected on a phone, transferred and approved on the watch. |
-| [GlucoWatch](https://f-droid.org/packages/io.github.antonkulaga.glucowatch/) 0.1.42 → 0.1.44 | Sent the earlier APK from a phone, then updated it through the phone catalog. Repeated the upgrade directly on the watch with the phone app in the background. Android reported the new version and F-WearDroid as installer. |
+| [GlucoWatch](https://f-droid.org/packages/io.github.antonkulaga.glucowatch/) 0.1.42 → 0.1.44 | Sent the earlier APK from a phone, then updated it through the phone catalog. Repeated the upgrade directly on the watch with the phone app in the background. Android reported the new version and NexoDroid as installer. |
 | [CastBay](https://f-droid.org/packages/com.weenas.castbay/) 1.15.0 | Installed on Android TV using the remote and Android's confirmation UI. |
 
 These observations cover installation and version detection. They do not evaluate the apps' functionality, online services or suitability for any particular purpose.
@@ -49,7 +57,7 @@ tools/verify_apks.sh debug
 - The translation checker requires the same keys and formatting parameters in every language. Phone and small-watch home screens were exercised in all 20 languages. This does not substitute for complete linguistic or accessibility review.
 - Android lint completed without errors. Warnings include dependency version suggestions, optional API attributes, Kotlin conveniences, locale qualifiers and the ADB library's trust manager. Read the [security notes](../SECURITY.md) before using ADB.
 - A clean export of the source built with the Gradle build cache disabled and no distribution key. The local AAR substitution was also tested with the upstream artifact.
-- On a signed build, run `tools/verify_apks.sh release` as well. A successful verification checks both embedded APKs, shared signer, package IDs, ZIP and 64-bit ELF alignment and packaged assets. A physical 16 KiB-page device was not available.
+- On a signed build, run `tools/verify_apks.sh release` as well. A successful verification checks both embedded APKs, the shared signer, application IDs, labels, matching versions, ZIP and 64-bit ELF alignment and packaged assets. A physical 16 KiB-page device was not available.
 
 ### Android instrumentation
 
@@ -63,7 +71,7 @@ adb -s PHONE_SERIAL shell am instrument -w \
   org.fweardroid.phone.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-The tests inspect the real embedded APKs through Android, check package identities and incompatible targets, compare signer and version, read the bundled catalog, check translated strings and access the device key. Four offline checks and one live F-Droid signature check passed on API 26 and 34. To repeat the live check, run the following separately.
+The tests inspect the real embedded APKs through Android, check package identities and incompatible targets, compare signer and version, read the bundled catalog, check translated strings and access the device key. They also load a 0.1.0 device record and check when a bundled update is offered. Five offline checks and one live F-Droid signature check passed on both API 26 and 34 for 0.1.1. To repeat the live check, run the following separately.
 
 ```sh
 adb -s PHONE_SERIAL shell am instrument -w \

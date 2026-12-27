@@ -1,4 +1,4 @@
-# How F-WearDroid works
+# How NexoDroid works
 
 [Home](../README.md) · [Setup](setup.md) · [Security model](../SECURITY.md) · [Test report](testing.md)
 
@@ -33,7 +33,13 @@ The [phone build](../phone/build.gradle.kts) packages both signed APKs for the s
 
 [Bootstrap](../phone/src/main/kotlin/org/fweardroid/phone/Bootstrap.kt) checks the selected form factor and streams the matching embedded APK to Android's package manager. An explicit broadcast, protected by the system `DUMP` permission, supplies the phone's certificate fingerprint. The receiver records the first authorized phone and returns its own fingerprint. The phone stores the link, starts the receiver and closes ADB. Future management uses the separate network connection. A claimed receiver requires approval to add another identity, even after its last phone is revoked.
 
-Android's debugging authorizations and F-WearDroid's paired devices are independent. Switch off ADB after setup. If the receiver was installed manually, start with a QR invitation.
+Android's debugging authorizations and NexoDroid's paired devices are independent. Switch off ADB after setup. If the receiver was installed manually, start with a QR invitation.
+
+## Updating the receiver itself
+
+The phone offers an update when a connected receiver reports an older build. The [companion update code](../phone/src/main/kotlin/org/fweardroid/phone/ReceiverApk.kt) reads the bundled APK for that screen and checks its application ID, device requirements, signing certificate and version against the phone release. The phone refreshes the receiver state before sending to avoid repeating an upgrade another phone has already completed.
+
+The update travels over the existing local link and follows the normal Android installation review. If Android restarts the receiver during the update, the receiver checks its own installed version and signing certificate when recovering the pending request. It uses the same keys, authorized phones and repository list as before.
 
 ## Adding another phone
 

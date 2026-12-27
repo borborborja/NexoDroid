@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         }
     }
 }
-rootProject.name = "F-WearDroid"
+rootProject.name = "NexoDroid"
 include(":core", ":shared", ":phone", ":receiver")

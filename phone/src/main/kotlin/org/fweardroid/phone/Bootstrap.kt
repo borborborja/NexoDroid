@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit
 
 /** The ADB key is deliberately process-local. Only the mTLS identity survives a restart. */
 private class BootstrapConnection : AbsAdbConnectionManager() {
-    private val ephemeral = HeldCertificate.Builder().rsa2048().commonName("F-WearDroid")
+    private val ephemeral = HeldCertificate.Builder().rsa2048().commonName(PRODUCT_NAME)
         .duration(24, TimeUnit.HOURS).build()
     init {
         setApi(30)
@@ -24,7 +24,7 @@ private class BootstrapConnection : AbsAdbConnectionManager() {
     }
     override fun getPrivateKey() = ephemeral.keyPair.private
     override fun getCertificate() = ephemeral.certificate
-    override fun getDeviceName() = "F-WearDroid"
+    override fun getDeviceName() = PRODUCT_NAME
 }
 
 private const val END = "__FWD_COMMAND_COMPLETE__"

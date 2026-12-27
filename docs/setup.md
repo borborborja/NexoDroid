@@ -1,12 +1,34 @@
-# Set up F-WearDroid
+# Set up NexoDroid
 
 [Home](../README.md) · [Español](es.md) · [Català](ca.md) · [Security](../SECURITY.md)
 
-Start by installing **F-WearDroid for the phone**. This one APK includes the watch and TV installers. The watch and TV are called receivers below. They keep working independently after setup.
+Start by installing **NexoDroid for the phone**. This one APK includes the watch and TV installers. The watch and TV are called receivers below. They keep working independently after setup.
+
+## Upgrading from F-WearDroid
+
+1. Install `NexoDroid-0.1.1-phone.apk` over the existing 0.1.0 phone app. Keep the installed app and its data. Each additional phone can update separately.
+2. Open F-WearDroid on the linked watch or TV. Connect the phone to the same trusted network. On your phone open **Devices** and choose **Update NexoDroid** on the receiver's card.
+3. Check the destination and confirm on the phone. Approve the APK on the watch or TV and confirm the Android update. The old name can still appear during this step.
+4. Open NexoDroid again on the receiver. The devices reconnect using the existing keys. The update button disappears after synchronization. Repeat for your other receivers.
+
+<table>
+  <tr>
+    <th width="33%">Both updates available</th>
+    <th width="33%">Watch updated</th>
+    <th width="33%">Both devices up to date</th>
+  </tr>
+  <tr>
+    <td><img src="images/upgrade.png" alt="The phone offers NexoDroid for the linked watch and TV"></td>
+    <td><img src="images/upgrade-watch-done.png" alt="Only the TV still needs its update"></td>
+    <td><img src="images/devices.png" alt="The watch and TV are still linked after both updates"></td>
+  </tr>
+</table>
+
+The two releases share Android package IDs and a [signing certificate](build.md#check-a-download). Android may refuse a build signed with a different key. Avoid uninstalling or clearing storage if you want to keep pairings and repository settings. If the receiver cannot request installs, use the matching signed standalone APK with the [manual installation steps](#older-devices-and-manual-installation).
 
 ## 1. Install from your phone
 
-Use this route only for your own receiver on a network you trust. If F-WearDroid is already on it, [link by QR](#2-link-another-phone) instead.
+Use this route only for your own receiver on a network you trust. If NexoDroid is already on it, [link by QR](#2-link-another-phone) instead.
 
 1. Connect the phone and receiver to the same Wi-Fi network. Keep the receiver awake. A TV can also use Ethernet on the same local network if its debugging mode supports it.
 2. On the phone, tap **Link a device**. Choose **Wear OS** or **Android TV**.
@@ -37,9 +59,9 @@ If wireless installation is unavailable, install the matching standalone APK usi
 
 ```sh
 adb devices
-adb -s SERIAL install -r F-WearDroid-0.1.0-wear.apk
+adb -s SERIAL install -r NexoDroid-0.1.1-wear.apk
 # For a TV, use this command instead
-adb -s SERIAL install -r F-WearDroid-0.1.0-tv.apk
+adb -s SERIAL install -r NexoDroid-0.1.1-tv.apk
 ```
 
 Open the installed app and use the QR procedure below. A device without a usable system package installer may still browse the catalog but cannot complete normal installs.
@@ -71,7 +93,7 @@ To revoke access, select the phone in **Linked phones** on the receiver and conf
 - **From your phone**, select your watch or TV at the top. Search by app name, summary, category, author or package ID. Open the filters to sort, limit results to dedicated apps or include the full catalog. Tap an app to check its version, permissions, source and digest.
 - **From the watch**, tap the magnifying glass to search. Swipe up to see the rest of the catalog, updates and repositories. Tap a result to see its details. Swipe back to return.
 - **From the TV**, use the directional pad to select a section and move into the app grid. Press the center button to open an app. Use Back to return.
-- **From a file**, on the phone open **My apps → Choose an APK** or use the file icon next to your device. You can also select an APK in an Android file manager, tap **Share → F-WearDroid** and choose a destination. Check the recipient, signer and digest before sending. Only send a single signed APK you trust. The app does not extract APK bundles.
+- **From a file**, on the phone open **My apps → Choose an APK** or use the file icon next to your device. You can also select an APK in an Android file manager, tap **Share → NexoDroid** and choose a destination. Check the recipient, signer and digest before sending. Only send a single signed APK you trust. The app does not extract APK bundles.
 
 The receiver checks the package again. When a repository download matches its local catalog, the review shows that repository's warnings, including ads, tracking or reliance on a proprietary service. A local file or a transfer without a matching catalog entry might have no warnings. Check the source and permissions yourself.
 
@@ -101,6 +123,6 @@ Select a device before opening **Repos** on the phone. For example, keeping only
 | The link appears offline | Open the receiver app. Check Wi-Fi on the watch, even with Bluetooth connected. **Linked phones → Stay connected** keeps a foreground service available until stopped or interrupted by Android. |
 | The router changed the address | Allow discovery a few seconds. In **Devices**, edit the receiver address using the one in **Linked phones**. The phone verifies the saved certificate before accepting the change. |
 | A previously linked phone was reset | Review and remove its old entry on the receiver, then issue a new QR code. A second ADB installation cannot silently add another controller. |
-| Android blocked installation | Check the unknown-apps permission for F-WearDroid on the receiver. A managed device or a missing system installer can block installation. |
+| Android blocked installation | Check the unknown-apps permission for NexoDroid on the receiver. A managed device or a missing system installer can block installation. |
 | The app was installed but cannot be opened | Some APKs have no TV launcher or need a touchscreen. Try a dedicated build. Manage or remove the app from Android settings. |
 | A signature or digest changed | Stop and verify the source. Never ignore a failed check. A previous verified catalog can still be displayed with a warning. |

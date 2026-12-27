@@ -64,7 +64,7 @@
     <string name="online">Connectat</string>
     <string name="offline">Sense connexió</string>
     <string name="last_seen">Darrera sincronització · %1$s</string>
-    <string name="open_target">Obre F-WearDroid a l\'altre dispositiu i connecta\'ls a la mateixa xarxa wifi.</string>
+    <string name="open_target">Obre NexoDroid a l\'altre dispositiu i connecta\'ls a la mateixa xarxa wifi.</string>
     <string name="synced">Dispositiu sincronitzat</string>
     <string name="rename">Canvia el nom</string>
     <string name="unlink">Desvincula</string>
@@ -124,7 +124,7 @@
     <string name="compare">Coincideixen els números?</string>
     <string name="compare_phone">Comprova el PIN a l\'altra pantalla. Accepta-hi la petició només si els números coincideixen.</string>
     <string name="compare_target">Permet que %1$s gestioni aplicacions i repositoris si el PIN coincideix.</string>
-    <string name="scan_target">Escaneja\'l amb F-WearDroid al mòbil</string>
+    <string name="scan_target">Escaneja\'l amb NexoDroid al mòbil</string>
     <string name="expired">El codi ha caducat</string>
     <string name="expires">Caduca d\'aquí a %1$d s</string>
     <string name="no_phones">No hi ha telèfons vinculats</string>
@@ -149,11 +149,11 @@
     <string name="connect_address">Adreça IP i port</string>
     <string name="connection_help">Torna a Depuració sense fil. Introdueix la IP i el port de connexió de la pantalla principal. És diferent del port de vinculació.</string>
     <string name="grant">Permet sol·licitar instal·lacions</string>
-    <string name="grant_note">Fes servir l\'ADB per donar aquest permís a F-WearDroid si el rellotge l\'amaga. Caldrà confirmar cada instal·lació.</string>
+    <string name="grant_note">Fes servir l\'ADB per donar aquest permís a NexoDroid si el rellotge l\'amaga. Caldrà confirmar cada instal·lació.</string>
     <string name="install_link">Instal·la i vincula</string>
     <string name="turn_off">Desactiva l\'ADB i la depuració sense fil. El vincle es mantindrà per wifi.</string>
     <string name="ip_hint">Fes servir l\'adreça que apareix al costat del QR.</string>
-    <string name="permission_help">Permet que F-WearDroid instal·li aplicacions desconegudes, torna i tria Instal·la.</string>
+    <string name="permission_help">Permet que NexoDroid instal·li aplicacions desconegudes, torna i tria Instal·la.</string>
     <string name="grant_settings">Obre la configuració</string>
     <string name="theme">Aparença</string>
     <string name="system">Per defecte del sistema</string>
@@ -177,7 +177,7 @@
     <string name="err_connection">No s\'ha pogut connectar. Revisa la xarxa i torna-ho a provar.</string>
     <string name="err_timeout">Sense resposta. Comprova l\'adreça i torna-ho a provar.</string>
     <string name="err_certificate">Dispositiu desconegut o vincle revocat. Comprova el dispositiu abans de tornar-lo a vincular.</string>
-    <string name="err_protocol">Actualitza F-WearDroid als dos dispositius.</string>
+    <string name="err_protocol">Actualitza NexoDroid als dos dispositius.</string>
     <string name="err_new_qr">Codi invàlid o caducat. Mostra un altre QR.</string>
     <string name="err_wrong_code">Comprova el codi de sis xifres.</string>
     <string name="err_declined">S\'ha rebutjat la petició o ha caducat.</string>
@@ -203,7 +203,7 @@
     <string name="err_permission">Instal·lació bloquejada. Revisa el permís a Configuració.</string>
     <string name="err_adb_pair">No s\'ha pogut emparellar. Comprova el port de vinculació i demana un altre codi.</string>
     <string name="err_adb_connect">L\'ADB no s\'ha connectat. Revisa el port de connexió i accepta l\'avís al dispositiu.</string>
-    <string name="err_adb_install">L\'ADB no ha pogut instal·lar F-WearDroid. Comprova l\'espai i la versió instal·lada.</string>
+    <string name="err_adb_install">L\'ADB no ha pogut instal·lar NexoDroid. Comprova l\'espai i la versió instal·lada.</string>
     <string name="err_no_installer">L\'instal·lador del sistema no és accessible. Revisa la configuració al mòbil.</string>
     <string name="err_no_camera">Càmera no disponible. Obre una imatge o introdueix el codi a mà.</string>
     <string name="err_cancelled">Instal·lació cancel·lada</string>
@@ -237,4 +237,6 @@
     <string name="warning_service">Fa servir o recomana un servei en línia privatiu</string>
     <string name="warning_tracking">Registra i comunica la teva activitat</string>
     <string name="warning_server">Requereix un servidor concret</string>
+    <string name="update_companion">Actualitza NexoDroid · %1$s</string>
+    <string name="companion_note">El mòbil inclou aquesta actualització. Accepta-la al dispositiu i torna-hi a obrir NexoDroid. Conservaràs els vincles i els repositoris.</string>
 </resources>

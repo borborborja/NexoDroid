@@ -97,7 +97,7 @@ class ConnectionService : Service() {
         const val CHANNEL = "fwd-connection"
         private fun notification(context: Context, text: Int) = Notification.Builder(context, CHANNEL)
             .setSmallIcon(org.fweardroid.shared.R.drawable.ic_notification)
-            .setContentTitle("F-WearDroid").setContentText(context.getString(text))
+            .setContentTitle(context.getString(S.app_name)).setContentText(context.getString(text))
             .setContentIntent(PendingIntent.getActivity(context, 4,
                 Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
 

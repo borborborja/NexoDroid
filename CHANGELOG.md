@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 · NexoDroid
+
+- F-WearDroid is now **NexoDroid** on Android phones, Wear OS and Android TV. The launcher icon, TV banner and all 20 interface languages use the new identity.
+- **Devices** offers the matching bundled update over an existing local link. Approve on the watch or TV, then reopen the app. No new debugging or pairing step is needed.
+- Android application IDs, signing identity, pairing protocol, saved links and repository settings are unchanged. See [the upgrade instructions](docs/setup.md#upgrading-from-f-weardroid).
+
 ## 0.1.0 · First testing release
 
 - One Android phone APK contains the Wear OS and Android TV apps. The setup wizard guides wireless debugging, installation and the first link.

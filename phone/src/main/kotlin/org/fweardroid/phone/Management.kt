@@ -40,7 +40,7 @@ import java.util.Locale
     val installed = dest.target.installed
     val known = remember(library.rows) { library.rows.associateBy { it.app.id } }
     val receipt = link.state.receipt.visibleNotice()?.takeUnless { event ->
-        event.outcome == Outcome.INSTALLED &&
+        event.outcome == Outcome.INSTALLED && event.packageId != dest.target.platform.packageId &&
             (installed.none { it.id == event.packageId } || known[event.packageId]?.hasUpdate == true)
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 20.dp)) {
@@ -56,8 +56,11 @@ import java.util.Locale
                 Outcome.INSTALLING -> t(S.stage_install)
             }
             val app = installed.firstOrNull { it.id == receipt.packageId }
-            val title = if (receipt.outcome == Outcome.INSTALLED && app != null)
-                app.name + " · " + app.version.ltr() else receipt.packageId.ltr()
+            val title = when {
+                receipt.packageId == dest.target.platform.packageId -> t(S.app_name)
+                receipt.outcome == Outcome.INSTALLED && app != null -> app.name + " · " + app.version.ltr()
+                else -> receipt.packageId.ltr()
+            }
             Box(Modifier.padding(16.dp)) { Notice(result + "\n" + title) }
         }
         item {
@@ -115,13 +118,14 @@ import java.util.Locale
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val id = row?.app?.id ?: local!!.app.id
-                val title = row?.app?.name ?: local!!.app.name.takeUnless { it == id }
+                val title = if (choice.companionUpdate) t(S.app_name) else row?.app?.name ?: local!!.app.name.takeUnless { it == id }
                     ?: dest.target.installed.firstOrNull { it.id == id }?.name ?: id
                 Text(title, style = if (title == id) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge)
                 if (title != id) SmallText(id.ltr())
                 if (!dest.connected) Notice(t(S.open_target))
                 Text((row?.repo?.title ?: t(S.local_apk)) + " · " + (row?.versionLabel() ?: local!!.versionLabel(dest.target)) +
                     " · " + bytes(row?.release?.file?.bytes ?: local!!.file.length()))
+                if (choice.companionUpdate) Notice(t(S.companion_note))
                 if (row?.support(dest.target.platform) != Support.NATIVE && local?.dedicated != true) Notice(t(S.untested))
                 if (row?.release?.warnings?.isNotEmpty() == true) SmallText(warningText(row.release.warnings))
                 Fingerprint(t(S.file_sha), hash)
@@ -134,7 +138,9 @@ import java.util.Locale
                 }
             }
         }, confirmButton = {
-            Button(vm::send, enabled = dest.connected && dest.selected == choice.pin) { Text(t(if (row?.hasUpdate == true) S.update else S.send)) }
+            Button(vm::send, enabled = dest.connected && dest.selected == choice.pin) {
+                Text(t(if (choice.companionUpdate || row?.hasUpdate == true) S.update else S.send))
+            }
         }, dismissButton = { TextButton(vm::discardSelection) { Text(t(S.cancel)) } })
 }
 
@@ -163,6 +169,14 @@ import java.util.Locale
                         StatusDot(online)
                         Text(if (online) t(S.online) else if (link.seen > 0) t(S.last_seen, shortTime(link.seen)) else t(S.offline),
                             style = MaterialTheme.typography.bodySmall)
+                    }
+                    if (online && link.state.device.hasCompanionUpdate &&
+                        link.state.receipt?.outcome !in listOf(Outcome.REVIEW, Outcome.INSTALLING)) {
+                        OutlinedButton({ vm.updateCompanion(link) }, Modifier.fillMaxWidth()) {
+                            Icon(Icons.Rounded.SystemUpdateAlt, null, Modifier.size(20.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(t(S.update_companion, BuildConfig.VERSION_NAME.ltr()))
+                        }
                     }
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         if (active && online) Button(send) {
@@ -374,7 +388,7 @@ import java.util.Locale
         SectionTitle(t(S.about))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Mark(44.dp)
-            Text("F-WearDroid " + context.packageManager.getPackageInfo(context.packageName, 0).versionName,
+            Text(t(S.app_name) + " " + BuildConfig.VERSION_NAME,
                 style = MaterialTheme.typography.titleMedium)
         }
         if (phoneId.isNotBlank()) SectionTitle(t(S.phone_id, phoneId))

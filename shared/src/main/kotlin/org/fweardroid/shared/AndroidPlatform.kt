@@ -33,7 +33,7 @@ object LocalIdentity {
                 .setAlgorithmParameterSpec(ECGenParameterSpec("secp256r1"))
                 // TLS signs a precomputed transcript digest via the platform Keystore.
                 .setDigests(KeyProperties.DIGEST_NONE, KeyProperties.DIGEST_SHA256)
-                .setCertificateSubject(X500Principal("CN=F-WearDroid"))
+                .setCertificateSubject(X500Principal("CN=$PRODUCT_NAME"))
                 .setCertificateNotBefore(Date(0))
                 .setCertificateNotAfter(Date(System.currentTimeMillis() + 30L * 365 * 86400000))
                 .build())
@@ -69,6 +69,9 @@ val modelName: String get() = Build.MODEL.orEmpty().singleLine().ifBlank { "Andr
 @Suppress("DEPRECATION")
 private val signingFlag: Int get() = if (Build.VERSION.SDK_INT >= 28) PackageManager.GET_SIGNING_CERTIFICATES
     else PackageManager.GET_SIGNATURES
+
+@Suppress("DEPRECATION")
+fun Context.ownPackage(): Installed = packageManager.getPackageInfo(packageName, signingFlag).details(packageManager)
 
 @Suppress("DEPRECATION")
 fun PackageInfo.details(pm: PackageManager): Installed {
@@ -132,7 +135,8 @@ fun Context.inspectApk(
     }
     if (offer != null) require(entry.id == offer.id && entry.signer == offer.signer &&
         entry.code == offer.code && offer.hash == hash) { Issue.HASH.name }
-    val before = device.installed.find { it.id == entry.id }
+    // The receiver omits itself from its user-app inventory, including for self-updates.
+    val before = if (packageName == entry.id) ownPackage() else device.installed.find { it.id == entry.id }
     if (before != null) {
         require(before.signer == entry.signer) { Issue.SIGNATURE.name }
         require(entry.code >= before.code) { Issue.DOWNGRADE.name }

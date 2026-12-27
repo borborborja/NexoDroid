@@ -7,7 +7,7 @@ Please remove private URLs, network addresses, package inventories, live QR code
 
 ## Environment
 
-- F-WearDroid version and build source
+- NexoDroid version and build source
 - Phone model and Android version
 - Watch or TV model and OS version
 - Language and input method

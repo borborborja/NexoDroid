@@ -28,7 +28,8 @@ data class Destination(
     val title get() = link?.name ?: target.platform.label
 }
 
-data class Selection(val row: Listing? = null, val archive: Archive? = null, val pin: String)
+data class Selection(val row: Listing? = null, val archive: Archive? = null, val pin: String,
+                     val companionUpdate: Boolean = false)
 data class Found(val repo: Repo, val count: Int, val provided: Boolean, val pin: String)
 
 class PhoneModel(private val app: Application) : AndroidViewModel(app) {
@@ -290,6 +291,16 @@ class PhoneModel(private val app: Application) : AndroidViewModel(app) {
         selection.value = Selection(row, pin = link.pin)
     }
 
+    fun updateCompanion(link: Link) = work(Stage.VALIDATE) {
+        val current = destination.value
+        val peer = checkNotNull(current.links.firstOrNull { it.pin == link.pin && it.pin in current.online }) {
+            Issue.CONNECTION.name
+        }
+        if (current.selected != peer.pin) save(current.copy(selected = peer.pin, all = false))
+        val archive = withContext(Dispatchers.IO) { app.prepareCompanionUpdate(peer.state.device) }
+        selection.value = Selection(archive = archive, pin = peer.pin, companionUpdate = true)
+    }
+
     fun share(uri: Uri?) {
         when {
             busy.value != null || selection.value != null || sharedFile.value != null -> error.value = Issue.BUSY
@@ -345,7 +356,13 @@ class PhoneModel(private val app: Application) : AndroidViewModel(app) {
             }
             lock(link.pin).withLock {
                 val updated = withContext(Dispatchers.IO) {
-                    remote.send(link, archive.offer(row?.repo?.key.orEmpty()), file, stop) {
+                    val recipient = if (chosen.companionUpdate) {
+                        val fresh = remote.sync(link)
+                        require(fresh.state.device.platform.packageId == archive.app.id) { Issue.WRONG_DEVICE.name }
+                        require(fresh.state.device.hasCompanionUpdate) { Issue.DOWNGRADE.name }
+                        fresh
+                    } else link
+                    remote.send(recipient, archive.offer(row?.repo?.key.orEmpty()), file, stop) {
                         busy.value = Transfer(Stage.SEND, it, file.length(), link.name)
                     }
                 }

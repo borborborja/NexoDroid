@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108" role="img" aria-label="F-WearDroid">
-  <rect width="108" height="108" rx="33" fill="#143d34"/>
-  <path fill="#ade6d0" d="M41 21H67L71 35H37ZM37 73H71L67 87H41Z"/>
-  <rect x="28" y="30" width="52" height="48" rx="14" fill="#c5f58b" stroke="#142e2a" stroke-width="4"/>
-  <path fill="none" stroke="#13332c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M54 42V63M44 54L54 64L64 54"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108" role="img" aria-label="NexoDroid">
+  <rect width="108" height="108" rx="31" fill="#143D34"/>
+  <path fill="#C5F58B" d="M36,30H76Q85,30 85,39V60Q85,69 76,69H48V53Q48,44 39,44H27V39Q27,30 36,30Z"/>
+  <path stroke="#143D34" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M62,39.5V58M53,50L62,59L71,50"/>
+  <path fill="#C5F58B" d="M51,74H69A3,3 0,0 1,69 80H51A3,3 0,0 1,51 74Z"/>
+  <path fill="#ACEAD3" d="M28,49H37Q43,49 43,55V74Q43,80 37,80H28Q22,80 22,74V55Q22,49 28,49Z"/>
+  <path stroke="#143D34" stroke-width="3.5" stroke-linecap="round" fill="none" d="M30,74H35"/>
 </svg>

@@ -29,7 +29,7 @@ class ArtworkStore(
             dest.delete()
             val temp = File.createTempFile("img", ".tmp", directory)
             try {
-                val request = Request.Builder().url(url).header("User-Agent", "F-WearDroid/1").build()
+                val request = Request.Builder().url(url).header("User-Agent", "$PRODUCT_NAME/1").build()
                 http.newCall(request).execute().use { response ->
                     check(response.isSuccessful && response.request.url.isHttps)
                     checkNotNull(response.body).byteStream().use {

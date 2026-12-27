@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
                     else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.DKGRAY)
                 enableEdgeToEdge(style, style)
             }
-            FwdTheme(dark) {
+            NexoTheme(dark) {
                 Phone(vm, theme, onTheme = {
                     prefs.edit().putInt("theme", it).apply()
                     theme = it
@@ -208,7 +208,7 @@ private fun Phone(vm: PhoneModel, theme: Int, onTheme: (Int) -> Unit, onLanguage
                             Spacer(Modifier.width(10.dp))
                         }
                         Text(when (tab) {
-                            Tab.EXPLORE -> "F-WearDroid"
+                            Tab.EXPLORE -> t(S.app_name)
                             Tab.REPOS -> t(S.repositories)
                             else -> t(tab.title)
                         }, Modifier.weight(1f), fontSize = if (tab == Tab.EXPLORE) 23.sp else 26.sp,

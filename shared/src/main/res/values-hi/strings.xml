@@ -64,7 +64,7 @@
     <string name="online">कनेक्ट है</string>
     <string name="offline">ऑफ़लाइन</string>
     <string name="last_seen">पिछला सिंक · %1$s</string>
-    <string name="open_target">दूसरे डिवाइस पर F-WearDroid खोलें और दोनों को एक ही वाई-फ़ाई से कनेक्ट करें।</string>
+    <string name="open_target">दूसरे डिवाइस पर NexoDroid खोलें और दोनों को एक ही वाई-फ़ाई से कनेक्ट करें।</string>
     <string name="synced">डिवाइस सिंक हो गया</string>
     <string name="rename">नाम बदलें</string>
     <string name="unlink">लिंक हटाएँ</string>
@@ -124,7 +124,7 @@
     <string name="compare">क्या दोनों नंबर एक जैसे हैं?</string>
     <string name="compare_phone">दूसरी स्क्रीन पर यह PIN देखें। दोनों नंबर एक जैसे होने पर ही वहाँ अनुमति दें।</string>
     <string name="compare_target">अगर PIN एक जैसा है तो %1$s को ऐप और रिपॉज़िटरी मैनेज करने की अनुमति दें।</string>
-    <string name="scan_target">फ़ोन पर F-WearDroid से स्कैन करें</string>
+    <string name="scan_target">फ़ोन पर NexoDroid से स्कैन करें</string>
     <string name="expired">कोड की समयसीमा खत्म हो गई</string>
     <string name="expires">%1$d सेकंड में समयसीमा खत्म होगी</string>
     <string name="no_phones">कोई फ़ोन लिंक नहीं है</string>
@@ -149,11 +149,11 @@
     <string name="connect_address">IP पता और पोर्ट</string>
     <string name="connection_help">वायरलेस डीबगिंग पर वापस जाएँ। मुख्य स्क्रीन पर दिख रहा IP और कनेक्शन पोर्ट डालें। यह पोर्ट पेयरिंग पोर्ट से अलग होता है।</string>
     <string name="grant">इंस्टॉल करने के अनुरोध की अनुमति दें</string>
-    <string name="grant_note">अगर घड़ी पर यह अनुमति नहीं दिखती, तो ADB से F-WearDroid को यह अनुमति दें। हर बार इंस्टॉल करने की पुष्टि आपको करनी होगी।</string>
+    <string name="grant_note">अगर घड़ी पर यह अनुमति नहीं दिखती, तो ADB से NexoDroid को यह अनुमति दें। हर बार इंस्टॉल करने की पुष्टि आपको करनी होगी।</string>
     <string name="install_link">इंस्टॉल करके लिंक करें</string>
     <string name="turn_off">ADB और वायरलेस डीबगिंग बंद करें। वाई-फ़ाई से लिंक काम करता रहेगा।</string>
     <string name="ip_hint">QR कोड के पास दिख रहे पते का इस्तेमाल करें।</string>
-    <string name="permission_help">F-WearDroid को अज्ञात ऐप इंस्टॉल करने की अनुमति दें। फिर वापस आकर ‘इंस्टॉल करें’ चुनें।</string>
+    <string name="permission_help">NexoDroid को अज्ञात ऐप इंस्टॉल करने की अनुमति दें। फिर वापस आकर ‘इंस्टॉल करें’ चुनें।</string>
     <string name="grant_settings">सेटिंग खोलें</string>
     <string name="theme">रूप-रंग</string>
     <string name="system">सिस्टम की डिफ़ॉल्ट सेटिंग</string>
@@ -177,7 +177,7 @@
     <string name="err_connection">कनेक्ट नहीं हो पाया। नेटवर्क जाँचें और फिर कोशिश करें।</string>
     <string name="err_timeout">कोई जवाब नहीं मिला। पता जाँचें और फिर कोशिश करें।</string>
     <string name="err_certificate">डिवाइस की पहचान नहीं हुई या लिंक हटा दिया गया है। दोबारा पेयर करने से पहले डिवाइस जाँचें।</string>
-    <string name="err_protocol">दोनों डिवाइस पर F-WearDroid अपडेट करें।</string>
+    <string name="err_protocol">दोनों डिवाइस पर NexoDroid अपडेट करें।</string>
     <string name="err_new_qr">कोड गलत है या समयसीमा खत्म हो गई है। नया QR कोड दिखाएँ।</string>
     <string name="err_wrong_code">छह अंकों का कोड जाँचें।</string>
     <string name="err_declined">अनुरोध अस्वीकार कर दिया गया या समयसीमा खत्म हो गई।</string>
@@ -203,7 +203,7 @@
     <string name="err_permission">इंस्टॉल करने से रोक दिया गया। सेटिंग में अनुमति जाँचें।</string>
     <string name="err_adb_pair">पेयर नहीं हो पाया। पेयरिंग पोर्ट जाँचें और नया कोड लें।</string>
     <string name="err_adb_connect">ADB कनेक्ट नहीं हुआ। कनेक्शन पोर्ट जाँचें और डिवाइस पर अनुरोध स्वीकार करें।</string>
-    <string name="err_adb_install">ADB से F-WearDroid इंस्टॉल नहीं हो सका। खाली जगह और इंस्टॉल किया गया वर्शन जाँचें।</string>
+    <string name="err_adb_install">ADB से NexoDroid इंस्टॉल नहीं हो सका। खाली जगह और इंस्टॉल किया गया वर्शन जाँचें।</string>
     <string name="err_no_installer">इस डिवाइस पर सिस्टम इंस्टॉलर उपलब्ध नहीं है। फ़ोन पर सेटअप जाँचें।</string>
     <string name="err_no_camera">कैमरा उपलब्ध नहीं है। कोई इमेज खोलें या कोड खुद डालें।</string>
     <string name="err_cancelled">इंस्टॉलेशन रद्द हो गया</string>
@@ -237,4 +237,6 @@
     <string name="warning_service">मालिकाना ऑनलाइन सेवा का उपयोग या प्रचार करता है</string>
     <string name="warning_tracking">आपकी गतिविधि ट्रैक करके उसकी जानकारी भेजता है</string>
     <string name="warning_server">एक खास सर्वर ज़रूरी है</string>
+    <string name="update_companion">NexoDroid अपडेट करें · %1$s</string>
+    <string name="companion_note">यह अपडेट फ़ोन ऐप में शामिल है। डिवाइस पर इसे मंज़ूर करें और वहीं NexoDroid फिर से खोलें। आपके लिंक और रिपॉज़िटरी बने रहेंगे।</string>
 </resources>

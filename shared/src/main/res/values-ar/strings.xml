@@ -64,7 +64,7 @@
     <string name="online">متصل</string>
     <string name="offline">غير متصل</string>
     <string name="last_seen">آخر مزامنة · %1$s</string>
-    <string name="open_target">افتح F-WearDroid على الجهاز الآخر وصِل الجهازين بشبكة واي فاي واحدة.</string>
+    <string name="open_target">افتح NexoDroid على الجهاز الآخر وصِل الجهازين بشبكة واي فاي واحدة.</string>
     <string name="synced">تمت مزامنة الجهاز</string>
     <string name="rename">تغيير الاسم</string>
     <string name="unlink">إلغاء الربط</string>
@@ -124,7 +124,7 @@
     <string name="compare">هل يتطابق الرقمان؟</string>
     <string name="compare_phone">تحقّق من رمز PIN على الشاشة الأخرى. وافق هناك فقط إذا تطابق الرقمان.</string>
     <string name="compare_target">اسمح للهاتف %1$s بإدارة التطبيقات والمستودعات إذا تطابق رمز PIN.</string>
-    <string name="scan_target">امسح الرمز باستخدام F-WearDroid على هاتفك</string>
+    <string name="scan_target">امسح الرمز باستخدام NexoDroid على هاتفك</string>
     <string name="expired">انتهت صلاحية الرمز</string>
     <string name="expires">ينتهي خلال %1$d ث</string>
     <string name="no_phones">لا توجد هواتف مرتبطة</string>
@@ -149,11 +149,11 @@
     <string name="connect_address">عنوان IP والمنفذ</string>
     <string name="connection_help">عُد إلى تصحيح الأخطاء اللاسلكي. أدخل عنوان IP ومنفذ الاتصال من الشاشة الرئيسية. يختلف هذا المنفذ عن منفذ الإقران.</string>
     <string name="grant">السماح بطلبات التثبيت</string>
-    <string name="grant_note">استخدم ADB لمنح هذا الإذن لتطبيق F-WearDroid إذا أخفته الساعة. عليك تأكيد كل عملية تثبيت.</string>
+    <string name="grant_note">استخدم ADB لمنح هذا الإذن لتطبيق NexoDroid إذا أخفته الساعة. عليك تأكيد كل عملية تثبيت.</string>
     <string name="install_link">تثبيت وربط</string>
     <string name="turn_off">أوقف ADB وتصحيح الأخطاء اللاسلكي. سيظل الربط يعمل عبر واي فاي.</string>
     <string name="ip_hint">استخدم العنوان الظاهر بجوار رمز QR.</string>
-    <string name="permission_help">اسمح لتطبيق F-WearDroid بتثبيت تطبيقات غير معروفة، ثم ارجع واختر تثبيت.</string>
+    <string name="permission_help">اسمح لتطبيق NexoDroid بتثبيت تطبيقات غير معروفة، ثم ارجع واختر تثبيت.</string>
     <string name="grant_settings">فتح الإعدادات</string>
     <string name="theme">المظهر</string>
     <string name="system">حسب النظام</string>
@@ -177,7 +177,7 @@
     <string name="err_connection">تعذّر الاتصال. تحقّق من الشبكة وحاول مجددًا.</string>
     <string name="err_timeout">لا استجابة. تحقّق من العنوان وحاول مجددًا.</string>
     <string name="err_certificate">جهاز غير معروف أو رابط ملغى. تحقّق من الجهاز قبل الإقران مجددًا.</string>
-    <string name="err_protocol">حدّث F-WearDroid على الجهازين.</string>
+    <string name="err_protocol">حدّث NexoDroid على الجهازين.</string>
     <string name="err_new_qr">الرمز غير صالح أو منتهي الصلاحية. اعرض رمز QR جديدًا.</string>
     <string name="err_wrong_code">تحقّق من الرمز المكوّن من ستة أرقام.</string>
     <string name="err_declined">رُفض الطلب أو انتهت صلاحيته.</string>
@@ -203,7 +203,7 @@
     <string name="err_permission">التثبيت محظور. تحقّق من الإذن في الإعدادات.</string>
     <string name="err_adb_pair">تعذّر الإقران. تحقّق من منفذ الإقران واطلب رمزًا جديدًا.</string>
     <string name="err_adb_connect">تعذّر اتصال ADB. تحقّق من منفذ الاتصال ووافق على الطلب على الجهاز.</string>
-    <string name="err_adb_install">تعذّر على ADB تثبيت F-WearDroid. تحقّق من المساحة المتاحة والإصدار المثبت.</string>
+    <string name="err_adb_install">تعذّر على ADB تثبيت NexoDroid. تحقّق من المساحة المتاحة والإصدار المثبت.</string>
     <string name="err_no_installer">مثبّت النظام غير متاح على هذا الجهاز. راجع الإعداد على الهاتف.</string>
     <string name="err_no_camera">الكاميرا غير متاحة. افتح صورة أو أدخل الرمز يدويًا.</string>
     <string name="err_cancelled">تم إلغاء التثبيت</string>
@@ -237,4 +237,6 @@
     <string name="warning_service">يستخدم خدمة غير حرة عبر الإنترنت أو يوصي بها</string>
     <string name="warning_tracking">يتتبّع نشاطك ويرسل بيانات عنه</string>
     <string name="warning_server">يتطلب خادمًا محددًا</string>
+    <string name="update_companion">تحديث NexoDroid · %1$s</string>
+    <string name="companion_note">يتضمن تطبيق الهاتف هذا التحديث. وافق عليه على الجهاز ثم افتح NexoDroid مجددًا هناك. ستبقى الأجهزة مرتبطة وستُحفظ المستودعات.</string>
 </resources>

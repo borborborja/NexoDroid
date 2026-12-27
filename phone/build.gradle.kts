@@ -6,6 +6,7 @@ plugins {
 }
 android {
     namespace = "org.fweardroid.phone"
+    buildFeatures { buildConfig = true }
     defaultConfig { applicationId = "org.fweardroid.phone" }
 }
 dependencies {

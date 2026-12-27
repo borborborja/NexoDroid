@@ -38,7 +38,7 @@ import org.fweardroid.shared.*
 import org.fweardroid.shared.R.string as S
 
 @Composable fun ReceiverScreen(engine: ReceiverEngine) {
-    FwdTheme(true) {
+    NexoTheme(true) {
         Surface(modifier = Modifier.fillMaxSize(), color = Color.Black, contentColor = Color.White) { Watch(engine) }
     }
 }
@@ -215,7 +215,7 @@ import org.fweardroid.shared.R.string as S
         else -> key(screen) {
             when (screen) {
                 Screen.STORE -> WristList("main") {
-                    item { Label("F-WearDroid", large = true) }
+                    item { Label(t(S.app_name), large = true) }
                     item {
                         Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                             Bubble(Icons.Rounded.Search, t(S.search), true) { screen = Screen.SEARCH }

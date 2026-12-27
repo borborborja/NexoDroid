@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/images/icon.svg" width="86" alt="F-WearDroid watch and download icon">
+  <img src="docs/images/icon.svg" width="86" alt="NexoDroid phone and TV download icon">
 </p>
-<h1 align="center">F-WearDroid</h1>
+<h1 align="center">NexoDroid</h1>
 <p align="center">
-  Browse F-Droid, install APKs and keep apps up to date on Wear OS and Android TV.<br>
-  Manage both from an Android phone or use each device on its own.
+  <strong>F-Droid for your watch and TV, managed from your phone.</strong><br>
+  Browse, install and update apps from an Android phone or directly on Wear OS and Android TV.
 </p>
 <p align="center">
   <a href="docs/es.md">Español</a> · <a href="docs/ca.md">Català</a> · <a href="docs/setup.md">Setup guide</a> · <a href="docs/build.md">Build</a> · <a href="PRIVACY.md">Privacy</a> · <a href="LICENSE">CC0</a>
@@ -26,7 +26,9 @@
   </tr>
 </table>
 
-**0.1.0 · First testing release.** Start with `F-WearDroid-0.1.0-phone.apk`. It contains the signed watch and TV apps. A build from source also includes both companions. The three apps run without an account, analytics SDK, relay server or cloud pairing service.
+**0.1.1 · Preview.** Start with `NexoDroid-0.1.1-phone.apk`. It contains the signed watch and TV apps. A build from source also includes both companions. The three apps run without an account, analytics SDK, relay server or cloud pairing service.
+
+Already using F-WearDroid 0.1.0? Install the new phone APK over it, open **Devices** and use **Update NexoDroid** for each connected watch and TV. [Keep your existing links and repositories](docs/setup.md#upgrading-from-f-weardroid).
 
 The screenshots above are from Android emulators running the apps. The project still needs feedback from physical watches and TVs. [Tested configurations and limits](docs/testing.md).
 
@@ -52,8 +54,8 @@ Already installed the separate watch or TV APK? Use step 4, including for the fi
 - Each watch or TV owns its repository list and access list. Adding a TV repository leaves the watch untouched. All linked phones see the change on their next sync. A stale edit triggers a conflict instead of overwriting another person's work.
 - Add an HTTPS F-Droid v2 repository by URL or QR code. Verify the fingerprint through the publisher, enable or disable the source, change its priority or remove it. When a suitable signed update is available, the store downloads just the catalog changes.
 - **My apps** compares installed package names, signing certificates and version codes with compatible stable releases. Refresh to check again. A smaller starter catalog keeps the first run usable on a watch. Choose **Check the full catalog** for other installed apps.
-- **Send an APK** uses the phone's file picker. You can also choose **Share → F-WearDroid** in an Android file manager. Both routes accept a single signed Android APK up to 512 MiB. Check the target, signer, digest and requested permissions. Split APK sets, XAPK and app bundles are unsupported.
-- The link persists when you close the app. Open F-WearDroid on the receiver when managing it, or enable **Stay connected** for a foreground service. The service consumes more battery and stops after a reboot. Revoke a single phone from the receiver at any time.
+- **Send an APK** uses the phone's file picker. You can also choose **Share → NexoDroid** in an Android file manager. Both routes accept a single signed Android APK up to 512 MiB. Check the target, signer, digest and requested permissions. Split APK sets, XAPK and app bundles are unsupported.
+- The link persists when you close the app. Open NexoDroid on the receiver when managing it, or enable **Stay connected** for a foreground service. The service consumes more battery and stops after a reboot. Revoke a single phone from the receiver at any time.
 
 ## Are there Wear OS apps on F-Droid?
 
@@ -100,4 +102,4 @@ See the [build guide](docs/build.md), [architecture](docs/architecture.md), [tes
 
 The original work is dedicated to the public domain under [CC0 1.0](LICENSE) to the extent allowed by law. You may reuse and adapt it. Third-party software, repository content, screenshots of upstream apps and trademarks retain their respective terms. See [third-party notices and source availability](THIRD_PARTY_NOTICES.md).
 
-F-WearDroid is an independent project. It is not affiliated with F-Droid, Google or Droid-ify.
+NexoDroid is an independent project. It is not affiliated with F-Droid, Google or Droid-ify.

@@ -65,7 +65,7 @@ import org.fweardroid.shared.R.string as S
                 var focused by remember { mutableStateOf(false) }
                 val title = when (name) {
                     "LICENSE" -> "CC0 1.0"
-                    "THIRD_PARTY_NOTICES.md" -> "F-WearDroid · " + t(S.licenses)
+                    "THIRD_PARTY_NOTICES.md" -> t(S.app_name) + " · " + t(S.licenses)
                     else -> name.removeSuffix(".txt")
                 }
                 Text(title, Modifier.fillMaxWidth().onFocusChanged { focused = it.hasFocus }

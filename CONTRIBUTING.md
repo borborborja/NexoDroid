@@ -1,4 +1,4 @@
-# Contributing to F-WearDroid
+# Contributing to NexoDroid
 
 We welcome real-device reports, language reviews, fixes and improvements to the phone, watch and TV apps. The main project language is English. Reports in other languages are welcome.
 

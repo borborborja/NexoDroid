@@ -1,6 +1,6 @@
 # Privacy
 
-F-WearDroid has no account system, advertising SDK, behavioral analytics, hosted pairing service or crash-reporting backend. Searches and app filtering run on your device.
+NexoDroid has no account system, advertising SDK, behavioral analytics, hosted pairing service or crash-reporting backend. Searches and app filtering run on your device.
 
 ## What stays on the devices
 
@@ -21,14 +21,14 @@ F-WearDroid has no account system, advertising SDK, behavioral analytics, hosted
 | --- | --- |
 | Internet, network state, Wi-Fi state and multicast | Download catalogs and APKs, discover devices and communicate on the LAN. |
 | Camera on the phone | Scan a one-time invitation or repository link. Camera frames are decoded on the phone. You can deny access and use a QR image or enter the details manually. |
-| Android file picker and Share | Read a chosen QR image or APK. Sharing an APK with F-WearDroid first opens a destination picker. The app does not request broad file storage access. |
-| Package visibility on receivers | Compare versions and signers even for user apps with no launcher activity. System apps and F-WearDroid itself are excluded from the shared inventory. |
+| Android file picker and Share | Read a chosen QR image or APK. Sharing an APK with NexoDroid first opens a destination picker. The app does not request broad file storage access. |
+| Package visibility on receivers | Compare versions and signers even for user apps with no launcher activity. System apps and NexoDroid itself are excluded from the shared inventory. |
 | Request package installs on receivers | Submit the reviewed package to Android's installer. This does not grant silent installation. |
 | Wi-Fi and network state changes on Wear OS | Request a direct Wi-Fi connection for the LAN link and open network settings. The app releases its request when its listener stops. |
 | Connected-device foreground service and notifications | Optional **Stay connected** mode and incoming review notifications on receivers. |
 
 ## Removing access and data
 
-Use **Linked phones** on the receiver to revoke an individual phone. A phone that is offline can keep its last local snapshot until its owner chooses **Forget on this phone** or clears the app's data. Removing a link does not erase installed apps. Clear F-WearDroid's storage in Android settings to remove its local configuration and caches. Re-link the device afterwards. If you lose a phone, revoke it on every receiver.
+Use **Linked phones** on the receiver to revoke an individual phone. A phone that is offline can keep its last local snapshot until its owner chooses **Forget on this phone** or clears the app's data. Removing a link does not erase installed apps. Clear NexoDroid's storage in Android settings to remove its local configuration and caches. Re-link the device afterwards. If you lose a phone, revoke it on every receiver.
 
-See the [security model](SECURITY.md) for limitations. Apps installed through F-WearDroid have their own permissions and privacy practices.
+See the [security model](SECURITY.md) for limitations. Apps installed through NexoDroid have their own permissions and privacy practices.

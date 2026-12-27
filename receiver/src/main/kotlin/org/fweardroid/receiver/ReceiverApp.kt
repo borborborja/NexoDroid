@@ -88,7 +88,10 @@ class ReceiverEngine(val app: ReceiverApp) : TargetHost {
                 runCatching {
                     val apk = app.inspectApk(staged, device)
                     check(prefs.getString("hash", "") == apk.hash)
-                    if (device.installed.any { it.id == apk.app.id && it.code >= apk.app.code && it.signer == apk.app.signer } &&
+                    // A self-update can restart the process before PackageInstaller delivers the result.
+                    val installed = if (apk.app.id == app.packageName) app.ownPackage()
+                        else device.installed.firstOrNull { it.id == apk.app.id }
+                    if (installed != null && installed.code >= apk.app.code && installed.signer == apk.app.signer &&
                         receipt.value?.outcome == Outcome.INSTALLING) {
                         finishInstall(true)
                     } else {

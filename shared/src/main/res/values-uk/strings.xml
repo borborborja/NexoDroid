@@ -64,7 +64,7 @@
     <string name="online">Підключено</string>
     <string name="offline">Поза мережею</string>
     <string name="last_seen">Синхронізація · %1$s</string>
-    <string name="open_target">Відкрийте F-WearDroid на іншому пристрої й підключіть обидва до однієї мережі Wi-Fi.</string>
+    <string name="open_target">Відкрийте NexoDroid на іншому пристрої й підключіть обидва до однієї мережі Wi-Fi.</string>
     <string name="synced">Пристрій синхронізовано</string>
     <string name="rename">Перейменувати</string>
     <string name="unlink">Відв’язати</string>
@@ -124,7 +124,7 @@
     <string name="compare">Числа збігаються?</string>
     <string name="compare_phone">Перевірте PIN на іншому екрані. Підтвердьте там лише в разі збігу обох чисел.</string>
     <string name="compare_target">Якщо PIN збігається, дозвольте телефону %1$s керувати застосунками й репозиторіями.</string>
-    <string name="scan_target">Скануйте у F-WearDroid на телефоні</string>
+    <string name="scan_target">Скануйте у NexoDroid на телефоні</string>
     <string name="expired">Термін дії коду минув</string>
     <string name="expires">Діє ще %1$d с</string>
     <string name="no_phones">Немає пов’язаних телефонів</string>
@@ -149,11 +149,11 @@
     <string name="connect_address">IP-адреса й порт</string>
     <string name="connection_help">Поверніться до бездротового налагодження. Введіть IP та порт підключення з головного екрана. Він відрізняється від порту сполучення.</string>
     <string name="grant">Дозволити запити на встановлення</string>
-    <string name="grant_note">Якщо на годиннику цей дозвіл приховано, надайте його F-WearDroid через ADB. Кожне встановлення потрібно підтверджувати.</string>
+    <string name="grant_note">Якщо на годиннику цей дозвіл приховано, надайте його NexoDroid через ADB. Кожне встановлення потрібно підтверджувати.</string>
     <string name="install_link">Установити й пов’язати</string>
     <string name="turn_off">Вимкніть ADB і бездротове налагодження. Зв’язок збережеться через Wi-Fi.</string>
     <string name="ip_hint">Скористайтеся адресою біля QR-коду.</string>
-    <string name="permission_help">Дозвольте F-WearDroid установлювати невідомі застосунки, поверніться й виберіть «Установити».</string>
+    <string name="permission_help">Дозвольте NexoDroid установлювати невідомі застосунки, поверніться й виберіть «Установити».</string>
     <string name="grant_settings">Відкрити налаштування</string>
     <string name="theme">Вигляд</string>
     <string name="system">Як у системі</string>
@@ -177,7 +177,7 @@
     <string name="err_connection">Не вдалось підключитися. Перевірте мережу й повторіть спробу.</string>
     <string name="err_timeout">Немає відповіді. Перевірте адресу й повторіть спробу.</string>
     <string name="err_certificate">Невідомий пристрій або зв’язок відкликано. Перевірте пристрій перед повторним сполученням.</string>
-    <string name="err_protocol">Оновіть F-WearDroid на обох пристроях.</string>
+    <string name="err_protocol">Оновіть NexoDroid на обох пристроях.</string>
     <string name="err_new_qr">Код недійсний або застарілий. Покажіть новий QR-код.</string>
     <string name="err_wrong_code">Перевірте шестизначний код.</string>
     <string name="err_declined">Запит відхилено або термін його дії минув.</string>
@@ -203,7 +203,7 @@
     <string name="err_permission">Установлення заблоковано. Перевірте дозвіл у налаштуваннях.</string>
     <string name="err_adb_pair">Не вдалося сполучити. Перевірте порт сполучення й отримайте новий код.</string>
     <string name="err_adb_connect">ADB не підключився. Перевірте порт підключення та підтвердьте запит на пристрої.</string>
-    <string name="err_adb_install">ADB не зміг установити F-WearDroid. Перевірте вільне місце й установлену версію.</string>
+    <string name="err_adb_install">ADB не зміг установити NexoDroid. Перевірте вільне місце й установлену версію.</string>
     <string name="err_no_installer">На пристрої немає доступного системного інсталятора. Перевірте налаштування на телефоні.</string>
     <string name="err_no_camera">Камера недоступна. Відкрийте зображення або введіть код вручну.</string>
     <string name="err_cancelled">Установлення скасовано</string>
@@ -237,4 +237,6 @@
     <string name="warning_service">Використовує або рекомендує невільний онлайн-сервіс</string>
     <string name="warning_tracking">Відстежує й передає дані про ваші дії</string>
     <string name="warning_server">Потребує певного сервера</string>
+    <string name="update_companion">Оновити NexoDroid · %1$s</string>
+    <string name="companion_note">Це оновлення входить до застосунку на телефоні. Підтвердьте його на пристрої та знову відкрийте там NexoDroid. Зв’язки й репозиторії збережуться.</string>
 </resources>

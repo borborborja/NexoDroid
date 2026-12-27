@@ -31,7 +31,7 @@ import org.fweardroid.shared.*
 import org.fweardroid.shared.R.string as S
 
 @Composable fun ReceiverScreen(engine: ReceiverEngine) {
-    FwdTheme(true) {
+    NexoTheme(true) {
         Surface(Modifier.fillMaxSize(), color = colors.background) {
             Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(0xFF16362E), Color(0xFF0C1412),
                 Color(0xFF0F1715)))).padding(horizontal = 34.dp, vertical = 23.dp)) { Television(engine) }
@@ -205,7 +205,7 @@ import org.fweardroid.shared.R.string as S
                 Row(Modifier.padding(top = 5.dp, bottom = 22.dp), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Mark(36.dp)
-                    Text("F-WearDroid", fontWeight = FontWeight.Bold, fontSize = 21.sp, letterSpacing = (-.6).sp)
+                    Text(t(S.app_name), fontWeight = FontWeight.Bold, fontSize = 21.sp, letterSpacing = (-.6).sp)
                 }
                 RailAction(Screen.STORE, t(S.explore), Icons.Rounded.Explore, page) { page = it }
                 RailAction(Screen.SEARCH, t(S.search), Icons.Rounded.Search, page) { page = it }

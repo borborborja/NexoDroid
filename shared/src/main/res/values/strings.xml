@@ -64,7 +64,7 @@
     <string name="online">Connected</string>
     <string name="offline">Offline</string>
     <string name="last_seen">Last sync · %1$s</string>
-    <string name="open_target">Open F-WearDroid on the other device and connect both to the same Wi-Fi.</string>
+    <string name="open_target">Open NexoDroid on the other device and connect both to the same Wi-Fi.</string>
     <string name="synced">Device synced</string>
     <string name="rename">Rename</string>
     <string name="unlink">Unlink</string>
@@ -124,7 +124,7 @@
     <string name="compare">Do the numbers match?</string>
     <string name="compare_phone">Check this PIN on the other screen. Accept there only if both numbers match.</string>
     <string name="compare_target">Allow %1$s to manage apps and repositories if the PIN matches.</string>
-    <string name="scan_target">Scan with F-WearDroid on your phone</string>
+    <string name="scan_target">Scan with NexoDroid on your phone</string>
     <string name="expired">Code expired</string>
     <string name="expires">Expires in %1$d s</string>
     <string name="no_phones">No phones linked</string>
@@ -149,11 +149,11 @@
     <string name="connect_address">IP address and port</string>
     <string name="connection_help">Go back to Wireless debugging. Enter the IP and connection port on the main screen. This port differs from the pairing port.</string>
     <string name="grant">Allow install requests</string>
-    <string name="grant_note">Use ADB to enable this permission for F-WearDroid if the watch hides it. You still confirm each installation.</string>
+    <string name="grant_note">Use ADB to enable this permission for NexoDroid if the watch hides it. You still confirm each installation.</string>
     <string name="install_link">Install and link</string>
     <string name="turn_off">Turn off ADB and wireless debugging. Your link will keep working over Wi-Fi.</string>
     <string name="ip_hint">Use the address shown next to the QR code.</string>
-    <string name="permission_help">Allow F-WearDroid to install unknown apps, then come back and choose Install.</string>
+    <string name="permission_help">Allow NexoDroid to install unknown apps, then come back and choose Install.</string>
     <string name="grant_settings">Open settings</string>
     <string name="theme">Appearance</string>
     <string name="system">System default</string>
@@ -177,7 +177,7 @@
     <string name="err_connection">Could not connect. Check the network and try again.</string>
     <string name="err_timeout">No reply. Check the address and try again.</string>
     <string name="err_certificate">Unrecognized device or revoked link. Check the device before pairing again.</string>
-    <string name="err_protocol">Update F-WearDroid on both devices.</string>
+    <string name="err_protocol">Update NexoDroid on both devices.</string>
     <string name="err_new_qr">Invalid or expired code. Show a new QR code.</string>
     <string name="err_wrong_code">Check the six-digit code.</string>
     <string name="err_declined">The request was declined or expired.</string>
@@ -203,7 +203,7 @@
     <string name="err_permission">Installation blocked. Check the permission in Settings.</string>
     <string name="err_adb_pair">Pairing failed. Check the pairing port and get a new code.</string>
     <string name="err_adb_connect">ADB did not connect. Check the connection port and accept the prompt on the device.</string>
-    <string name="err_adb_install">ADB could not install F-WearDroid. Check available space and the installed version.</string>
+    <string name="err_adb_install">ADB could not install NexoDroid. Check available space and the installed version.</string>
     <string name="err_no_installer">This device has no accessible system installer. Check setup on the phone.</string>
     <string name="err_no_camera">Camera unavailable. Open an image or enter the code manually.</string>
     <string name="err_cancelled">Installation cancelled</string>
@@ -237,4 +237,6 @@
     <string name="warning_service">Uses or promotes a proprietary online service</string>
     <string name="warning_tracking">Tracks and reports your activity</string>
     <string name="warning_server">Requires a specific server</string>
+    <string name="update_companion">Update NexoDroid · %1$s</string>
+    <string name="companion_note">This update is included in the phone app. Approve it on your device, then reopen NexoDroid there. Your links and repositories stay in place.</string>
 </resources>
