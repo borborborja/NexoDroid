@@ -103,6 +103,7 @@
     <string name="repo_help">Verwende die HTTPS-URL einer F-Droid-v2-Quelle. Du kannst einen Link mit Fingerabdruck einfügen.</string>
     <string name="verify">Prüfen</string>
     <string name="trust">Vertrauen und hinzufügen</string>
+    <string name="external_source">APKs aus anderen Quellen durchlaufen keine Prüfung durch F-Droid.</string>
     <string name="repo_trust">Vergleiche diesen Fingerabdruck mit dem veröffentlichten Wert des Anbieters, bevor du der Quelle vertraust.</string>
     <string name="matched">Die Signatur passt zum angegebenen Fingerabdruck.</string>
     <string name="count">Apps · %1$d</string>

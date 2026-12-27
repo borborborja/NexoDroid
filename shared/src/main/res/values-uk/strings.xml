@@ -103,6 +103,7 @@
     <string name="repo_help">Використовуйте HTTPS-адресу F-Droid v2. Можна вставити посилання з відбитком.</string>
     <string name="verify">Перевірити</string>
     <string name="trust">Довіряти й додати</string>
+    <string name="external_source">APK з інших джерел не проходять перевірку F-Droid.</string>
     <string name="repo_trust">Перш ніж довіряти репозиторію, звірте відбиток із тим, що оприлюднив власник.</string>
     <string name="matched">Підпис відповідає вказаному відбитку.</string>
     <string name="count">Застосунків · %1$d</string>

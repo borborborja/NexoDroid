@@ -14,7 +14,7 @@ Binaries: https://github.com/borborborja/NexoDroid/releases/download/v%v/NexoDro
 
 Builds:
   - versionName: 0.1.2
-    versionCode: 3
+    versionCode: 4
     commit: v0.1.2
     subdir: phone
     sudo:
@@ -29,4 +29,4 @@ AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
 UpdateCheckData: build.gradle.kts|versionCode\s*=\s*(\d+)|.|versionName\s*=\s*"(.*)"
 CurrentVersion: 0.1.2
-CurrentVersionCode: 3
+CurrentVersionCode: 4

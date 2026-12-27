@@ -103,6 +103,7 @@
     <string name="repo_help">Usa un URL HTTPS di F-Droid v2. Puoi incollare un collegamento che include l’impronta.</string>
     <string name="verify">Verifica</string>
     <string name="trust">Considera attendibile e aggiungi</string>
+    <string name="external_source">Gli APK di altre fonti non passano per i controlli di F-Droid.</string>
     <string name="repo_trust">Confronta l’impronta con quella pubblicata dal gestore prima di considerare attendibile il repository.</string>
     <string name="matched">La firma corrisponde all’impronta fornita.</string>
     <string name="count">App · %1$d</string>

@@ -103,6 +103,7 @@
     <string name="repo_help">Usa una URL HTTPS de F-Droid v2. Puedes pegar un enlace que incluya la huella.</string>
     <string name="verify">Verificar</string>
     <string name="trust">Confiar y añadir</string>
+    <string name="external_source">Los APK de otras fuentes quedan fuera de la revisión de F-Droid.</string>
     <string name="repo_trust">Antes de confiar en el repositorio, compara esta huella con la publicada por su responsable.</string>
     <string name="matched">La firma coincide con la huella indicada.</string>
     <string name="count">Apps · %1$d</string>

@@ -103,6 +103,7 @@
     <string name="repo_help">استخدم عنوان HTTPS لمستودع F-Droid v2. يمكنك لصق رابط يتضمن البصمة.</string>
     <string name="verify">تحقّق</string>
     <string name="trust">الوثوق والإضافة</string>
+    <string name="external_source">ملفات APK من مصادر أخرى لا تخضع لمراجعة F-Droid.</string>
     <string name="repo_trust">قارن هذه البصمة بالبصمة التي ينشرها مالك المستودع قبل الوثوق به.</string>
     <string name="matched">يطابق التوقيع البصمة المدخلة.</string>
     <string name="count">التطبيقات · %1$d</string>

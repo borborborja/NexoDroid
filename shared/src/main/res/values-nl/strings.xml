@@ -103,6 +103,7 @@
     <string name="repo_help">Gebruik een HTTPS-URL van een F-Droid v2-bron. Je kunt een link met de vingerafdruk plakken.</string>
     <string name="verify">Controleren</string>
     <string name="trust">Vertrouwen en toevoegen</string>
+    <string name="external_source">APK’s uit andere bronnen vallen buiten de controle van F-Droid.</string>
     <string name="repo_trust">Vergelijk deze vingerafdruk met die van de beheerder voordat je de bron vertrouwt.</string>
     <string name="matched">De handtekening komt overeen met de opgegeven vingerafdruk.</string>
     <string name="count">Apps · %1$d</string>

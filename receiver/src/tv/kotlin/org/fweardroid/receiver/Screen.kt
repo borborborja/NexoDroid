@@ -160,6 +160,7 @@ import org.fweardroid.shared.R.string as S
             Text(archive.app.id + " · " + archive.versionLabel(device) + " · " + bytes(archive.file.length()))
             Text(pending.repository.ifBlank { t(S.local_apk) } +
                 if (pending.from.isBlank()) "" else " · " + t(S.from_phone, pending.from))
+            if (!pending.officialSource) Text(t(S.external_source), color = Lime)
             if (pending.warnings.isNotEmpty()) Text(warningText(pending.warnings), Modifier.focusable(), color = Mint)
             if (!device.canInstall) Text(t(S.permission_help))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -298,6 +299,7 @@ import org.fweardroid.shared.R.string as S
                                 if (editor.found == null) TvButton(t(S.verify), Icons.Rounded.Verified) { editor.verify() }
                                 if (editor.loading) LinearProgressIndicator()
                                 editor.found?.let { repo ->
+                                    if (!repo.usesOfficialKey) Text(t(S.external_source), color = Lime)
                                     SmallText(t(S.repo_trust))
                                     Text(repo.pin.chunked(8).joinToString(" ").ltr())
                                     TvButton(t(S.trust), Icons.Rounded.Add) { saveRepos(repos + repo); page = Screen.REPOS }
@@ -408,6 +410,7 @@ import org.fweardroid.shared.R.string as S
         }
         Text(row.app.summary, fontSize = 19.sp)
         Text(row.repo.title + "   ·   " + row.info() + "   ·   " + row.app.license, color = Mint)
+        if (!row.repo.usesOfficialKey) Text(t(S.external_source), color = Lime)
         if (row.support(Platform.TV) != Support.NATIVE) Text(t(S.untested), color = Lime)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (row.installed == null || row.hasUpdate) TvButton(t(if (row.hasUpdate) S.update else S.install),

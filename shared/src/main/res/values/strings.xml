@@ -103,6 +103,7 @@
     <string name="repo_help">Use an HTTPS F-Droid v2 URL. You can paste a link that includes the fingerprint.</string>
     <string name="verify">Verify</string>
     <string name="trust">Trust and add</string>
+    <string name="external_source">APKs from other sources bypass F-Droid’s review.</string>
     <string name="repo_trust">Compare this fingerprint with the one published by the owner before trusting the repository.</string>
     <string name="matched">Signature matches the supplied fingerprint.</string>
     <string name="count">Apps · %1$d</string>

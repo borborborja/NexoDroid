@@ -309,6 +309,12 @@ class CatalogTest {
         }
     }
 
+    @Test fun officialSourceDependsOnThePinnedIndexKey() {
+        assertTrue(Repo.OFFICIAL.usesOfficialKey)
+        assertTrue(Repo("https://mirror.test/repo", OFFICIAL_PIN, "Mirror").validated().usesOfficialKey)
+        assertFalse(Repo("https://other.test/repo", fingerprint, "F-Droid").validated().usesOfficialKey)
+    }
+
     @Test fun addressesStayUnderTheChosenRepository() {
         assertEquals(Repo.OFFICIAL.url, Repo.address("https://f-droid.org").first)
         val (url, pin) = Repo.address("fdroidrepos://example.org/repo/?fingerprint=${fingerprint.uppercase()}")

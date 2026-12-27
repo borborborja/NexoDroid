@@ -103,6 +103,7 @@
     <string name="repo_help">Fes servir un URL HTTPS de F-Droid v2. Pots enganxar un enllaç amb l\'empremta inclosa.</string>
     <string name="verify">Verifica</string>
     <string name="trust">Confia-hi i afegeix-lo</string>
+    <string name="external_source">Els APK d’altres fonts no passen per la revisió de F-Droid.</string>
     <string name="repo_trust">Compara aquesta empremta amb la que publica el responsable del repositori abans de confiar-hi.</string>
     <string name="matched">La signatura coincideix amb l\'empremta indicada.</string>
     <string name="count">Aplicacions · %1$d</string>

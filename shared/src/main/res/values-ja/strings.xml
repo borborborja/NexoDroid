@@ -103,6 +103,7 @@
     <string name="repo_help">F-Droid v2 の HTTPS URL を使用してください。フィンガープリント付きのリンクも貼り付けられます。</string>
     <string name="verify">検証</string>
     <string name="trust">信頼して追加</string>
+    <string name="external_source">他の配布元の APK は F-Droid の審査を経ていません。</string>
     <string name="repo_trust">リポジトリを信頼する前に、このフィンガープリントを所有者が公開したものと照合してください。</string>
     <string name="matched">署名は指定されたフィンガープリントと一致します。</string>
     <string name="count">アプリ数 · %1$d</string>

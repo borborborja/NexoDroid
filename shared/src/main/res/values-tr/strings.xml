@@ -103,6 +103,7 @@
     <string name="repo_help">HTTPS kullanan bir F-Droid v2 adresi girin. Parmak izi içeren bir bağlantı yapıştırabilirsiniz.</string>
     <string name="verify">Doğrula</string>
     <string name="trust">Güven ve ekle</string>
+    <string name="external_source">Diğer kaynaklardan gelen APK’lar F-Droid denetiminden geçmez.</string>
     <string name="repo_trust">Depoya güvenmeden önce bu parmak izini depo sahibinin yayımladığı parmak iziyle karşılaştırın.</string>
     <string name="matched">İmza, belirtilen parmak iziyle eşleşiyor.</string>
     <string name="count">Uygulama sayısı · %1$d</string>

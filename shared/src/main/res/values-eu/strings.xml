@@ -103,6 +103,7 @@
     <string name="repo_help">Erabili F-Droid v2 biltegiaren HTTPS URLa. Hatz-marka duen esteka itsats dezakezu.</string>
     <string name="verify">Egiaztatu</string>
     <string name="trust">Fidatu eta gehitu</string>
+    <string name="external_source">F-Droidek ez ditu beste iturri batzuetako APKak berrikusten.</string>
     <string name="repo_trust">Biltegiaz fidatu aurretik, alderatu hatz-marka hau jabeak argitaratutakoarekin.</string>
     <string name="matched">Sinadura bat dator emandako hatz-markarekin.</string>
     <string name="count">Aplikazioak · %1$d</string>

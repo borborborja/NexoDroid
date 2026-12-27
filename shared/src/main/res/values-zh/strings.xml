@@ -103,6 +103,7 @@
     <string name="repo_help">使用 F-Droid v2 软件源的 HTTPS 网址。可粘贴包含指纹的链接。</string>
     <string name="verify">验证</string>
     <string name="trust">信任并添加</string>
+    <string name="external_source">其他来源的 APK 不经过 F-Droid 审核。</string>
     <string name="repo_trust">信任此软件源前，请将指纹与软件源所有者公布的指纹进行比对。</string>
     <string name="matched">签名与提供的指纹一致。</string>
     <string name="count">应用 · %1$d</string>

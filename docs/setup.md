@@ -95,7 +95,7 @@ To revoke access, select the phone in **Linked phones** on the receiver and conf
 - **From the TV**, use the directional pad to select a section and move into the app grid. Press the center button to open an app. Use Back to return.
 - **From a file**, on the phone open **My apps → Choose an APK** or use the file icon next to your device. You can also select an APK in an Android file manager, tap **Share → NexoDroid** and choose a destination. Check the recipient, signer and digest before sending. Only send a single signed APK you trust. The app does not extract APK bundles.
 
-The receiver checks the package again. When a repository download matches its local catalog, the review shows that repository's warnings, including ads, tracking or reliance on a proprietary service. A local file or a transfer without a matching catalog entry might have no warnings. Check the source and permissions yourself.
+The receiver checks the package again. When a repository download matches its local catalog, the review shows that repository's warnings, including ads, tracking or reliance on a proprietary service. If the receiver cannot match the APK to its official F-Droid catalog, you will see a reminder that external sources bypass F-Droid's review. This includes local files, bundled companion updates and transfers from a phone with a more recent catalog. Check the source, signing certificate and permissions before accepting.
 
 Review the request, enable installation from this source in Android if prompted, return and choose **Install**. Confirm in the system installer. Declining a request deletes the pending file. Recent results appear under **My apps** on the linked phone.
 
@@ -110,7 +110,7 @@ When the starter index cannot cover an installed app, **Check the full catalog**
 Select a device before opening **Repos** on the phone. For example, keeping only F-Droid on the watch and enabling a second store on the TV gives the two devices independent catalogs. All linked phones share the receiver's choices.
 
 1. Choose **Add repository**. Paste an HTTPS F-Droid v2 URL or tap **Scan QR code** to fill the form from a repository QR. A `?fingerprint=…` parameter is supported. Scanning alone never enables a source.
-2. Get the SHA-256 certificate fingerprint from an independent, trusted publication by the repository owner. Compare all 64 hexadecimal digits. A matching fingerprint proves continuity with that key, not the safety of the apps.
+2. Get the SHA-256 certificate fingerprint from an independent, trusted publication by the repository owner. Compare all 64 hexadecimal digits. A matching fingerprint proves continuity with that key. The owner chooses which apps to distribute.
 3. Select **Verify**, review the result and select **Trust and add**. If a simultaneous edit is reported, refresh and check the new list before retrying.
 4. Tap a repository to inspect its fingerprint and change priority. The top enabled repository has priority for a new app. Removing the repository keeps installed apps.
 

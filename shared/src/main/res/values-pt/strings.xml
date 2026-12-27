@@ -103,6 +103,7 @@
     <string name="repo_help">Use uma URL HTTPS de um repositório F-Droid v2. Você pode colar um link com a impressão digital.</string>
     <string name="verify">Verificar</string>
     <string name="trust">Confiar e adicionar</string>
+    <string name="external_source">Os APKs de outras fontes não passam pela análise do F-Droid.</string>
     <string name="repo_trust">Antes de confiar no repositório, compare esta impressão digital com a publicada pelo responsável.</string>
     <string name="matched">A assinatura corresponde à impressão digital fornecida.</string>
     <string name="count">Apps · %1$d</string>

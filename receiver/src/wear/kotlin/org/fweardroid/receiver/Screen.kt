@@ -172,6 +172,7 @@ import org.fweardroid.shared.R.string as S
             item { Label(apk.versionLabel(device) + "\n" + bytes(apk.file.length())) }
             item { Label(pending.repository.ifBlank { t(S.local_apk) }) }
             if (pending.from.isNotBlank()) item { Label(t(S.from_phone, pending.from)) }
+            if (!pending.officialSource) item { Label(t(S.external_source), primary = true) }
             if (pending.warnings.isNotEmpty()) item { Label(warningText(pending.warnings), primary = true) }
             if (!device.canInstall) {
                 item { Label(t(S.permission_help)) }
@@ -263,6 +264,7 @@ import org.fweardroid.shared.R.string as S
                             item { AppIcon(row, 43.dp) }
                             item { Label(row.app.name, large = true) }
                             item { Label(if (row.hasUpdate) row.versionLabel() + "\n" + bytes(row.release.file.bytes) else row.info()) }
+                            if (!row.repo.usesOfficialKey) item { Label(t(S.external_source), primary = true) }
                             if (row.support(Platform.WEAR) != Support.NATIVE) item { Label(t(S.untested)) }
                             if (row.installed == null || row.hasUpdate) item {
                                 Chip(t(if (row.hasUpdate) S.update else S.install), Icons.Rounded.FileDownload, true) { engine.download(row) }
@@ -342,6 +344,7 @@ import org.fweardroid.shared.R.string as S
                         if (editor.found == null) item { Chip(t(S.verify), Icons.Rounded.Verified, true) { editor.verify() } }
                         if (editor.loading) item { CircularProgressIndicator(Modifier.size(24.dp)) }
                         editor.found?.let { repo ->
+                            if (!repo.usesOfficialKey) item { Label(t(S.external_source), primary = true) }
                             item { Label(t(S.repo_trust)) }
                             item { Label(repo.pin.chunked(8).joinToString(" ").ltr()) }
                             item { Chip(t(S.trust), Icons.Rounded.Add, true) {

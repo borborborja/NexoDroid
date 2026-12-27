@@ -67,6 +67,8 @@ data class Device(
 @Serializable
 data class Repo(val url: String, val pin: String, val title: String, val enabled: Boolean = true) {
     @Transient val key: String = "$url $pin".toByteArray().sha256()
+    // Repository names are user editable. Only the pinned index signer identifies F-Droid.
+    val usesOfficialKey: Boolean get() = pin == OFFICIAL_PIN
     fun validated(): Repo {
         require(url == address(url).first && pin.matches(SHA256)) { Issue.BAD_REPO.name }
         require(title.isNotBlank() && title == title.singleLine(80)) { Issue.BAD_REPO.name }

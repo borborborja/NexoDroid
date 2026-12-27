@@ -103,6 +103,7 @@
     <string name="repo_help">F-Droid v2 का HTTPS URL इस्तेमाल करें। आप फ़िंगरप्रिंट वाला लिंक भी पेस्ट कर सकते हैं।</string>
     <string name="verify">जाँचें</string>
     <string name="trust">भरोसा करें और जोड़ें</string>
+    <string name="external_source">दूसरे स्रोतों से मिले APK की समीक्षा F-Droid नहीं करता है।</string>
     <string name="repo_trust">रिपॉज़िटरी पर भरोसा करने से पहले इस फ़िंगरप्रिंट का मिलान उसके मालिक के प्रकाशित फ़िंगरप्रिंट से करें।</string>
     <string name="matched">हस्ताक्षर दिए गए फ़िंगरप्रिंट से मेल खाता है।</string>
     <string name="count">ऐप · %1$d</string>

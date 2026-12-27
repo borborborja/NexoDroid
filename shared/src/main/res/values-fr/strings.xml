@@ -103,6 +103,7 @@
     <string name="repo_help">Utilisez une URL HTTPS de dépôt F-Droid v2. Vous pouvez coller un lien contenant l’empreinte.</string>
     <string name="verify">Vérifier</string>
     <string name="trust">Faire confiance et ajouter</string>
+    <string name="external_source">Les APK d’autres sources échappent aux contrôles de F-Droid.</string>
     <string name="repo_trust">Comparez cette empreinte avec celle publiée par le responsable du dépôt avant de lui faire confiance.</string>
     <string name="matched">La signature correspond à l’empreinte fournie.</string>
     <string name="count">Applis · %1$d</string>

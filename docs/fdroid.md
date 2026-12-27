@@ -16,6 +16,12 @@ The phone is the main entry point. The watch and TV apps are useful standalone s
 
 Read the current [inclusion policy](https://f-droid.org/docs/Inclusion_Policy/) before requesting inclusion. In particular, F-Droid normally expects six months of active public development. It lists exceptions, including demonstrated use or a maintainer who already maintains apps there. Collect feedback on physical devices, document fixes and review the policy again before submission. The first public repository was created on 27 December 2026.
 
+## What users approve
+
+The official F-Droid repository is enabled by default. NexoDroid checks the index signing key to identify the publisher. A custom name such as “F-Droid” cannot grant a third-party repository that status. The phone, watch and TV warn about external APKs when adding such a source and before downloading from it. The user must request each download. A receiver asks for approval again before passing an APK to Android.
+
+Local files and transfers that the receiver cannot match against its own official catalog also display that warning. This includes a bundled receiver update sent over the paired connection. The phone separately identifies this as a companion update. There is no background APK updater.
+
 ## How a phone build includes two signed apps
 
 The source contains no prebuilt APKs. During an unsigned release build Gradle compiles the watch and TV variants first. The [companion asset task](../phone/build.gradle.kts) runs [a small verification script](../tools/signatures.py) with their public signing metadata. It calls [apksigcopier](https://packages.debian.org/trixie/apksigcopier) and Android's `apksigner`. Both files must have the recorded SHA-256 digest and expected signer before Gradle bundles them. The outer phone APK remains unsigned for F-Droid's independent verification. Each standalone receiver build produces its own unsigned APK.
@@ -45,7 +51,8 @@ cd "$FDROIDDATA"
 for app in org.fweardroid.phone org.fweardroid.wear org.fweardroid.tv; do
     fdroid lint -f "$app" || exit 1
     fdroid scanner --exit-code "$app" || exit 1
-    fdroid build --test --stop --scan-binary "$app:3" || exit 1
+    fdroid checkupdates "$app" || exit 1
+    fdroid build --test --stop --scan-binary "$app:4" || exit 1
 done
 ```
 

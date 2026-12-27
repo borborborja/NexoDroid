@@ -103,6 +103,7 @@
     <string name="repo_help">Użyj adresu HTTPS repozytorium F-Droid v2. Możesz wkleić link z odciskiem certyfikatu.</string>
     <string name="verify">Zweryfikuj</string>
     <string name="trust">Zaufaj i dodaj</string>
+    <string name="external_source">Pliki APK z innych źródeł nie podlegają kontroli F-Droida.</string>
     <string name="repo_trust">Zanim zaufasz repozytorium, porównaj ten odcisk z opublikowanym przez jego właściciela.</string>
     <string name="matched">Podpis jest zgodny z podanym odciskiem.</string>
     <string name="count">Aplikacje · %1$d</string>

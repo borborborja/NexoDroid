@@ -46,7 +46,8 @@ class BootstrapReceiver : BroadcastReceiver() {
 }
 
 data class Prompt(val request: Approval, val response: CompletableFuture<Boolean>)
-data class Review(val apk: Archive, val from: String, val repository: String, val warnings: List<String>)
+data class Review(val apk: Archive, val from: String, val repository: String, val warnings: List<String>,
+                  val officialSource: Boolean)
 
 class ReceiverEngine(val app: ReceiverApp) : TargetHost {
     val platform = Platform.entries.single { it.packageId == app.packageName }
@@ -102,7 +103,7 @@ class ReceiverEngine(val app: ReceiverApp) : TargetHost {
                         }
                         check(receipt.value?.outcome in listOf(Outcome.REVIEW, Outcome.FAILED, Outcome.INSTALLING))
                         review.value = Review(apk, prefs.getString("from", "").orEmpty(), prefs.getString("repo", "").orEmpty(),
-                            prefs.getStringSet("warnings", emptySet()).orEmpty().sorted())
+                            prefs.getStringSet("warnings", emptySet()).orEmpty().sorted(), prefs.getBoolean("officialSource", false))
                     }
                 }.onFailure {
                     if (receipt.value?.outcome in listOf(Outcome.REVIEW, Outcome.INSTALLING)) {
@@ -292,14 +293,17 @@ class ReceiverEngine(val app: ReceiverApp) : TargetHost {
         }
         val sender = phone?.name.orEmpty()
         val source = verified?.repo?.title.orEmpty()
+        // A sender-provided name or repository key alone cannot vouch for the APK.
+        val officialSource = verified?.repo?.usesOfficialKey == true
         val warnings = verified?.release?.warnings.orEmpty().map { it.singleLine(80) }.distinct()
         val next = Receipt(apk.app.id, Outcome.REVIEW)
         Files.move(apk.file.toPath(), staged.toPath(), StandardCopyOption.REPLACE_EXISTING)
         check(prefs.edit().putString("from", sender).putString("repo", source).putString("hash", apk.hash)
+            .putBoolean("officialSource", officialSource)
             .putStringSet("warnings", warnings.toSet()).putString("receipt", codec.encodeToString(next))
             .remove("session").commit()) { Issue.NO_SPACE.name }
         receipt.value = next
-        review.value = Review(apk.copy(file = staged), sender, source, warnings)
+        review.value = Review(apk.copy(file = staged), sender, source, warnings, officialSource)
         if (!visible && background.value) runCatching { ConnectionService.notifyReview(app) }
     }
 

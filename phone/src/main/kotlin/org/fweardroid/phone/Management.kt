@@ -126,6 +126,7 @@ import java.util.Locale
                 Text((row?.repo?.title ?: t(S.local_apk)) + " · " + (row?.versionLabel() ?: local!!.versionLabel(dest.target)) +
                     " · " + bytes(row?.release?.file?.bytes ?: local!!.file.length()))
                 if (choice.companionUpdate) Notice(t(S.companion_note))
+                else if (row?.repo?.usesOfficialKey != true) Notice(t(S.external_source))
                 if (row?.support(dest.target.platform) != Support.NATIVE && local?.dedicated != true) Notice(t(S.untested))
                 if (row?.release?.warnings?.isNotEmpty() == true) SmallText(warningText(row.release.warnings))
                 Fingerprint(t(S.file_sha), hash)
@@ -347,6 +348,7 @@ import java.util.Locale
         val result = info
         if (result != null) {
             if (result.provided) SmallText(t(S.matched))
+            if (!result.repo.usesOfficialKey) Notice(t(S.external_source))
             Notice(t(S.repo_trust))
             Text(result.repo.title + " · " + t(S.count, result.count))
             Fingerprint(t(S.fingerprint), result.repo.pin)

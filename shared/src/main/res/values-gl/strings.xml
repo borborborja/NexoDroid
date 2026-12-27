@@ -103,6 +103,7 @@
     <string name="repo_help">Usa un URL HTTPS de F-Droid v2. Podes pegar unha ligazón que inclúa a pegada.</string>
     <string name="verify">Verificar</string>
     <string name="trust">Confiar e engadir</string>
+    <string name="external_source">Os APK doutras fontes non pasan pola revisión de F-Droid.</string>
     <string name="repo_trust">Compara esta pegada coa publicada pola persoa responsable do repositorio antes de confiar nel.</string>
     <string name="matched">A sinatura coincide coa pegada indicada.</string>
     <string name="count">Aplicacións · %1$d</string>

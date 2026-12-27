@@ -3,6 +3,7 @@
 ## [0.1.2](https://github.com/borborborja/NexoDroid/releases/tag/v0.1.2) · First public release
 
 - Download the phone APK with both companions, or install the separate Wear OS and Android TV packages. Existing installations can update in place.
+- Show a warning in all 20 languages before using third-party repositories or sending APKs from external sources.
 - Rebuild all three signed APKs from source using public signing metadata. GitHub Actions checks the resulting files and publishes the release.
 - Add separate F-Droid build recipes, screenshots and store listings in 20 languages for a future submission.
 

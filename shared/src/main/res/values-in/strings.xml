@@ -103,6 +103,7 @@
     <string name="repo_help">Gunakan URL HTTPS F-Droid v2. Anda dapat menempelkan tautan yang menyertakan sidik jari.</string>
     <string name="verify">Verifikasi</string>
     <string name="trust">Percayai dan tambahkan</string>
+    <string name="external_source">APK dari sumber lain tidak melalui pemeriksaan F-Droid.</string>
     <string name="repo_trust">Bandingkan sidik jari ini dengan yang diterbitkan pemilik sebelum memercayai repositori.</string>
     <string name="matched">Tanda tangan sesuai dengan sidik jari yang diberikan.</string>
     <string name="count">Aplikasi · %1$d</string>

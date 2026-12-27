@@ -8,7 +8,7 @@ This is an emulator-tested preview. We used local Android SDK virtual devices, r
 
 We paired an Android 14 phone with a 454 × 454 Wear OS 6 watch and an Android TV on API 36, all running 0.1.1. We upgraded the phone to 0.1.2, then used **Devices → Update NexoDroid** for each receiver. Both receivers displayed the package details and Android's update prompt. We approved the TV update with the D-pad and the watch update on the round screen.
 
-After reopening the receivers, the phone synced with both without a new pairing and the update buttons disappeared. Android reported version code 3 on all three devices, the original installation times and each receiver as its own installer. All three installed APKs matched the [GitHub Actions test build](https://github.com/borborborja/NexoDroid/actions/runs/52133762595) byte for byte. The watch used shared virtual Wi-Fi. The TV used a forwarded loopback connection because its emulator Ethernet was isolated.
+After reopening the receivers, the phone synced with both without a new pairing and the update buttons disappeared. Android reported the original installation times and each receiver as its own installer. All three installed APKs matched the [initial GitHub Actions test build](https://github.com/borborborja/NexoDroid/actions/runs/52133762595) (version code 3) byte for byte. The watch used shared virtual Wi-Fi. The TV used a forwarded loopback connection because its emulator Ethernet was isolated.
 
 The following upgrade and feature tests describe earlier builds. The [release verification procedure](build.md#reproduce-a-published-release) and [F-Droid checks](fdroid.md#testing-with-fdroidserver) can be repeated independently.
 
@@ -62,7 +62,7 @@ python3 tools/check_docs.py
 tools/verify_apks.sh debug
 ```
 
-- The 16 [JVM tests](../core/src/test/kotlin/org/fweardroid/core) cover local TLS with two phones, invitations and expiry, matching PINs, denial and disconnect during approval, conflicting edits, transfers, revocation and persistence. Catalog tests use signed local fixtures over HTTPS to check signer continuity, metadata, device requirements, stable releases, search, digests, updates and rollback.
+- The 17 [JVM tests](../core/src/test/kotlin/org/fweardroid/core) cover local TLS with two phones, invitations and expiry, matching PINs, denial and disconnect during approval, conflicting edits, transfers, revocation and persistence. Catalog tests use signed local fixtures over HTTPS to check signer continuity, metadata, device requirements, stable releases, search, digests, updates and rollback. A repository with the name “F-Droid” and an unrelated signing key must be treated as an external source.
 - The translation checker requires the same keys and formatting parameters in every language. Phone and small-watch home screens were exercised in all 20 languages. This does not substitute for complete linguistic or accessibility review.
 - Android lint completed without errors. Warnings include dependency version suggestions, optional API attributes, Kotlin conveniences, locale qualifiers and the ADB library's trust manager. Read the [security notes](../SECURITY.md) before using ADB.
 - A clean export of the source built with the Gradle build cache disabled and no distribution key. The local AAR substitution was also tested with the upstream artifact.
