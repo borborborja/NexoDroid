@@ -1,0 +1,3 @@
+Suche mit der Fernbedienung nach Apps und Updates. Um mehrere Smartphones zu verbinden, scanne den QR-Code und vergleiche die PIN auf beiden Bildschirmen.
+
+Die Verbindung läuft über das lokale Netzwerk. Ein Konto ist nicht erforderlich. Bestätige jede Installation auf der Uhr oder dem Fernseher. Aktiviere nur vertrauenswürdige Paketquellen.

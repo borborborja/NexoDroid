@@ -1,0 +1,5 @@
+Search the catalog on your wrist, review app permissions and check for updates. The round display supports scrolling with the crown. Your watch keeps its own repositories.
+
+Open Linked phones to pair with NexoDroid on an Android phone using a QR code or a manual code. You can also use the watch on its own.
+
+No account is required. Pairing uses the local network. You confirm each installation on the watch or TV. Device support varies by app. Only enable repositories you trust.

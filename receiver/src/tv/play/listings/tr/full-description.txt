@@ -1,0 +1,3 @@
+Kumandayla uygulama ve güncelleme arayın. Birden fazla telefonu bağlamak için QR kodunu tarayın ve iki ekrandaki PIN kodunu karşılaştırın.
+
+Eşleştirme yerel ağ üzerinden yapılır ve hesap gerektirmez. Her yüklemeyi saatte veya TV’de onaylayın. Yalnızca güvendiğiniz depoları etkinleştirin.

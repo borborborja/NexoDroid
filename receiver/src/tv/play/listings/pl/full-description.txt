@@ -1,0 +1,3 @@
+Wyszukuj aplikacje i aktualizacje za pomocą pilota. Aby połączyć kilka telefonów, zeskanuj kod QR i porównaj kod PIN na obu ekranach.
+
+Parowanie odbywa się w sieci lokalnej i nie wymaga konta. Każdą instalację potwierdzasz na zegarku lub telewizorze. Włączaj tylko zaufane repozytoria.

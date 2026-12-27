@@ -1,0 +1,3 @@
+Cerca app e aggiornamenti con il telecomando. Per associare più telefoni alla stessa TV, scansiona il codice QR e confronta il PIN sui due schermi.
+
+L’associazione avviene sulla rete locale senza un account. Conferma ogni installazione sull’orologio o sulla TV. Attiva solo repository affidabili.

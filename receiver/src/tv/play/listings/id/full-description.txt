@@ -1,0 +1,3 @@
+Cari aplikasi dan pembaruan dengan remote. Untuk menautkan beberapa ponsel ke TV yang sama, pindai kode QR dan cocokkan PIN di kedua layar.
+
+Perangkat ditautkan melalui jaringan lokal tanpa akun. Konfirmasikan setiap pemasangan di jam tangan atau TV. Aktifkan hanya repositori tepercaya.

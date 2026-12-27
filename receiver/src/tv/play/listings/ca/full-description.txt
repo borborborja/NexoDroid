@@ -1,0 +1,5 @@
+Cerca aplicacions amb el comandament, revisa els APK i comprova si hi ha actualitzacions. Gestiona els repositoris des del televisor o des d’un mòbil Android vinculat.
+
+Pots compartir el televisor amb diversos mòbils. Escaneja el QR, compara el PIN i accepta amb el comandament. Pots revocar cada accés per separat.
+
+No cal tenir cap compte. La vinculació es fa per la xarxa local. Confirmes cada instal·lació al rellotge o al televisor. La compatibilitat depèn de cada aplicació. Activa només repositoris de confiança.

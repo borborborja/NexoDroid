@@ -2,12 +2,12 @@
 
 [Home](../README.md) · [Español](es.md) · [Català](ca.md) · [Security](../SECURITY.md)
 
-Start by installing **NexoDroid for the phone**. This one APK includes the watch and TV installers. The watch and TV are called receivers below. They keep working independently after setup.
+Start by installing [**NexoDroid for the phone**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.2/NexoDroid-0.1.2-phone.apk). This one APK includes the watch and TV installers. The watch and TV are called receivers below. They keep working independently after setup.
 
 ## Upgrading from F-WearDroid
 
-1. Install `NexoDroid-0.1.1-phone.apk` over the existing 0.1.0 phone app. Keep the installed app and its data. Each additional phone can update separately.
-2. Open F-WearDroid on the linked watch or TV. Connect the phone to the same trusted network. On your phone open **Devices** and choose **Update NexoDroid** on the receiver's card.
+1. Install `NexoDroid-0.1.2-phone.apk` over the existing 0.1.0 or 0.1.1 phone app. Keep the installed app and its data. Each additional phone can update separately.
+2. Open the installed app on the linked watch or TV. Connect the phone to the same trusted network. On your phone open **Devices** and choose **Update NexoDroid** on the receiver's card.
 3. Check the destination and confirm on the phone. Approve the APK on the watch or TV and confirm the Android update. The old name can still appear during this step.
 4. Open NexoDroid again on the receiver. The devices reconnect using the existing keys. The update button disappears after synchronization. Repeat for your other receivers.
 
@@ -24,7 +24,7 @@ Start by installing **NexoDroid for the phone**. This one APK includes the watch
   </tr>
 </table>
 
-The two releases share Android package IDs and a [signing certificate](build.md#check-a-download). Android may refuse a build signed with a different key. Avoid uninstalling or clearing storage if you want to keep pairings and repository settings. If the receiver cannot request installs, use the matching signed standalone APK with the [manual installation steps](#older-devices-and-manual-installation).
+These releases share Android package IDs and a [signing certificate](build.md#check-a-download). Android may refuse a build signed with a different key. Avoid uninstalling or clearing storage if you want to keep pairings and repository settings. If the receiver cannot request installs, use the matching signed standalone APK with the [manual installation steps](#older-devices-and-manual-installation).
 
 ## 1. Install from your phone
 
@@ -59,9 +59,9 @@ If wireless installation is unavailable, install the matching standalone APK usi
 
 ```sh
 adb devices
-adb -s SERIAL install -r NexoDroid-0.1.1-wear.apk
+adb -s SERIAL install -r NexoDroid-0.1.2-wear.apk
 # For a TV, use this command instead
-adb -s SERIAL install -r NexoDroid-0.1.1-tv.apk
+adb -s SERIAL install -r NexoDroid-0.1.2-tv.apk
 ```
 
 Open the installed app and use the QR procedure below. A device without a usable system package installer may still browse the catalog but cannot complete normal installs.

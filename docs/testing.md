@@ -1,8 +1,16 @@
-# Testing 0.1.1
+# Testing NexoDroid
 
 [Home](../README.md) · [Build guide](build.md) · [Setup](setup.md) · [Report a problem](../CONTRIBUTING.md)
 
-This is an emulator-tested preview. The matrix covers development of 0.1.0 and 0.1.1 using local Android SDK virtual devices, real Android package installers and repository data. The screenshots in this repository were captured from those running applications. The hardware, camera lens and power behavior of a retail device remain unverified.
+This is an emulator-tested preview. We used local Android SDK virtual devices, real Android package installers and repository data. The screenshots in this repository were captured from the running applications. The hardware, camera lens and power behavior of a retail device remain unverified.
+
+## First public release · 0.1.2
+
+We paired an Android 14 phone with a 454 × 454 Wear OS 6 watch and an Android TV on API 36, all running 0.1.1. We upgraded the phone to 0.1.2, then used **Devices → Update NexoDroid** for each receiver. Both receivers displayed the package details and Android's update prompt. We approved the TV update with the D-pad and the watch update on the round screen.
+
+After reopening the receivers, the phone synced with both without a new pairing and the update buttons disappeared. Android reported version code 3 on all three devices, the original installation times and each receiver as its own installer. All three installed APKs matched the [GitHub Actions test build](https://github.com/borborborja/NexoDroid/actions/runs/52133762595) byte for byte. The watch used shared virtual Wi-Fi. The TV used a forwarded loopback connection because its emulator Ethernet was isolated.
+
+The following upgrade and feature tests describe earlier builds. The [release verification procedure](build.md#reproduce-a-published-release) and [F-Droid checks](fdroid.md#testing-with-fdroidserver) can be repeated independently.
 
 ## Upgrading from 0.1.0 to 0.1.1
 
@@ -12,7 +20,7 @@ The TV still listed both phones. The second phone synchronized while still on 0.
 
 We repeated the upgrade with an Android 8 phone and a 384 × 384 Wear OS 6 watch using forwarded loopback between the emulators. The phone kept its Spanish interface, dark theme and watch alias. It read the newer Wear APK, displayed the NexoDroid label, sent the update and showed the completion receipt after the watch reopened. Both installation timestamps stayed unchanged. See the [Spanish walkthrough](es.md#actualizar-desde-f-weardroid).
 
-## Device matrix
+## Device matrix for 0.1.0 and 0.1.1
 
 | Virtual device | Display | Observed behavior |
 | --- | --- | --- |
@@ -47,6 +55,7 @@ From the checkout with a configured Android SDK, run the following.
 
 ```sh
 python3 tools/check_translations.py
+python3 tools/check_fdroid.py
 python3 tools/check_docs.py
 ./gradlew :core:test :phone:assembleDebug :phone:assembleDebugAndroidTest
 ./gradlew :phone:lintDebug :shared:lintDebug :receiver:lintWearDebug :receiver:lintTvDebug

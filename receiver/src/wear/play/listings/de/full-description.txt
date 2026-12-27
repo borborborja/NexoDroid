@@ -1,0 +1,3 @@
+Suche Apps auf deiner Uhr, prüfe Berechtigungen und finde Updates. Nutze die Uhr allein oder verbinde ein Android-Smartphone per QR-Code.
+
+Die Verbindung läuft über das lokale Netzwerk. Ein Konto ist nicht erforderlich. Bestätige jede Installation auf der Uhr oder dem Fernseher. Aktiviere nur vertrauenswürdige Paketquellen.

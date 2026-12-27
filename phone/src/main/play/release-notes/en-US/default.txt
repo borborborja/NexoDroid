@@ -1,0 +1,1 @@
+First public release with phone, Wear OS and Android TV apps. Keep existing links when updating. The interface supports 20 languages.

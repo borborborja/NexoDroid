@@ -1,0 +1,1 @@
+Primeira versão pública para celular, Wear OS e Android TV. Interface em 20 idiomas.

@@ -1,0 +1,5 @@
+Search and browse apps with the directional pad, review APKs and check for updates. Manage repositories on the TV or from a linked Android phone.
+
+More than one phone can manage the same TV. Add a phone with a QR code, compare the PIN and approve with the remote. Revoke each phone separately.
+
+No account is required. Pairing uses the local network. You confirm each installation on the watch or TV. Device support varies by app. Only enable repositories you trust.

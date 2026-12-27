@@ -4,7 +4,7 @@
 
 ## Check a download
 
-The **phone APK** includes both receivers. The standalone **wear** and **tv** APKs are useful for a manual installation or for testing. A release folder also includes the application sources, the LGPL library sources and `SHA256SUMS`.
+Download from [GitHub Releases](https://github.com/borborborja/NexoDroid/releases). The **phone APK** includes both receivers. The standalone **wear** and **tv** APKs are useful for a manual installation or for testing. A release folder also includes the application sources, the LGPL library sources and `SHA256SUMS`.
 
 From the release directory, use [Android SDK Build Tools](https://developer.android.com/tools/apksigner) to verify each APK. On Linux, run these commands with Build Tools on your path.
 
@@ -15,7 +15,7 @@ for apk in NexoDroid-*.apk; do
 done
 ```
 
-All three **0.1.1** distribution APKs have the same signer certificate SHA-256 digest as the 0.1.0 release.
+All three **0.1.2** distribution APKs have the same signer certificate SHA-256 digest as the 0.1.0 release.
 
 ```text
 308917e09425ac73ab08152157820373b88ec11d793aa0dc1cf3747fffc5b62b
@@ -35,6 +35,7 @@ Use a JDK 17 or 21, the Android SDK with platform 36, Build Tools 35.0.0 or late
 sdkmanager "platforms;android-36" "build-tools;35.0.0" "platform-tools"
 java -version
 python3 tools/check_translations.py
+python3 tools/check_fdroid.py
 python3 tools/check_docs.py
 ./gradlew :core:test :phone:assembleDebug
 tools/verify_apks.sh debug
@@ -56,6 +57,24 @@ adb -s PHONE_SERIAL install -r phone/build/outputs/apk/debug/phone-debug.apk
 ```
 
 Open the app and follow [the setup guide](setup.md). Debug and release builds use the same application IDs. Android requires the original signing identity for updates. Switching signing identities normally means uninstalling the previous build, which erases local data and pairings. Use disposable devices for development.
+
+## Reproduce a published release
+
+Use a fresh checkout on Linux. Check out the release tag and build with JDK 21, Android platform 36, Build Tools 35.0.0, Git, Python 3.12 and the SDK tools described above. Keep the virtual environment outside the tracked source tree.
+
+```sh
+git clone --branch v0.1.2 --depth 1 https://github.com/borborborja/NexoDroid.git
+cd NexoDroid
+python3 -m venv .local/repro
+. .local/repro/bin/activate
+python3 -m pip install --only-binary=:all: --require-hashes -r tools/reproducible-requirements.txt
+tools/release.sh --reproduce
+(cd dist && sha256sum -c SHA256SUMS)
+```
+
+[The release manifest](../signatures/v0.1.2.json) holds only public APK signing blocks, offsets and SHA-256 digests. The build first compiles both receivers from source. [apksigcopier](https://github.com/obfusk/apksigcopier) applies their public signatures and Android verifies them before they enter the phone assets. The phone itself is then built unsigned. The release script applies the phone signature, checks the expected signer and compares each complete APK with its recorded digest. An altered payload cannot pass these checks. This procedure only reproduces an existing signed build. Use a debug build or your own key for modified code.
+
+Release builds omit AGP's encrypted dependency data and the Git revision field. The latter would make the release commit depend on its own hash since it contains the public signatures. The tag and source archive identify the release. The script starts from a clean compiler state to avoid differences from incremental Compose compilation.
 
 ## Sign a distribution
 
@@ -80,7 +99,7 @@ keyPassword=REPLACE_LOCALLY
 ```
 
 ```sh
-./gradlew :phone:assembleRelease
+./gradlew --no-build-cache -Pkotlin.incremental=false clean :phone:assembleRelease
 tools/verify_apks.sh release
 ```
 
@@ -91,6 +110,15 @@ The verify script checks each signature, package ID, ZIP alignment and 64-bit EL
 From a clean Git checkout containing the exact version to distribute, run `tools/release.sh`. The script runs local checks, builds the three APKs and writes APKs, source archives and checksums under `dist/`. It verifies the pinned upstream library revisions. It will download that source into a temporary directory if needed. An existing recursive checkout may be selected with `FWD_SPAKE2_SOURCE`. The script has no publishing step.
 
 Keep the accompanying source archives available with the binaries. The APKs include the notices and licenses. Read [source availability and relinking](../THIRD_PARTY_NOTICES.md#source-and-relinking) for the applicable terms.
+
+## Publishing a new version
+
+The [Android workflow](../.github/workflows/android.yml) checks pull requests and pushes to main using the debug build. A manual run builds downloadable release artifacts without publishing. Only version tag pushes on the upstream repository can run the separate publishing job. This job only downloads the verified artifacts and never builds code with write access.
+
+1. Update both version fields in the root build file, the [store metadata](fdroid.md), changelog, guide links and release notes under `docs/releases/vX.Y.Z.md`. Commit the reviewed sources. Never reuse an already published version.
+2. On the trusted signing machine, install the pinned Python dependencies above and run `tools/release.sh` with the original keystore. Run `python3 tools/signatures.py record`. This exports public signatures only and refuses to replace a different recorded build.
+3. Commit the new file in `signatures/` and push main. Check both the regular build and a manual **Android** workflow run. Compare its APK hashes against the locally signed files. Keep private keys and passwords out of GitHub.
+4. Push a lightweight tag such as `vX.Y.Z` pointing to that tested commit. The workflow verifies the tag, creates a draft with all three APKs, source archives and SHA-256 checksums, then makes it public. Confirm the published assets and signatures.
 
 ## Replace the LGPL dependency
 
@@ -109,4 +137,4 @@ Run `tools/refresh_catalog.sh --refresh` to download the current official entry 
 
 Use `tools/refresh_catalog.sh --check` to reproduce the checked-in JSON Lines file from the exact locally cached `.local/catalog/entry.jar` and `.local/catalog/index.json`. The live index can change between downloads. A newer index will naturally generate a different list.
 
-The 0.1.1 starter catalog comes from F-Droid timestamp `1798305018932` and full index SHA-256 `3e3a9cade2fbf1b9d3e99a8137dad5627220bdd4f09918d9bbd321ca7e57e8ff`.
+The 0.1.2 starter catalog comes from F-Droid timestamp `1798305018932` and full index SHA-256 `3e3a9cade2fbf1b9d3e99a8137dad5627220bdd4f09918d9bbd321ca7e57e8ff`.

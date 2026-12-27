@@ -1,0 +1,3 @@
+Use o controle remoto para procurar apps e atualizações. Para compartilhar a TV com vários celulares, leia o código QR e compare o PIN nas duas telas.
+
+O vínculo usa a rede local e dispensa uma conta. Confirme cada instalação no relógio ou na TV. Ative apenas repositórios de confiança.

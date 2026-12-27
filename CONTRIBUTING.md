@@ -22,7 +22,7 @@ Keep the numbered format parameters, escape Android string quotes and preserve p
   <img src="docs/images/watch-ja.png" alt="Watch interface in Japanese" width="29%">
 </p>
 
-To check all keys and placeholders, run `python3 tools/check_translations.py`. The checker verifies structure. Human review is essential for grammar, tone and accessibility.
+Each platform has its own [store listing](docs/fdroid.md#store-listings). Update the matching listing and release notes for each new language. To check all keys and placeholders, run `python3 tools/check_translations.py`. The checker verifies structure. Human review is essential for grammar, tone and accessibility.
 
 ## Develop and test
 
@@ -30,6 +30,7 @@ Read [how the components fit together](docs/architecture.md) and [how to build](
 
 ```sh
 python3 tools/check_translations.py
+python3 tools/check_fdroid.py
 python3 tools/check_docs.py
 ./gradlew :core:test :phone:assembleDebug
 tools/verify_apks.sh debug

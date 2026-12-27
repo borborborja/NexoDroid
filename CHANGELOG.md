@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.2](https://github.com/borborborja/NexoDroid/releases/tag/v0.1.2) · First public release
+
+- Download the phone APK with both companions, or install the separate Wear OS and Android TV packages. Existing installations can update in place.
+- Rebuild all three signed APKs from source using public signing metadata. GitHub Actions checks the resulting files and publishes the release.
+- Add separate F-Droid build recipes, screenshots and store listings in 20 languages for a future submission.
+
 ## 0.1.1 · NexoDroid
 
 - F-WearDroid is now **NexoDroid** on Android phones, Wear OS and Android TV. The launcher icon, TV banner and all 20 interface languages use the new identity.

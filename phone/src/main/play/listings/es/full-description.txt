@@ -1,0 +1,5 @@
+Busca apps para tu reloj o tu tele, compara las versiones instaladas y envía APK firmados desde el móvil. Elige repositorios distintos para cada dispositivo.
+
+El móvil incluye las dos aplicaciones. El asistente te guía para instalarlas por ADB inalámbrico en una red de confianza. Desactiva la depuración al terminar. Para compartir la tele, escanea el QR con otro móvil y compara el PIN.
+
+No necesitas cuenta. La vinculación se hace por la red local. Confirmas cada instalación en el reloj o la tele. La compatibilidad depende de cada app. Activa solo repositorios de confianza.

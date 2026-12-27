@@ -1,0 +1,5 @@
+Find apps for your watch or TV, compare installed versions and send signed APKs from your phone. Keep a different set of repositories on each device.
+
+The phone includes both companion apps. The setup guide helps you use wireless ADB on a trusted network. Turn debugging off when the first link is ready. To share a TV, scan its QR code on another phone and compare the PIN.
+
+No account is required. Pairing uses the local network. You confirm each installation on the watch or TV. Device support varies by app. Only enable repositories you trust.

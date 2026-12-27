@@ -1,0 +1,3 @@
+Telefon uygulaması, saat ve TV sürümlerini içerir. Kablosuz ADB ile yükledikten sonra hata ayıklamayı kapatın. İmzalı APK dosyalarını gönderin ve her cihaz için farklı depolar seçin.
+
+Eşleştirme yerel ağ üzerinden yapılır ve hesap gerektirmez. Her yüklemeyi saatte veya TV’de onaylayın. Yalnızca güvendiğiniz depoları etkinleştirin.

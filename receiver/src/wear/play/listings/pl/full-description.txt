@@ -1,0 +1,3 @@
+Wyszukuj aplikacje, przeglądaj uprawnienia i sprawdzaj aktualizacje. Używaj zegarka samodzielnie lub połącz go z telefonem z Androidem za pomocą kodu QR.
+
+Parowanie odbywa się w sieci lokalnej i nie wymaga konta. Każdą instalację potwierdzasz na zegarku lub telewizorze. Włączaj tylko zaufane repozytoria.

@@ -1,0 +1,3 @@
+Le téléphone contient les applications pour la montre et le téléviseur. Installez-les avec ADB sans fil, puis désactivez le débogage. Envoyez des APK signés et choisissez les dépôts de chaque appareil.
+
+L’association passe par le réseau local et ne nécessite aucun compte. Confirmez chaque installation sur la montre ou le téléviseur. Activez uniquement des dépôts de confiance.

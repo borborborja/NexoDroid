@@ -35,4 +35,4 @@ Downloaded APKs, icons and screenshots must match their indexed sizes and SHA-25
 
 ## Reporting a problem
 
-When available, use the repository's private vulnerability reporting feature. Otherwise contact a maintainer privately through a published maintainer channel. If neither exists, request a private contact in a public issue without disclosing sensitive details. Include the app version, device type and affected workflow. Redact network addresses, live codes, invitation QR images, app inventories and private URLs. Never send signing keys or passwords.
+Use [GitHub private vulnerability reporting](https://github.com/borborborja/NexoDroid/security/advisories/new). Avoid posting sensitive details in public issues. Include the app version, device type and affected workflow. Redact network addresses, live codes, invitation QR images, app inventories and private URLs. Never send signing keys or passwords.

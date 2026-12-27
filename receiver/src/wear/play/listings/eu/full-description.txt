@@ -1,0 +1,3 @@
+Bilatu aplikazioak erlojuan, berrikusi baimenak eta egiaztatu eguneraketak. Erabili erlojua bere kabuz edo lotu Android mugikor bat QR kode baten bidez.
+
+Lotura sare lokalean egiten da. Ez da konturik behar. Berretsi instalazio bakoitza erlojuan edo telebistan. Erabili konfiantzazko biltegiak soilik.

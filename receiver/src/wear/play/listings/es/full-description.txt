@@ -1,0 +1,5 @@
+Busca apps desde la muñeca, revisa los permisos y comprueba si hay actualizaciones. Puedes desplazarte con la corona del reloj y elegir tus propios repositorios.
+
+En Teléfonos vinculados puedes añadir un móvil Android mediante QR o código manual. También puedes usar el reloj de forma independiente.
+
+No necesitas cuenta. La vinculación se hace por la red local. Confirmas cada instalación en el reloj o la tele. La compatibilidad depende de cada app. Activa solo repositorios de confianza.

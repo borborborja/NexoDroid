@@ -1,0 +1,1 @@
+Lehen bertsio publikoa mugikorretarako, Wear OS eta Android TV gailuetarako. Interfazea 20 hizkuntzatan dago.

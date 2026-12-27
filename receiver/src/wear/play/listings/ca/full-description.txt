@@ -1,0 +1,5 @@
+Cerca aplicacions des del canell, revisa els permisos i comprova si hi ha actualitzacions. Desplaça’t amb la corona i tria els repositoris del rellotge.
+
+A Telèfons vinculats pots afegir un mòbil Android amb un QR o un codi manual. També pots fer servir el rellotge tot sol.
+
+No cal tenir cap compte. La vinculació es fa per la xarxa local. Confirmes cada instal·lació al rellotge o al televisor. La compatibilitat depèn de cada aplicació. Activa només repositoris de confiança.

@@ -1,0 +1,1 @@
+スマートフォンから Wear OS と Android TV の F-Droid アプリを管理

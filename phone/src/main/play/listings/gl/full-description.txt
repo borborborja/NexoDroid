@@ -1,0 +1,3 @@
+O móbil inclúe as aplicacións para o reloxo e o televisor. Instálaas con ADB sen fíos e desactiva a depuración ao rematar. Envía APK asinados e escolle os repositorios de cada dispositivo.
+
+A vinculación faise pola rede local. Non precisas conta. Confirma cada instalación no reloxo ou no televisor. Activa só repositorios de confianza.

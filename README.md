@@ -10,6 +10,11 @@
   <a href="docs/es.md">Español</a> · <a href="docs/ca.md">Català</a> · <a href="docs/setup.md">Setup guide</a> · <a href="docs/build.md">Build</a> · <a href="PRIVACY.md">Privacy</a> · <a href="LICENSE">CC0</a>
 </p>
 
+<p align="center">
+  <strong><a href="https://github.com/borborborja/NexoDroid/releases/download/v0.1.2/NexoDroid-0.1.2-phone.apk">Download the phone APK · 0.1.2</a></strong> · <a href="https://github.com/borborborja/NexoDroid/releases/latest">All downloads</a> · <a href="docs/build.md#check-a-download">Verify</a><br>
+  <a href="https://github.com/borborborja/NexoDroid/actions/workflows/android.yml"><img src="https://github.com/borborborja/NexoDroid/actions/workflows/android.yml/badge.svg?branch=main" alt="Android build status"></a>
+</p>
+
 <table>
   <tr>
     <td width="28%" rowspan="2" align="center"><img src="docs/images/phone.png" alt="Phone catalog with a link button and three Wear OS apps" width="100%"></td>
@@ -26,15 +31,15 @@
   </tr>
 </table>
 
-**0.1.1 · Preview.** Start with `NexoDroid-0.1.1-phone.apk`. It contains the signed watch and TV apps. A build from source also includes both companions. The three apps run without an account, analytics SDK, relay server or cloud pairing service.
+**0.1.2 · First public release.** Start with [the Android phone APK](https://github.com/borborborja/NexoDroid/releases/download/v0.1.2/NexoDroid-0.1.2-phone.apk). It contains the signed watch and TV apps. A build from source also includes both companions. The three apps run without an account, analytics SDK, relay server or cloud pairing service.
 
-Already using F-WearDroid 0.1.0? Install the new phone APK over it, open **Devices** and use **Update NexoDroid** for each connected watch and TV. [Keep your existing links and repositories](docs/setup.md#upgrading-from-f-weardroid).
+Already using F-WearDroid 0.1.0 or NexoDroid 0.1.1? Install the new phone APK over it, open **Devices** and use **Update NexoDroid** for each connected watch and TV. [Keep your existing links and repositories](docs/setup.md#upgrading-from-f-weardroid).
 
 The screenshots above are from Android emulators running the apps. The project still needs feedback from physical watches and TVs. [Tested configurations and limits](docs/testing.md).
 
 ## Get started
 
-1. **Install the phone APK** on an Android 8.0 or newer phone. Use the release files and [verify the package](docs/build.md#check-a-download), or [build a debug APK](docs/build.md#build-from-source).
+1. **Install the phone APK** on an Android 8.0 or newer phone. Use the [release files](https://github.com/borborborja/NexoDroid/releases/latest) and [verify the package](docs/build.md#check-a-download), or [build a debug APK](docs/build.md#build-from-source).
 2. **Link your first device.** Put both devices on a trusted local network. In the phone app choose **Link a device**, select **Wear OS** or **Android TV** and follow the wireless debugging steps. The pairing and connection ports are different. The wizard installs the matching app and links this phone automatically. **Turn off ADB and wireless debugging afterwards.**
 3. **Explore and install.** Choose the device at the top of the phone screen. Search the catalog, review the app and send it. On the watch or TV, review the request and confirm with Android. You can also search, install and update directly on the watch or TV.
 4. **Add another phone.** Open **Linked phones → Add a phone** on the receiver. On the new phone, choose **Link a device → Scan QR code**. Compare the six digits on both screens. Approve on the watch or TV only if they match.
@@ -92,11 +97,18 @@ Kotlin, Jetpack Compose, Android PackageInstaller and a shared JVM core. The wat
 
 ```sh
 python3 tools/check_translations.py
+python3 tools/check_fdroid.py
 ./gradlew :core:test :phone:assembleDebug
 tools/verify_apks.sh debug
 ```
 
 See the [build guide](docs/build.md), [architecture](docs/architecture.md), [test report](docs/testing.md) and [contribution guide](CONTRIBUTING.md). The [changelog](CHANGELOG.md) tracks releases.
+
+## Distribution
+
+GitHub Actions rebuilds all three release APKs from source and verifies their signatures and exact checksums. The private key stays with the maintainer. See [how to reproduce a release](docs/build.md#reproduce-a-published-release).
+
+NexoDroid uses the F-Droid catalog. NexoDroid itself is distributed on [GitHub Releases](https://github.com/borborborja/NexoDroid/releases). The [draft F-Droid build recipes](docs/fdroid.md) and localized store listings are available for review. The apps have not yet been submitted to the official repository.
 
 ## Public domain and attribution
 

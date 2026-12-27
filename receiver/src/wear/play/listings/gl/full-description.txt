@@ -1,0 +1,3 @@
+Busca aplicacións, revisa os permisos e comproba se hai actualizacións. Usa o reloxo de xeito independente ou vincula un móbil Android mediante un código QR.
+
+A vinculación faise pola rede local. Non precisas conta. Confirma cada instalación no reloxo ou no televisor. Activa só repositorios de confianza.

@@ -1,0 +1,1 @@
+Gestiona las apps de F-Droid de tu reloj Wear OS y tu Android TV desde el móvil

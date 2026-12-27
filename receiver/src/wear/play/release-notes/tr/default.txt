@@ -1,0 +1,1 @@
+Telefon, Wear OS ve Android TV için herkese açık ilk sürüm. Arayüz 20 dili destekler.

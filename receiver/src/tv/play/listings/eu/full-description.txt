@@ -1,0 +1,3 @@
+Bilatu aplikazioak agintearekin eta egiaztatu eguneraketak. Hainbat mugikor lotzeko, eskaneatu QR kodea eta alderatu PINa bi pantailetan.
+
+Lotura sare lokalean egiten da. Ez da konturik behar. Berretsi instalazio bakoitza erlojuan edo telebistan. Erabili konfiantzazko biltegiak soilik.

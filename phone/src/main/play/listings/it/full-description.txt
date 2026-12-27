@@ -1,0 +1,3 @@
+Il telefono include le app per l’orologio e la TV. Installale tramite ADB wireless e disattiva il debug al termine. Invia APK firmati e scegli i repository per ogni dispositivo.
+
+L’associazione avviene sulla rete locale senza un account. Conferma ogni installazione sull’orologio o sulla TV. Attiva solo repository affidabili.

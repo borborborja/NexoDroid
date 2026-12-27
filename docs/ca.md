@@ -22,7 +22,7 @@ Explora F-Droid, instal·la APK i actualitza les aplicacions del rellotge Wear O
 
 ## Comença pel mòbil
 
-Instal·la **NexoDroid-0.1.1-phone.apk** en un telèfon amb Android 8 o posterior. Inclou els dos instal·ladors. També pots [compilar l’aplicació](build.md). El rellotge ha de tenir Android API 28 o superior i el televisor Android TV o Google TV amb API 26 o superior. Les opcions de depuració i l’instal·lador del sistema depenen del fabricant.
+Instal·la [**NexoDroid-0.1.2-phone.apk**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.2/NexoDroid-0.1.2-phone.apk) en un telèfon amb Android 8 o posterior. Inclou els dos instal·ladors. També pots [compilar l’aplicació](build.md). El rellotge ha de tenir Android API 28 o superior i el televisor Android TV o Google TV amb API 26 o superior. Les opcions de depuració i l’instal·lador del sistema depenen del fabricant.
 
 1. Connecta el mòbil i el rellotge o televisor a la mateixa xarxa wifi de confiança. Mantén les pantalles enceses. Toca **Vincula un dispositiu** i tria **Wear OS** o **Android TV**.
 2. Al rellotge, obre **Configuració → Sistema → Informació → Versions** i toca set vegades el número de compilació. Als Galaxy Watch, busca la versió del programari. Al televisor, ves a **Configuració → Sistema → Informació** i prem set vegades la compilació d’Android TV amb el comandament.
@@ -35,7 +35,7 @@ ADB dona un accés ampli al dispositiu. Utilitza’l només en equips propis. Si
 
 ## Actualitza des de F-WearDroid
 
-Instal·la l’APK del mòbil sobre la versió 0.1.0 **sense desinstal·lar-la ni esborrar-ne les dades**. Obre F-WearDroid al rellotge o al televisor i connecta el mòbil a la mateixa xarxa. A **Dispositius**, prem **Actualitza NexoDroid** a la targeta corresponent. Confirma l’actualització al mòbil i al dispositiu. Quan Android acabi, torna a obrir NexoDroid al rellotge o al televisor.
+Instal·la l’APK del mòbil sobre la versió 0.1.0 o 0.1.1 **sense desinstal·lar-la ni esborrar-ne les dades**. Obre l’aplicació que ja tens al rellotge o al televisor i connecta el mòbil a la mateixa xarxa. A **Dispositius**, prem **Actualitza NexoDroid** a la targeta corresponent. Confirma l’actualització al mòbil i al dispositiu. Quan Android acabi, torna a obrir NexoDroid al rellotge o al televisor.
 
 Es conserven els vincles i els repositoris. No cal activar ADB ni escanejar un altre QR. Si gestiones el televisor des de dos mòbils, actualitza cada mòbil per separat. Només cal actualitzar el televisor una vegada.
 
@@ -61,6 +61,6 @@ Per treure l’accés d’un mòbil, selecciona’l a **Telèfons vinculats** de
 
 No cal cap compte. Els mòbils autoritzats poden veure les aplicacions instal·lades i canviar els repositoris. Els repositoris reben les peticions dels índexs, les imatges i els APK. Consulta els detalls de [privacitat](../PRIVACY.md) i [seguretat](../SECURITY.md).
 
-La versió 0.1.1 s’ha provat en emuladors. Encara cal validar-la en dispositius físics de diferents marques. La interfície és disponible en 20 idiomes i les descripcions externes depenen del repositori.
+La 0.1.2 és la primera versió pública. Es distribueix a [GitHub](https://github.com/borborborja/NexoDroid/releases) i encara no s’ha enviat al repositori oficial de F-Droid. Encara cal validar-la en dispositius físics de diferents marques. La interfície és disponible en 20 idiomes i les descripcions externes depenen del repositori.
 
 El treball original es dedica al domini públic mitjançant [CC0](../LICENSE) en la mesura que permet la llei. Les dependències i els recursos de tercers conserven les seves [llicències](../THIRD_PARTY_NOTICES.md).

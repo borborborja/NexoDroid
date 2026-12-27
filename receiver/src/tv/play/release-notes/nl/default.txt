@@ -1,0 +1,1 @@
+Eerste openbare versie voor telefoon, Wear OS en Android TV. De interface is beschikbaar in 20 talen.

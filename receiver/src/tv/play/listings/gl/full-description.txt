@@ -1,0 +1,3 @@
+Busca aplicacións co mando e comproba se hai actualizacións. Para compartir o televisor entre varios móbiles, escanea o código QR e compara o PIN en ambas as pantallas.
+
+A vinculación faise pola rede local. Non precisas conta. Confirma cada instalación no reloxo ou no televisor. Activa só repositorios de confianza.

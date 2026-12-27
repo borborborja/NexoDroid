@@ -1,0 +1,1 @@
+Primera versió pública per a mòbil, Wear OS i Android TV. Es conserven els vincles en actualitzar. Interfície en 20 idiomes.

@@ -1,0 +1,3 @@
+Telefon zawiera aplikacje na zegarek i telewizor. Zainstaluj je przez bezprzewodowe ADB, a następnie wyłącz debugowanie. Wysyłaj podpisane pliki APK i wybieraj repozytoria osobno dla każdego urządzenia.
+
+Parowanie odbywa się w sieci lokalnej i nie wymaga konta. Każdą instalację potwierdzasz na zegarku lub telewizorze. Włączaj tylko zaufane repozytoria.

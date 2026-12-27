@@ -28,6 +28,7 @@ mkdir -p "$output"
 commit="$(git rev-parse HEAD)"
 
 python3 tools/check_translations.py
+python3 tools/check_fdroid.py
 python3 tools/check_docs.py
 # Kotlin incremental output can differ from a fresh Compose build.
 ./gradlew --no-build-cache -Pkotlin.incremental=false clean :core:test :phone:assembleRelease \

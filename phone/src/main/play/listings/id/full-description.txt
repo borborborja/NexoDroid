@@ -1,0 +1,3 @@
+Aplikasi ponsel menyertakan versi jam tangan dan TV. Pasang melalui ADB nirkabel di jaringan tepercaya, lalu nonaktifkan proses debug. Kirim APK yang ditandatangani dan pilih repositori untuk setiap perangkat.
+
+Perangkat ditautkan melalui jaringan lokal tanpa akun. Konfirmasikan setiap pemasangan di jam tangan atau TV. Aktifkan hanya repositori tepercaya.

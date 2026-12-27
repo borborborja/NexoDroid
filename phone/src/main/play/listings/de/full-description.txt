@@ -1,0 +1,3 @@
+Die Smartphone-App enthält die Apps für Uhr und Fernseher. Installiere sie über WLAN mit ADB und schalte das Debugging anschließend aus. Sende signierte APKs und wähle für jedes Gerät eigene Paketquellen.
+
+Die Verbindung läuft über das lokale Netzwerk. Ein Konto ist nicht erforderlich. Bestätige jede Installation auf der Uhr oder dem Fernseher. Aktiviere nur vertrauenswürdige Paketquellen.

@@ -1,0 +1,3 @@
+Mugikorrak erlojurako eta telebistarako aplikazioak dakartza. Instalatu haririk gabeko ADB bidez eta desaktibatu arazketa amaitzean. Bidali sinatutako APK fitxategiak eta aukeratu biltegiak gailu bakoitzerako.
+
+Lotura sare lokalean egiten da. Ez da konturik behar. Berretsi instalazio bakoitza erlojuan edo telebistan. Erabili konfiantzazko biltegiak soilik.

@@ -14,13 +14,13 @@ Busca, instala y actualiza apps de F-Droid en tu reloj Wear OS o en Android TV. 
 
 ## Qué instalar
 
-Empieza por **NexoDroid-0.1.1-phone.apk** en un móvil con Android 8 o posterior. El paquete lleva dentro las versiones de Wear OS y Android TV. Puedes [compilarlo](build.md) usando el código del repositorio. Los APK independientes del reloj y la tele sirven para instalaciones manuales.
+Empieza por [**NexoDroid-0.1.2-phone.apk**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.2/NexoDroid-0.1.2-phone.apk) en un móvil con Android 8 o posterior. El paquete lleva dentro las versiones de Wear OS y Android TV. Puedes [compilarlo](build.md) usando el código del repositorio. Los APK independientes del reloj y la tele sirven para instalaciones manuales.
 
 El reloj necesita Android API 28 o posterior y la tele Android TV o Google TV con API 26 o posterior. La instalación guiada depende de las opciones de depuración del fabricante. Para instalar otras apps, el dispositivo necesita un instalador de paquetes accesible.
 
 ## Actualizar desde F-WearDroid
 
-Instala el APK del móvil sobre la versión 0.1.0 **sin desinstalarla ni borrar sus datos**. Abre F-WearDroid en el reloj o la tele y conecta el móvil a la misma red. En **Dispositivos**, pulsa **Actualizar NexoDroid** en la tarjeta correspondiente. Confirma la actualización en el móvil y en el dispositivo. Cuando Android termine, vuelve a abrir NexoDroid en el reloj o la tele.
+Instala el APK del móvil sobre la versión 0.1.0 o 0.1.1 **sin desinstalarla ni borrar sus datos**. Abre la app que ya tienes en el reloj o la tele y conecta el móvil a la misma red. En **Dispositivos**, pulsa **Actualizar NexoDroid** en la tarjeta correspondiente. Confirma la actualización en el móvil y en el dispositivo. Cuando Android termine, vuelve a abrir NexoDroid en el reloj o la tele.
 
 Se conservan los vínculos y los repositorios. No necesitas activar ADB ni escanear otro QR. Si gestionas la tele desde dos móviles, actualiza cada móvil por separado. Solo hace falta actualizar la tele una vez.
 
@@ -88,6 +88,6 @@ Cada teléfono tiene su propia autorización. Para retirar el acceso a uno, sele
 
 No se necesita cuenta. Los móviles vinculados pueden consultar las apps instaladas y cambiar los repositorios. Los servidores de los repositorios reciben las peticiones de catálogos, imágenes y descargas. La búsqueda se hace en el dispositivo. Consulta [privacidad](../PRIVACY.md) y [seguridad](../SECURITY.md).
 
-La 0.1.1 es una versión de pruebas verificada en emuladores. Falta validar los menús, permisos y comportamiento de batería en dispositivos físicos de diferentes marcas. La interfaz incluye 20 idiomas. Los textos de terceros dependen de cada repositorio.
+La 0.1.2 es la primera versión pública. Se distribuye en [GitHub](https://github.com/borborborja/NexoDroid/releases) y aún no se ha enviado al repositorio oficial de F-Droid. Falta validar los menús, permisos y comportamiento de batería en dispositivos físicos de diferentes marcas. La interfaz incluye 20 idiomas. Los textos de terceros dependen de cada repositorio.
 
 El trabajo original se dedica al dominio público mediante [CC0](../LICENSE) en la medida permitida por la ley. Las dependencias y los recursos de terceros conservan sus [licencias](../THIRD_PARTY_NOTICES.md).

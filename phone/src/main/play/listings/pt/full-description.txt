@@ -1,0 +1,3 @@
+O celular inclui os aplicativos do relógio e da TV. Instale-os com o ADB sem fio e desative a depuração ao terminar. Envie APKs assinados e escolha repositórios para cada dispositivo.
+
+O vínculo usa a rede local e dispensa uma conta. Confirme cada instalação no relógio ou na TV. Ative apenas repositórios de confiança.

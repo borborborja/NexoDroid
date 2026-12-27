@@ -41,6 +41,7 @@ jobs:
         if: env.RELEASE_BUILD != 'true'
         run: |
           python3 tools/check_translations.py
+          python3 tools/check_fdroid.py
           python3 tools/check_docs.py
           ./gradlew :core:test :phone:assembleDebug :phone:assembleDebugAndroidTest \
             :phone:lintDebug :shared:lintDebug :receiver:lintWearDebug :receiver:lintTvDebug

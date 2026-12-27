@@ -1,0 +1,5 @@
+Busca aplicacions per al rellotge o el televisor, compara les versions instal·lades i envia APK signats des del mòbil. Tria repositoris diferents per a cada dispositiu.
+
+El mòbil inclou les dues aplicacions. L’assistent et guia per instal·lar-les amb ADB sense fil en una xarxa de confiança. Desactiva la depuració en acabar. Per compartir el televisor, escaneja el QR amb un altre mòbil i compara el PIN.
+
+No cal tenir cap compte. La vinculació es fa per la xarxa local. Confirmes cada instal·lació al rellotge o al televisor. La compatibilitat depèn de cada aplicació. Activa només repositoris de confiança.

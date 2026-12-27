@@ -1,0 +1,5 @@
+Busca apps con el mando, revisa los APK y comprueba si hay actualizaciones. Gestiona los repositorios desde la tele o desde un móvil Android vinculado.
+
+Varios móviles pueden gestionar la misma tele. Escanea el QR, compara el PIN y acepta con el mando. Puedes retirar el acceso a cada móvil por separado.
+
+No necesitas cuenta. La vinculación se hace por la red local. Confirmas cada instalación en el reloj o la tele. La compatibilidad depende de cada app. Activa solo repositorios de confianza.
