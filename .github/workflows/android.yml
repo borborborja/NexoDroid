@@ -1,0 +1,110 @@
+name: Android
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  build:
+    name: Build and verify APKs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      FWD_SIGNING: /dev/null
+      RELEASE_BUILD: ${{ github.ref_type == 'tag' || github.event_name == 'workflow_dispatch' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: corretto
+          java-version: '21'
+      - name: Check Gradle wrapper and Android SDK
+        run: |
+          echo '7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c
+          if [[ ! -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" || ! -f "$ANDROID_HOME/platforms/android-36/android.jar" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+          fi
+          echo "BUILD_TOOLS=$ANDROID_HOME/build-tools/35.0.0" >> "$GITHUB_ENV"
+      - name: Check the project and build all debug APKs
+        if: env.RELEASE_BUILD != 'true'
+        run: |
+          python3 tools/check_translations.py
+          python3 tools/check_docs.py
+          ./gradlew :core:test :phone:assembleDebug :phone:assembleDebugAndroidTest \
+            :phone:lintDebug :shared:lintDebug :receiver:lintWearDebug :receiver:lintTvDebug
+          tools/verify_apks.sh debug
+      - name: Reproduce all three signed APKs from source
+        if: env.RELEASE_BUILD == 'true'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/apk-tools"
+          source "$RUNNER_TEMP/apk-tools/bin/activate"
+          python -m pip install --only-binary=:all: --require-hashes -r tools/reproducible-requirements.txt
+          tools/release.sh --reproduce
+          (cd dist && sha256sum -c SHA256SUMS)
+      - name: Save verification reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports
+          path: |
+            core/build/reports/tests/test/
+            */build/reports/lint-results-*.html
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Save release packages and source
+        if: env.RELEASE_BUILD == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: NexoDroid
+          path: |
+            dist/NexoDroid-*.apk
+            dist/*.tar.gz
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  publish:
+    name: Publish the verified release
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.repository == 'borborborja/NexoDroid'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: NexoDroid
+          path: dist
+      - name: Validate the tag and publish the exact build
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version="${GITHUB_REF_NAME#v}"
+          project="NexoDroid-$version"
+          sha256sum --strict -c SHA256SUMS
+          gitref=$(gh api "repos/$GH_REPO/git/ref/tags/$GITHUB_REF_NAME" --jq .object.sha)
+          [[ "$gitref" == "$GITHUB_SHA" ]]
+          tar -xOzf "$project-source.tar.gz" "$project/docs/releases/$GITHUB_REF_NAME.md" > "$RUNNER_TEMP/notes.md"
+          assets=("$project-phone.apk" "$project-wear.apk" "$project-tv.apk"
+                  "$project-source.tar.gz" spake2-android-2.2.1-source.tar.gz SHA256SUMS)
+          for asset in "${assets[@]}"; do test -s "$asset"; done
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "NexoDroid $version" \
+            --notes-file "$RUNNER_TEMP/notes.md" "${assets[@]}"
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Package local release artifacts. Nothing in this script publishes or uploads files.
+# Assemble and verify a release locally, or reproduce it without a private key.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ -n "$(git status --porcelain --untracked-files=normal)" ]]; then
@@ -10,8 +10,17 @@ if [[ -n "${FWD_SPAKE2_AAR:-}" ]]; then
     echo "For a modified library supply its corresponding source and use your own packaging step." >&2
     exit 1
 fi
-properties="${FWD_SIGNING:-$HOME/.config/f-weardroid/signing.properties}"
-[[ -r "$properties" ]] || { echo "Configure signing as described in docs/build.md" >&2; exit 1; }
+case "${1:-}" in
+    --reproduce)
+        export FWD_SIGNING=/dev/null
+        command -v apksigcopier >/dev/null || { echo "Install tools/reproducible-requirements.txt" >&2; exit 1; }
+        ;;
+    "")
+        properties="${FWD_SIGNING:-$HOME/.config/f-weardroid/signing.properties}"
+        [[ -f "$properties" && -r "$properties" ]] || { echo "Configure signing as described in docs/build.md" >&2; exit 1; }
+        ;;
+    *) echo "Usage: tools/release.sh [--reproduce]" >&2; exit 2 ;;
+esac
 scratch="$(mktemp -d)"
 trap 'rm -rf -- "$scratch"' EXIT
 output="$scratch/artifacts"
@@ -22,14 +31,24 @@ python3 tools/check_translations.py
 python3 tools/check_docs.py
 ./gradlew :core:test :phone:assembleRelease :phone:lintDebug :shared:lintDebug \
     :receiver:lintWearDebug :receiver:lintTvDebug
-tools/verify_apks.sh release
 version="$(python3 -c 'import json; print(json.load(open("phone/build/outputs/apk/release/output-metadata.json"))["elements"][0]["versionName"])')"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-._a-zA-Z0-9]*)$ ]]
+if [[ "${GITHUB_REF_TYPE:-}" == tag && "${GITHUB_REF_NAME:-}" != "v$version" ]]; then
+    echo "Tag does not match the Android release version" >&2
+    exit 1
+fi
 project="NexoDroid-$version"
-cp phone/build/outputs/apk/release/phone-release.apk "$output/$project-phone.apk"
-for screen in wear tv; do
-    cp "receiver/build/outputs/apk/$screen/release/receiver-$screen-release.apk" "$output/$project-$screen.apk"
+for screen in wear tv phone; do
+    base="receiver/build/outputs/apk/$screen/release/receiver-$screen-release"
+    if [[ "$screen" == phone ]]; then base=phone/build/outputs/apk/release/phone-release; fi
+    if [[ "${1:-}" == --reproduce ]]; then
+        python3 tools/signatures.py restore "signatures/v$version.json" "$screen" "$base-unsigned.apk" "$scratch/$screen.apk"
+    else
+        cp "$base.apk" "$scratch/$screen.apk"
+    fi
+    cp "$scratch/$screen.apk" "$output/$project-$screen.apk"
 done
+tools/verify_apks.sh release "$scratch"
 
 # Lock the LGPL sources and their nested C submodule to the distributed library.
 lib="spake2-android-2.2.1"

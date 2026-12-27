@@ -38,10 +38,15 @@ subprojects {
         extensions.configure<ApplicationExtension> {
             setupAndroid()
             bundle.language.enableSplit = false
+            // Avoid opaque Play dependency metadata in the APK signing block.
+            dependenciesInfo {
+                includeInApk = false
+                includeInBundle = false
+            }
             defaultConfig {
                 targetSdk = 36
-                versionCode = 2
-                versionName = "0.1.1"
+                versionCode = 3
+                versionName = "0.1.2"
             }
             if (signFile.isFile) {
                 val secrets = Properties().apply { signFile.inputStream().use(::load) }
@@ -54,6 +59,9 @@ subprojects {
             }
             buildTypes {
                 getByName("release") {
+                    // The release commit carries the public APK signatures. Embedding
+                    // that commit's own hash would make a reproducible build circular.
+                    vcsInfo.include = false
                     signingConfig = signingConfigs.findByName("distribution")
                     isMinifyEnabled = true
                     isShrinkResources = true

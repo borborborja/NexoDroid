@@ -8,12 +8,14 @@ sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
 : "${sdk:?Set ANDROID_HOME to your Android SDK}"
 build_tools="${BUILD_TOOLS:-$(find -L "$sdk/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)}"
 phone="phone/build/outputs/apk/$variant/phone-$variant.apk"
+if [[ -n "${2:-}" ]]; then phone="$2/phone.apk"; fi
 identity=""
 version=""
 for screen in phone wear tv; do
     file="$phone"
     if [[ "$screen" != phone ]]; then
         file="receiver/build/outputs/apk/$screen/$variant/receiver-$screen-$variant.apk"
+        if [[ -n "${2:-}" ]]; then file="$2/$screen.apk"; fi
         unzip -p "$phone" "assets/$screen.apk" | cmp "$file" -
     fi
     cert="$(java -jar "$build_tools/lib/apksigner.jar" verify --print-certs "$file" | awk '/^Signer #1 certificate SHA-256 digest:/ {print $NF}')"

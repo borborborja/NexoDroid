@@ -28,18 +28,31 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp-tls:4.12.0")
 }
 
-// Signed receivers are generated variant assets, also for lint and instrumentation tasks.
-abstract class CompanionAssets : DefaultTask() {
+// The phone always needs installable receivers, even when its own output is unsigned.
+abstract class CompanionAssets @javax.inject.Inject constructor(
+    private val processes: ExecOperations
+) : DefaultTask() {
     @get:InputFiles @get:PathSensitive(PathSensitivity.NAME_ONLY)
     abstract val packages: ConfigurableFileCollection
+    @get:Optional @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val signatureFile: RegularFileProperty
+    @get:Optional @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val signatureTool: RegularFileProperty
     @get:OutputDirectory abstract val destination: DirectoryProperty
 
     @TaskAction fun bundle() {
         val dir = destination.get().asFile.apply { mkdirs() }
         for (flavor in listOf("wear", "tv")) {
             val file = packages.files.single { it.name.startsWith("receiver-$flavor-") }
-            check(file.isFile) { "Signed $flavor APK missing. For release builds configure FWD_SIGNING as documented." }
-            file.copyTo(dir.resolve("$flavor.apk"), overwrite = true)
+            val output = dir.resolve("$flavor.apk")
+            if (signatureFile.isPresent) {
+                processes.exec {
+                    commandLine("python3", signatureTool.get().asFile, "restore",
+                        signatureFile.get().asFile, flavor, file, output)
+                }
+            } else {
+                file.copyTo(output, overwrite = true)
+            }
         }
     }
 }
@@ -47,10 +60,17 @@ abstract class CompanionAssets : DefaultTask() {
 androidComponents.onVariants { variant ->
     val build = variant.name
     val suffix = build.replaceFirstChar { it.uppercase() }
+    val reproduce = build == "release" && android.buildTypes.getByName("release").signingConfig == null
+    val apkSuffix = if (reproduce) "-unsigned" else ""
+    val releaseVersion = android.defaultConfig.versionName
     val bundle = tasks.register<CompanionAssets>("bundleCompanions$suffix") {
+        if (reproduce) {
+            signatureFile.set(rootProject.layout.projectDirectory.file("signatures/v$releaseVersion.json"))
+            signatureTool.set(rootProject.layout.projectDirectory.file("tools/signatures.py"))
+        }
         for (flavor in listOf("wear", "tv")) {
             dependsOn(":receiver:assemble${flavor.replaceFirstChar { it.uppercase() }}$suffix")
-            packages.from(project(":receiver").layout.buildDirectory.file("outputs/apk/$flavor/$build/receiver-$flavor-$build.apk"))
+            packages.from(project(":receiver").layout.buildDirectory.file("outputs/apk/$flavor/$build/receiver-$flavor-$build$apkSuffix.apk"))
         }
     }
     variant.sources.assets?.addGeneratedSourceDirectory(bundle, CompanionAssets::destination)
