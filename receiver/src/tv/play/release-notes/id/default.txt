@@ -1,1 +1,1 @@
-Jika jam tangan atau TV terputus saat menambahkan repositori, coba lagi dari ponsel tanpa kehilangan data yang sudah diverifikasi. Jelajahi tiap repositori secara terpisah di semua perangkat. Aplikasi ponsel yang mungkin sulit digunakan di layar lain juga ditampilkan.
+Pilih repositori alternatif untuk setiap perangkat. Semuanya dinonaktifkan secara default. Periksa sidik jari dan aktifkan hanya sumber yang Anda percayai. Pengaturan dan prioritas repositori Anda tetap sama.

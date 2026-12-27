@@ -283,9 +283,8 @@ class ReceiverEngine(val app: ReceiverApp) : TargetHost {
     override fun receive(phone: Controller, offer: Offer, file: File) {
         canReceive(offer)
         val apk = app.inspectApk(file, app.inventory(platform), offer = offer)
-        val verified = catalog.library.value.rows.firstOrNull {
-            it.repo.key == offer.repoKey && it.app.id == offer.id && it.release.file.hash == offer.hash
-        }
+        val verified = catalog.library.value.catalog.find(offer.id, offer.repoKey)
+            ?.takeIf { it.release.file.hash == offer.hash }
         stage(apk, phone, verified, offer.repoKey)
     }
 

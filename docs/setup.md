@@ -2,11 +2,11 @@
 
 [Home](../README.md) · [Español](es.md) · [Català](ca.md) · [Security](../SECURITY.md)
 
-Start by installing [**NexoDroid for the phone**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.3/NexoDroid-0.1.3-phone.apk). This one APK includes the watch and TV installers. The watch and TV are called receivers below. They keep working independently after setup.
+Start by installing [**NexoDroid for the phone**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.4/NexoDroid-0.1.4-phone.apk). This one APK includes the watch and TV installers. The watch and TV are called receivers below. They keep working independently after setup.
 
 ## Upgrading from F-WearDroid
 
-1. Install `NexoDroid-0.1.3-phone.apk` over the existing 0.1.0, 0.1.1 or 0.1.2 phone app. Keep the installed app and its data. Each additional phone can update separately.
+1. Install `NexoDroid-0.1.4-phone.apk` over your existing phone app. Keep the installed app and its data. Each additional phone can update separately.
 2. Open the installed app on the linked watch or TV. Connect the phone to the same trusted network. On your phone open **Devices** and choose **Update NexoDroid** on the receiver's card.
 3. Check the destination and confirm on the phone. Approve the APK on the watch or TV and confirm the Android update. The old name can still appear during this step.
 4. Open NexoDroid again on the receiver. The devices reconnect using the existing keys. The update button disappears after synchronization. Repeat for your other receivers.
@@ -59,9 +59,9 @@ If wireless installation is unavailable, install the matching standalone APK usi
 
 ```sh
 adb devices
-adb -s SERIAL install -r NexoDroid-0.1.3-wear.apk
+adb -s SERIAL install -r NexoDroid-0.1.4-wear.apk
 # For a TV, use this command instead
-adb -s SERIAL install -r NexoDroid-0.1.3-tv.apk
+adb -s SERIAL install -r NexoDroid-0.1.4-tv.apk
 ```
 
 Open the installed app and use the QR procedure below. A device without a usable system package installer may still browse the catalog but cannot complete normal installs.
@@ -109,6 +109,38 @@ When the starter index cannot cover an installed app, **Check the full catalog**
 
 Select a device before opening **Repos** on the phone. For example, keeping only F-Droid on the watch and enabling a second store on the TV gives the two devices independent catalogs. All linked phones share the receiver's choices.
 
+### Alternative repositories
+
+From 0.1.4, **Repos → Alternative repositories** offers these sources without typing a URL. On the watch and TV, open **Repositories**. Only F-Droid starts enabled on a new device. You can read the options and cancel the review offline.
+
+<table>
+  <tr>
+    <td width="27%" rowspan="2"><img src="images/alternatives-phone.png" alt="Living room TV has only F-Droid active and five alternatives switched off"></td>
+    <td width="27%" rowspan="2"><img src="images/alternatives-confirm.png" alt="Review the publisher address, fingerprint and selected TV before enabling the source"></td>
+    <td align="center"><img src="images/alternatives-wear.png" width="57%" alt="Hale and Borja · Apps offered on a round Wear OS watch"></td>
+  </tr>
+  <tr>
+    <td><img src="images/alternatives-tv.png" alt="Android TV shows the expected fingerprint and gives Cancel initial focus"></td>
+  </tr>
+</table>
+
+| Publisher and fingerprint reference | Offered on |
+| --- | --- |
+| [Borja · Apps](https://borborborja.github.io/fdroid/) | Watch and TV |
+| [Guardian Project](https://guardianproject.info/fdroid/) | Watch and TV |
+| [IzzyOnDroid](https://apt.izzysoft.de/fdroid/) | Watch and TV |
+| [KDE release builds](https://cdn.kde.org/android/stable-releases/fdroid/repo/) | Watch and TV |
+| [NewPipe](https://newpipe.net/FAQ/tutorials/install-add-fdroid-repo/) | Watch and TV |
+| [Hale stable watch builds](https://hale.ngo/fdroid/) | Wear OS only |
+
+1. Select a source and check the URL, the selected device and the SHA-256 fingerprint against the publisher’s information. Each publisher decides which apps to include.
+2. Choose **Enable**. The device adds the source after existing repositories and checks its signed index. You can turn it off at any time using its switch. Removing it makes it available again as an inactive option.
+3. Use **Explore** on the saved source to include phone builds. Some repositories have few or no dedicated watch or TV apps. If an app is available from several sources, this view shows the selected source’s build for a new install. The general catalog keeps the configured priority. For installed apps all views use the same compatible update candidate.
+
+If you already added the same address, the existing name, fingerprint, switch and position take precedence. An update never adds it twice or turns it on again.
+
+### Add a custom repository
+
 1. Choose **Add repository**. Paste an HTTPS F-Droid v2 URL or tap **Scan QR code** to fill the form from a repository QR. A `?fingerprint=…` parameter is supported. Scanning alone never enables a source.
 2. Get the SHA-256 certificate fingerprint from an independent, trusted publication by the repository owner. Compare all 64 hexadecimal digits. A matching fingerprint proves continuity with that key. The owner chooses which apps to distribute.
 3. Tap **Verify**. The phone can check the signature and package count even while a paired receiver is offline. To save, open NexoDroid on the watch or TV and connect both devices to the same Wi-Fi.
@@ -130,7 +162,7 @@ Select a device before opening **Repos** on the phone. For example, keeping only
   </tr>
 </table>
 
-The package count from verification includes every app in the signed index. **All apps** includes phone builds whose compatibility with the screen is unconfirmed. Android version, hardware requirements, installed signatures and repository priority still apply. Some apps need a touchscreen or a larger display.
+The package count from verification includes every app in the signed index. **All apps** includes phone builds whose compatibility with the screen is unconfirmed. Android version, hardware requirements and installed signatures still apply. Some apps need a touchscreen or a larger display.
 
 Tap a repository to inspect its fingerprint and change priority. The first enabled source takes priority for a new app. Removing a source keeps installed apps. If another phone edits the list at the same time and you see a conflict, refresh and review the list before trying again.
 

@@ -11,13 +11,15 @@ import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 data class Library(
-    val rows: List<Listing> = emptyList(),
+    val catalog: CatalogListings = CatalogListings(),
     val dates: Map<String, Long> = emptyMap(),
     val errors: Map<String, Issue> = emptyMap(),
     val loading: Transfer? = null,
     val ready: Boolean = false,
     val complete: Boolean = false
 ) {
+    val rows get() = catalog.preferred
+
     /** A starter index cannot answer questions about unrelated installed apps. */
     fun missingApps(device: Device) = !complete && ready && device.installed.any { app -> rows.none { it.app.id == app.id } }
     fun noUpdates(device: Device) = ready && updates.isEmpty() && errors.isEmpty() && loading == null && !missingApps(device)
@@ -66,7 +68,7 @@ class CatalogModel(private val context: Context, private val scope: CoroutineSco
             mutex.withLock {
                 val task = coroutineContext
                 val resources = context.localized(language)
-                val repos = sources.repos.filter { it.enabled }
+                val repos = sources.enabled
                 if (!seeded) {
                     runCatching { selected.seed { context.assets.open("official.jsonl") } }
                     task.ensureActive()
@@ -77,7 +79,8 @@ class CatalogModel(private val context: Context, private val scope: CoroutineSco
                 fun publish(busy: Transfer? = null) {
                     task.ensureActive()
                     // A focused source may finish first. Preserve the configured priority.
-                    library.value = Library(listings(repos.mapNotNull { repo -> results[repo]?.let { repo to it.apps } }, target),
+                    val available = repos.mapNotNull { repo -> results[repo]?.let { repo to it.apps } }
+                    library.value = Library(rankCatalogs(available, target, key.focus),
                         results.mapKeys { it.key.key }.mapValues { it.value.header.timestamp },
                         errors.toMap(), busy, true, results.size == repos.size && results.values.all { it.header.complete })
                 }

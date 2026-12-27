@@ -95,6 +95,8 @@
     <string name="review_wait">Ожидание подтверждения на %1$s</string>
     <string name="success">Установка завершена</string>
     <string name="changes">Изменения затронут устройство %1$s и все связанные с ним телефоны.</string>
+    <string name="alternatives">Альтернативные репозитории</string>
+    <string name="alternatives_hint">По умолчанию отключены. NexoDroid обращается только к тем репозиториям, которые вы включили.</string>
     <string name="add_repo">Добавить репозиторий</string>
     <string name="repo_name">Название (необязательно)</string>
     <string name="address">URL репозитория</string>

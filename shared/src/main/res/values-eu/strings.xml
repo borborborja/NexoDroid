@@ -95,6 +95,8 @@
     <string name="review_wait">%1$s gailuaren berrespenaren zain</string>
     <string name="success">Instalazioa amaitu da</string>
     <string name="changes">Aldaketak %1$s gailuan eta hari lotutako telefono guztietan aplikatuko dira.</string>
+    <string name="alternatives">Ordezko biltegiak</string>
+    <string name="alternatives_hint">Lehenespenez desgaituta daude. Gaitzen dituzun biltegiak soilik kontsultatzen ditu NexoDroid-ek.</string>
     <string name="add_repo">Gehitu biltegia</string>
     <string name="repo_name">Izena (aukerakoa)</string>
     <string name="address">Biltegiaren URLa</string>

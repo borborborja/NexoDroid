@@ -116,6 +116,8 @@ data class Repo(val url: String, val pin: String, val title: String, val enabled
 
 @Serializable
 data class Sources(val revision: Long = 0, val repos: List<Repo> = listOf(Repo.OFFICIAL)) {
+    val enabled: List<Repo> get() = repos.filter { it.enabled }
+
     /** A controller validates its proposal, but only the receiver advances the revision. */
     fun propose(next: List<Repo>) = change(revision, next).copy(revision = revision)
 
@@ -216,16 +218,34 @@ fun List<Listing>.search(query: String): List<Listing> {
     return filter { row -> terms.all(row.searchText::contains) }
 }
 
-/** Filter already ranked, compatible releases. A repository view cannot override
- * the receiver's package priority, hardware requirements or installed signers. */
+/** Filter already ranked, compatible releases. */
 fun List<Listing>.browse(query: String, platform: Platform, all: Boolean, repoKey: String = "") =
     search(query).filter {
         (repoKey.isEmpty() || it.repo.key == repoKey) && (all || it.support(platform) != Support.OTHER)
     }
 
-fun listings(catalogs: List<Pair<Repo, List<App>>>, target: Device): List<Listing> {
+data class CatalogListings(
+    val preferred: List<Listing> = emptyList(),
+    val focused: List<Listing> = emptyList()
+) {
+    fun forSource(key: String) = when {
+        key.isEmpty() -> preferred
+        focused.firstOrNull()?.repo?.key == key -> focused
+        else -> emptyList()
+    }
+
+    // Never switch publishers underneath an open details screen after a refresh.
+    fun find(id: String, key: String) = focused.firstOrNull { it.app.id == id && it.repo.key == key }
+        ?: preferred.firstOrNull { it.app.id == id && it.repo.key == key }
+}
+
+fun listings(catalogs: List<Pair<Repo, List<App>>>, target: Device) =
+    rankCatalogs(catalogs, target).preferred
+
+fun rankCatalogs(catalogs: List<Pair<Repo, List<App>>>, target: Device, focus: String = ""): CatalogListings {
     val installed = target.installed.associateBy { it.id }
     val result = linkedMapOf<String, Listing>()
+    val focused = mutableListOf<Listing>()
     for ((repo, catalog) in catalogs) {
         if (!repo.enabled) continue
         for (app in catalog) {
@@ -233,6 +253,7 @@ fun listings(catalogs: List<Pair<Repo, List<App>>>, target: Device): List<Listin
             val release = app.best(target, local) ?: continue
             val previous = result[app.id]
             val row = Listing(app, repo, release, local)
+            if (repo.key == focus) focused.add(row)
             // The first enabled repository wins a package name. Only an installed signer can
             // authorize a higher version from another source. Never cross form factors on update.
             if (previous == null || (local != null && release.code > previous.release.code &&
@@ -241,6 +262,11 @@ fun listings(catalogs: List<Pair<Repo, List<App>>>, target: Device): List<Listin
             }
         }
     }
-    return result.values.sortedWith(compareBy<Listing> { it.support(target.platform) }
-        .thenByDescending { it.app.updated }.thenBy { it.app.name.lowercase() })
+    val order = compareBy<Listing> { it.support(target.platform) }
+        .thenByDescending { it.app.updated }.thenBy { it.app.name.lowercase() }
+    // The same package ID can be a phone build upstream and a dedicated watch
+    // build in another repo. Explicit browsing can show that repo's new apps.
+    // Keep a single update candidate for an installed package in every view.
+    val visible = focused.filter { it.installed == null || result[it.app.id] === it }
+    return CatalogListings(result.values.sortedWith(order), visible.sortedWith(order))
 }

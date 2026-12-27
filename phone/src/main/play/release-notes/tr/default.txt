@@ -1,1 +1,1 @@
-Depo eklerken saat veya TV bağlantısı kesilirse doğrulanan bilgileri kaybetmeden telefondan tekrar deneyin. Her cihazda depoları ayrı ayrı inceleyebilirsiniz. Diğer ekranlarda kullanımı zor olabilecek telefon uygulamaları da gösterilir.
+Her cihaz için alternatif depolar seçin. Bu depolar varsayılan olarak kapalıdır. Parmak izini kontrol edin ve yalnızca güvendiğiniz kaynakları etkinleştirin. Mevcut depolarınızın ayarları ve öncelikleri korunur.

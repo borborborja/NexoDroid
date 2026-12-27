@@ -95,6 +95,8 @@
     <string name="review_wait">في انتظار التأكيد على %1$s</string>
     <string name="success">اكتمل التثبيت</string>
     <string name="changes">تنطبق التغييرات على %1$s وكل الهواتف المرتبطة به.</string>
+    <string name="alternatives">مستودعات بديلة</string>
+    <string name="alternatives_hint">معطّلة تلقائيًا. لا يتصل NexoDroid إلا بالمستودعات التي تفعّلها.</string>
     <string name="add_repo">إضافة مستودع</string>
     <string name="repo_name">الاسم (اختياري)</string>
     <string name="address">عنوان المستودع</string>

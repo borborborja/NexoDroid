@@ -10,6 +10,8 @@ NexoDroid has no account system, advertising SDK, behavioral analytics, hosted p
 
 ## What crosses the network
 
+Only the official F-Droid repository starts enabled on a new device. The [alternative repository list](docs/setup.md#alternative-repositories), including each address and expected signing fingerprint, ships inside the app. Viewing it or dismissing a review sends nothing to those publishers. Once someone enables a source, the receiver and its linked phones can contact it when refreshing that device’s catalog. Using **Verify** on a manually entered address requests its signed entry even before you save it.
+
 1. **Repositories and their mirrors** receive HTTPS requests for indexes, icons, screenshots and APKs. They can see the requesting IP address, requested paths and normal network metadata. A request can reveal the app you are viewing. The app does not upload the installed app list or search query to repositories. External source-code links open with an app selected by Android.
 2. **Linked phones** can read the receiver's snapshot and change that receiver's repositories. They can send an APK for review. Treat every linked phone as a trusted administrator. The phone's own app inventory is not needed for this.
 3. **Local discovery** announces the receiver's service port and a short prefix of its certificate fingerprint using DNS-SD. Nearby devices on the same network may observe that identifier. During assisted setup, the phone also looks for Android's ADB pairing and connection services. Use a trusted network.

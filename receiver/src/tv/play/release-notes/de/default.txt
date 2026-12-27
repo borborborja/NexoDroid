@@ -1,1 +1,1 @@
-Wenn die Verbindung zur Uhr oder zum Fernseher abbricht, bleiben die geprüften Angaben beim erneuten Hinzufügen der Paketquelle auf dem Smartphone erhalten. Einzelne Paketquellen lassen sich auf allen Geräten durchsuchen. Auch Smartphone-Apps werden angezeigt, die sich auf dem jeweiligen Bildschirm eventuell schwer bedienen lassen.
+Wähle für jedes Gerät alternative Paketquellen aus. Sie sind standardmäßig deaktiviert. Prüfe den Fingerabdruck und aktiviere nur vertrauenswürdige Quellen. Einstellungen und Priorität deiner bisherigen Quellen bleiben erhalten.

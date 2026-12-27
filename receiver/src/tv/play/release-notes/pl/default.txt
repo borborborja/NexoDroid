@@ -1,1 +1,1 @@
-Jeśli podczas dodawania repozytorium zegarek lub telewizor utraci połączenie, ponów próbę na telefonie bez utraty zweryfikowanych danych. Na każdym urządzeniu możesz przeglądać repozytoria osobno. Na liście są też aplikacje na telefon, które mogą być trudne w obsłudze na innych ekranach.
+Wybierz alternatywne repozytoria dla każdego urządzenia. Domyślnie są wyłączone. Sprawdź odcisk klucza i włącz tylko zaufane źródła. Ustawienia i priorytety obecnych repozytoriów pozostają bez zmian.

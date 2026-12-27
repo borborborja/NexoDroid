@@ -1,1 +1,1 @@
-Si el rellotge o el televisor es desconnecten, pots tornar a provar d’afegir el repositori des del mòbil sense perdre les dades verificades. Explora cada repositori per separat, incloses les aplicacions de mòbil que potser no s’adapten a la pantalla.
+Tria repositoris alternatius per a cada dispositiu. Estan desactivats per defecte. Comprova l’empremta i activa només les fonts en què confiïs. Els teus repositoris conserven la configuració i la prioritat.

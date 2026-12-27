@@ -95,6 +95,8 @@
     <string name="review_wait">%1$s पर पुष्टि का इंतज़ार है</string>
     <string name="success">इंस्टॉल हो गया</string>
     <string name="changes">बदलाव %1$s और उससे लिंक किए गए सभी फ़ोन पर लागू होंगे।</string>
+    <string name="alternatives">वैकल्पिक रिपॉज़िटरी</string>
+    <string name="alternatives_hint">शुरुआत में सभी बंद हैं। NexoDroid सिर्फ़ उन रिपॉज़िटरी से जुड़ता है जिन्हें आप चालू करते हैं।</string>
     <string name="add_repo">रिपॉज़िटरी जोड़ें</string>
     <string name="repo_name">नाम (वैकल्पिक)</string>
     <string name="address">रिपॉज़िटरी का URL</string>

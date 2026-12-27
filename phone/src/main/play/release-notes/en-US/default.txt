@@ -1,1 +1,1 @@
-If the watch or TV disconnects while you add a repository, retry from the phone without losing the verified details. Explore one repository at a time on any device, including phone apps that may be hard to use on other screens.
+Choose alternative repositories for each device. They are off by default. Review the fingerprint and enable only the sources you trust. Your current repositories keep their settings and priority.

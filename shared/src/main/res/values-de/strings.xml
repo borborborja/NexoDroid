@@ -95,6 +95,8 @@
     <string name="review_wait">Warte auf Bestätigung auf %1$s</string>
     <string name="success">Installation abgeschlossen</string>
     <string name="changes">Änderungen gelten für %1$s und alle damit verknüpften Telefone.</string>
+    <string name="alternatives">Alternative Paketquellen</string>
+    <string name="alternatives_hint">Standardmäßig deaktiviert. NexoDroid kontaktiert nur die Quellen, die du aktivierst.</string>
     <string name="add_repo">Paketquelle hinzufügen</string>
     <string name="repo_name">Name (optional)</string>
     <string name="address">URL der Paketquelle</string>

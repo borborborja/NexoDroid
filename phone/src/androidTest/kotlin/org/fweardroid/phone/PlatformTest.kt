@@ -2,7 +2,9 @@ package org.fweardroid.phone
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import kotlinx.coroutines.*
 import org.fweardroid.core.*
+import org.fweardroid.shared.CatalogModel
 import org.fweardroid.shared.CatalogQuery
 import org.fweardroid.shared.LocalIdentity
 import org.fweardroid.shared.localized
@@ -65,6 +67,26 @@ class PlatformTest {
         assertFalse(query.needsFull(Repo.OFFICIAL))
         assertTrue(query.copy(focus = "").needsFull(Repo.OFFICIAL))
         assertFalse(query.copy(all = false).needsFull(repo))
+    }
+
+    @Test fun aForcedFullRefreshSkipsEveryDisabledSource() = runBlocking {
+        val device = Device.preview(Platform.WEAR)
+        val options = Sources().alternatives(device.platform)
+        val sources = Sources(repos = listOf(Repo.OFFICIAL.copy(enabled = false)) + options)
+        val model = withTimeout(10_000) {
+            withContext(Dispatchers.Main) {
+                val model = CatalogModel(context, this)
+                model.refresh(CatalogQuery(device, sources, all = true, focus = options.first().key),
+                    force = true, full = true)
+                model
+            }
+        }
+        val library = model.library.value
+        assertTrue(library.ready)
+        assertTrue(library.rows.isEmpty())
+        assertTrue(library.dates.isEmpty())
+        assertTrue(library.errors.isEmpty())
+        assertNull(library.loading)
     }
 
     @Test fun companionsAreSignedForTheirOwnScreen() {

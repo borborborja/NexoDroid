@@ -43,6 +43,7 @@ import org.fweardroid.shared.R.string as S
     var page by rememberSaveable { mutableStateOf(Screen.STORE) }
     var prior by rememberSaveable { mutableStateOf(Screen.STORE) }
     var selected by rememberSaveable { mutableStateOf("") }
+    var detailSource by rememberSaveable { mutableStateOf("") }
     var query by rememberSaveable { mutableStateOf("") }
     var remove by remember { mutableStateOf<Controller?>(null) }
     val config by engine.config.collectAsStateWithLifecycle()
@@ -50,6 +51,9 @@ import org.fweardroid.shared.R.string as S
     var removingRepo by remember { mutableStateOf(false) }
     val managed = config.sources.repos.firstOrNull { it.key == selectedRepo }
     val repos = config.sources.repos
+    val alternatives = remember(repos) { config.sources.alternatives(engine.platform) }
+    var reviewOption by remember(alternatives) { mutableStateOf<Repo?>(null) }
+    val option = reviewOption
     fun saveRepos(next: List<Repo>) {
         engine.localSources(config.sources, next)
         selectedRepo = ""
@@ -72,7 +76,9 @@ import org.fweardroid.shared.R.string as S
     val context = LocalContext.current
     val changeConnection = connectionToggle(engine)
     val installAccess = installAccess(engine)
-    val show: (Listing) -> Unit = { selected = it.app.id; prior = page; page = Screen.DETAILS }
+    val show: (Listing) -> Unit = {
+        selected = it.app.id; detailSource = it.repo.key; prior = page; page = Screen.DETAILS
+    }
     BackHandler(page != Screen.STORE || prompt != null || invitation != null || waiting || review != null || remove != null || error != null) {
         when {
             error != null -> engine.error.value = null
@@ -80,6 +86,7 @@ import org.fweardroid.shared.R.string as S
             loading?.stage == Stage.DOWNLOAD -> engine.cancelDownload()
             review != null -> engine.decline()
             removingRepo -> removingRepo = false
+            option != null -> reviewOption = null
             managed != null -> selectedRepo = ""
             remove != null -> remove = null
             page == Screen.DETAILS -> page = prior
@@ -174,6 +181,20 @@ import org.fweardroid.shared.R.string as S
             SmallText(t(S.file_sha) + " · " + archive.hash.chunked(8).joinToString(" ").ltr(), Modifier.focusable())
             if (archive.permissions.isNotEmpty()) SmallText(permissionLabels(archive.permissions).joinToString(" · "), Modifier.focusable())
         }
+        option != null -> CenterPanel {
+            Heading(option.title)
+            Text(option.url.ltr(), color = Mint)
+            Text(t(S.external_source), color = Lime)
+            SmallText(t(S.repo_trust))
+            SmallText(t(S.fingerprint) + " · " + option.pin.chunked(8).joinToString(" ").ltr())
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                TvButton(t(S.cancel), Icons.Rounded.Close, auto = true) { reviewOption = null }
+                TvButton(t(S.enable), Icons.Rounded.PowerSettingsNew) {
+                    reviewOption = null
+                    saveRepos(repos + option.copy(enabled = true))
+                }
+            }
+        }
         managed != null && removingRepo -> CenterPanel {
             Heading(t(S.remove_repo, managed.title))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -250,15 +271,17 @@ import org.fweardroid.shared.R.string as S
                                 }
                             }
                             val search = page == Screen.SEARCH
-                            val rows = remember(library.rows, query, page, options) {
-                                if (search) library.rows.browse(query, Platform.TV, all, options.key)
-                                else library.rows.browse("", Platform.TV, all = false)
+                            val catalog = if (search) library.catalog.forSource(options.key) else library.rows
+                            val rows = remember(catalog, query, page, options) {
+                                if (search) catalog.browse(query, Platform.TV, all, options.key)
+                                else catalog.browse("", Platform.TV, all = false)
                             }
                             TvStore(rows, library.ready, search, all, show)
                         }
                         Screen.DETAILS -> {
-                            val row = library.rows.firstOrNull { it.app.id == selected }
+                            val row = library.catalog.find(selected, detailSource)
                             if (row != null) DetailPanel(row, receipt, engine)
+                            else if (library.ready) SmallText(t(S.no_results))
                         }
                         Screen.PHONES -> {
                             LazyColumn(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -299,6 +322,13 @@ import org.fweardroid.shared.R.string as S
                                     TvButton(t(S.restore), Icons.Rounded.Dns) { saveRepos(repos + Repo.OFFICIAL) }
                                 }
                                 item { TvButton(t(S.add_repo), Icons.Rounded.Add) { page = Screen.REPO_ADD } }
+                                if (alternatives.isNotEmpty()) {
+                                    item { Heading(t(S.alternatives)) }
+                                    item { SmallText(t(S.alternatives_hint)) }
+                                    items(alternatives, key = { "option-" + it.key }) { repo ->
+                                        TvButton(repo.title, Icons.Rounded.RadioButtonUnchecked) { reviewOption = repo }
+                                    }
+                                }
                             }
                         }
                         Screen.REPO_ADD -> {

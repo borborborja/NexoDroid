@@ -1,1 +1,1 @@
-Si el reloj o la tele se desconectan al añadir un repositorio, puedes reintentarlo desde el móvil sin perder los datos verificados. Explora cada repositorio por separado en los tres dispositivos. Se incluyen apps de móvil que pueden ser difíciles de usar en otras pantallas.
+Elige repositorios alternativos para cada dispositivo. Están desactivados de inicio. Comprueba la huella y activa solo las fuentes en las que confíes. Tus repositorios conservan su configuración y prioridad.

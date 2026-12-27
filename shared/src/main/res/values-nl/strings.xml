@@ -95,6 +95,8 @@
     <string name="review_wait">Wachten op bevestiging op %1$s</string>
     <string name="success">Installatie voltooid</string>
     <string name="changes">Wijzigingen gelden voor %1$s en alle gekoppelde telefoons.</string>
+    <string name="alternatives">Alternatieve pakketbronnen</string>
+    <string name="alternatives_hint">Standaard uitgeschakeld. NexoDroid maakt alleen verbinding met bronnen die je inschakelt.</string>
     <string name="add_repo">Pakketbron toevoegen</string>
     <string name="repo_name">Naam (optioneel)</string>
     <string name="address">URL van de pakketbron</string>

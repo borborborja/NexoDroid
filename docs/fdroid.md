@@ -18,6 +18,8 @@ Read the current [inclusion policy](https://f-droid.org/docs/Inclusion_Policy/) 
 
 ## What users approve
 
+The [optional publishers](setup.md#alternative-repositories) are disabled by default. Each device requires an explicit choice to enable a source. Reviewing the bundled URL and expected fingerprint works offline. An upgrade preserves the user's existing choices.
+
 The official F-Droid repository is enabled by default. NexoDroid checks the index signing key to identify the publisher. A custom name such as “F-Droid” cannot grant a third-party repository that status. The phone, watch and TV warn about external APKs when adding such a source and before downloading from it. The user must request each download. A receiver asks for approval again before passing an APK to Android.
 
 Local files and transfers that the receiver cannot match against its own official catalog also display that warning. This includes a bundled receiver update sent over the paired connection. The phone separately identifies this as a companion update. There is no background APK updater.
@@ -39,7 +41,7 @@ These are emulator screenshots from build 4. The repository shown is an example 
 
 The source contains no prebuilt APKs. During an unsigned release build Gradle compiles the watch and TV variants first. The [companion asset task](../phone/build.gradle.kts) runs [a small verification script](../tools/signatures.py) with their public signing metadata. It calls [apksigcopier](https://packages.debian.org/trixie/apksigcopier) and Android's `apksigner`. Both files must have the recorded SHA-256 digest and expected signer before Gradle bundles them. The outer phone APK remains unsigned for F-Droid's independent verification. Each standalone receiver build produces its own unsigned APK.
 
-A private key is never needed on the build server. No companion is downloaded as a build input. The public signing blocks in [the release manifest](../signatures/v0.1.3.json) are bound to these exact builds. The [release procedure](build.md#reproduce-a-published-release) explains how to reproduce all three GitHub APKs locally.
+A private key is never needed on the build server. No companion is downloaded as a build input. The public signing blocks in [the release manifest](../signatures/v0.1.4.json) are bound to these exact builds. The [release procedure](build.md#reproduce-a-published-release) explains how to reproduce all three GitHub APKs locally.
 
 ## Store listings
 
@@ -53,7 +55,7 @@ Run `python3 tools/check_fdroid.py` from the project root. It checks all three s
 
 ### Test a full import
 
-Put all three APKs from the [release](https://github.com/borborborja/NexoDroid/releases/tag/v0.1.3) in one directory. Keep their published filenames. In the NexoDroid checkout, use a Python environment with fdroidserver installed and the corresponding `fdroid` command on PATH. Set `ANDROID_HOME` to an SDK with Build Tools 35.0.0. If the files are in `dist/`, run the following.
+Put all three APKs from the [release](https://github.com/borborborja/NexoDroid/releases/tag/v0.1.4) in one directory. Keep their published filenames. In the NexoDroid checkout, use a Python environment with fdroidserver installed and the corresponding `fdroid` command on PATH. Set `ANDROID_HOME` to an SDK with Build Tools 35.0.0. If the files are in `dist/`, run the following.
 
 ```sh
 python3 tools/test_fdroid_store.py dist
@@ -75,7 +77,7 @@ for app in org.fweardroid.phone org.fweardroid.wear org.fweardroid.tv; do
     fdroid lint -f "$app" || exit 1
     fdroid scanner --exit-code "$app" || exit 1
     fdroid checkupdates --allow-dirty "$app" || exit 1
-    fdroid build --test --stop --scan-binary --no-tarball "$app:5" || exit 1
+    fdroid build --test --stop --scan-binary --no-tarball "$app:6" || exit 1
 done
 ```
 

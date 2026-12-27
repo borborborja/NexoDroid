@@ -95,6 +95,8 @@
     <string name="review_wait">Waiting for confirmation on %1$s</string>
     <string name="success">Installation complete</string>
     <string name="changes">Changes apply to %1$s and all its linked phones.</string>
+    <string name="alternatives">Alternative repositories</string>
+    <string name="alternatives_hint">Off by default. Each repository is contacted only after you enable it.</string>
     <string name="add_repo">Add repository</string>
     <string name="repo_name">Name (optional)</string>
     <string name="address">Repository URL</string>

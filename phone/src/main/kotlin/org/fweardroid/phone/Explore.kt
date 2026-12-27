@@ -45,8 +45,9 @@ data class Filters(val sort: Int = 0, val native: Boolean = false, val category:
     val filters = dest.filters
     val platform = dest.target.platform
     val native = t(S.for_device, platform.label)
-    val rows = remember(library.rows, query, filters, platform) {
-        val filtered = library.rows.browse(query, platform, filters.all, filters.repo).filter {
+    val catalog = library.catalog.forSource(filters.repo)
+    val rows = remember(catalog, query, filters, platform) {
+        val filtered = catalog.browse(query, platform, filters.all, filters.repo).filter {
             (filters.category.isBlank() || filters.category in it.app.categories) &&
                 (!filters.native || it.support(platform) == Support.NATIVE)
         }
@@ -139,7 +140,10 @@ data class Filters(val sort: Int = 0, val native: Boolean = false, val category:
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable private fun FilterOptions(library: Library, dest: Destination, close: () -> Unit, submit: (Filters) -> Unit) {
     var value by remember { mutableStateOf(dest.filters) }
-    val categories = remember(library.rows) { library.rows.flatMap { it.app.categories }.distinct().sorted() }
+    val categories = remember(library.catalog) {
+        (library.rows.asSequence() + library.catalog.focused.asSequence())
+            .flatMap { it.app.categories }.distinct().sorted().toList()
+    }
     ModalBottomSheet(onDismissRequest = close, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 22.dp).verticalScroll(rememberScrollState()).padding(bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {

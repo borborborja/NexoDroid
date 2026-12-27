@@ -14,6 +14,8 @@ NexoDroid is a preview release. It has not had an independent security audit. Us
 
 The official repository's long-term SHA-256 certificate fingerprint is pinned in [Models.kt](core/src/main/kotlin/org/fweardroid/core/Models.kt). Compare it with the value in [F-Droid's documentation](https://f-droid.org/docs/Running_a_Mirror/).
 
+Optional repositories ship with [separate pinned signing fingerprints](core/src/main/kotlin/org/fweardroid/core/RepositoryPresets.kt). Check the displayed URL and expected fingerprint against [the publisher’s information](docs/setup.md#alternative-repositories) before enabling a source. The first sync and subsequent refreshes verify the signed entry against that pin. A mismatch prevents new data from entering the catalog. A saved address always keeps its existing pin.
+
 ```text
 43238d512c1e5eb2d6569f4a3afbf5523418b82e0a3ed1552770abb9a9c9ccab
 ```

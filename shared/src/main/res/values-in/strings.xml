@@ -95,6 +95,8 @@
     <string name="review_wait">Menunggu konfirmasi di %1$s</string>
     <string name="success">Penginstalan selesai</string>
     <string name="changes">Perubahan berlaku untuk %1$s dan semua ponsel yang tertaut dengannya.</string>
+    <string name="alternatives">Repositori alternatif</string>
+    <string name="alternatives_hint">Secara default dinonaktifkan. NexoDroid hanya menghubungi repositori yang Anda aktifkan.</string>
     <string name="add_repo">Tambah repositori</string>
     <string name="repo_name">Nama (opsional)</string>
     <string name="address">URL repositori</string>

@@ -14,13 +14,13 @@ Busca, instala y actualiza apps de F-Droid en tu reloj Wear OS o en Android TV. 
 
 ## Qué instalar
 
-Empieza por [**NexoDroid-0.1.3-phone.apk**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.3/NexoDroid-0.1.3-phone.apk) en un móvil con Android 8 o posterior. El paquete lleva dentro las versiones de Wear OS y Android TV. Puedes [compilarlo](build.md) usando el código del repositorio. Los APK independientes del reloj y la tele sirven para instalaciones manuales.
+Empieza por [**NexoDroid-0.1.4-phone.apk**](https://github.com/borborborja/NexoDroid/releases/download/v0.1.4/NexoDroid-0.1.4-phone.apk) en un móvil con Android 8 o posterior. El paquete lleva dentro las versiones de Wear OS y Android TV. Puedes [compilarlo](build.md) usando el código del repositorio. Los APK independientes del reloj y la tele sirven para instalaciones manuales.
 
 El reloj necesita Android API 28 o posterior y la tele Android TV o Google TV con API 26 o posterior. La instalación guiada depende de las opciones de depuración del fabricante. Para instalar otras apps, el dispositivo necesita un instalador de paquetes accesible.
 
 ## Actualizar desde F-WearDroid
 
-Instala el APK del móvil sobre la versión 0.1.0, 0.1.1 o 0.1.2 **sin desinstalarla ni borrar sus datos**. Abre la app que ya tienes en el reloj o la tele y conecta el móvil a la misma red. En **Dispositivos**, pulsa **Actualizar NexoDroid** en la tarjeta correspondiente. Confirma la actualización en el móvil y en el dispositivo. Cuando Android termine, vuelve a abrir NexoDroid en el reloj o la tele.
+Instala el APK del móvil sobre la versión que ya tienes **sin desinstalarla ni borrar sus datos**. Abre la app que ya tienes en el reloj o la tele y conecta el móvil a la misma red. En **Dispositivos**, pulsa **Actualizar NexoDroid** en la tarjeta correspondiente. Confirma la actualización en el móvil y en el dispositivo. Cuando Android termine, vuelve a abrir NexoDroid en el reloj o la tele.
 
 Se conservan los vínculos y los repositorios. No necesitas activar ADB ni escanear otro QR. Si gestionas la tele desde dos móviles, actualiza cada móvil por separado. Solo hace falta actualizar la tele una vez.
 
@@ -65,12 +65,13 @@ Cada teléfono tiene su propia autorización. Para retirar el acceso a uno, sele
 
 ## Usar la tienda
 
+- Desde la 0.1.4, elige el dispositivo y abre **Repos → Repositorios alternativos**. Borja · Apps, Guardian Project, IzzyOnDroid, KDE y NewPipe vienen desactivados. En Wear OS también aparece Hale. Puedes consultar la URL y la huella sin conectarte al repositorio. Compárala con la [publicada por su responsable](setup.md#alternative-repositories) y pulsa **Activar** si confías en la fuente. En el reloj y la tele, abre **Repositorios**. Al desactivar una fuente se conserva su posición. Si la eliminas, vuelve a aparecer como opción desactivada.
 - En **Dispositivos** puedes cambiar de reloj o tele, ponerle un nombre local y corregir su dirección si cambia la red. Abre NexoDroid en el receptor para gestionarlo. Si prefieres que siga disponible en segundo plano, activa **Mantener conexión**. Consume más batería y tendrás que activarlo de nuevo tras reiniciar.
 - En **Explorar** busca por nombre o identificador y filtra por repositorio o categoría. El catálogo inicial encontró [Immich Wear](https://f-droid.org/packages/fi.nikosavola.immichwear/), [ClockifyWearOS](https://f-droid.org/packages/fi.nikosavola.clockifywear.fdroid/) y [GlucoWatch](https://f-droid.org/packages/io.github.antonkulaga.glucowatch/) con la función de reloj declarada. Las apps con capturas para esa pantalla se muestran aparte. Algunas necesitan otro APK.
 - En **Mis apps** verás las instaladas y las actualizaciones compatibles. Sincroniza para comprobar cambios. Usa **Consultar el catálogo completo** para buscar actualizaciones de otras apps instaladas. La primera descarga completa puede ocupar decenas de megabytes. Las siguientes pueden descargar solo los cambios firmados si el repositorio los ofrece y se conserva la caché.
 - En **Repos** añade la URL HTTPS de un repositorio F-Droid v2 o escanea su QR. Los APK de repositorios externos quedan fuera de la revisión de F-Droid. Contrasta la huella SHA-256 con la publicada por su responsable antes de pulsar **Confiar y añadir**. El orden, las altas y las bajas se aplican al dispositivo seleccionado y se comparten con sus teléfonos. Si alguien ha cambiado la lista, sincroniza y revisa los cambios.
 - Puedes pegar el enlace completo con `?fingerprint=…`. El móvil verifica la firma aunque el reloj o la tele estén sin conexión. Para guardar, abre NexoDroid en el dispositivo elegido, conecta ambos a la misma wifi y pulsa **Confiar y añadir**. Si falla la conexión, conserva el formulario abierto y pulsa **Reintentar**. Confirma la incorporación cuando se conecte. No necesitas activar ADB.
-- Para ver el contenido de una fuente, toca **Explorar** en su tarjeta. En el reloj o la tele, abre **Repositorios**, selecciona la fuente y elige **Explorar**. **Todas las apps** incluye versiones para móvil. El total puede ser inferior al del índice por requisitos de hardware, versión de Android, firma o prioridad de otras fuentes. La × junto al nombre quita el filtro.
+- Para ver el contenido de una fuente, toca **Explorar** en su tarjeta. En el reloj o la tele, abre **Repositorios**, selecciona la fuente y elige **Explorar**. **Todas las apps** incluye versiones para móvil. Si varias fuentes ofrecen la misma app, esta vista muestra la versión de la fuente elegida para una instalación nueva. El catálogo general mantiene el orden de prioridad. Los requisitos del dispositivo y la firma de las apps instaladas pueden reducir el número de resultados. La × junto al nombre quita el filtro.
 - Para un archivo local elige **Mis apps → Elegir un APK** o el botón de archivo junto al selector de dispositivo. También puedes seleccionar el archivo en Descargas y tocar **Compartir → NexoDroid**. Se admite un APK firmado e independiente de hasta 512 MiB. No se admiten conjuntos de APK divididos, XAPK ni AAB. Revisa el destino, la firma y los permisos.
 - Un punto verde sobre el botón de actualizaciones del reloj indica que hay una versión nueva. Comprueba las dos versiones antes de actualizar. Si una descarga del repositorio coincide con el catálogo del receptor, verás sus avisos sobre publicidad, seguimiento o servicios privativos. Un archivo local puede carecer de avisos.
 - Confirma cada solicitud en el reloj o la tele y luego en el instalador de Android. Si Android lo pide, permite a NexoDroid instalar apps desconocidas y vuelve a la revisión. Para desinstalar una app usa los ajustes de Android.
@@ -85,6 +86,23 @@ Cada teléfono tiene su propia autorización. Para retirar el acceso a uno, sele
     <td align="center"><img src="images/watch-es.png" width="48%" alt="Tienda en el reloj en castellano"></td>
   </tr>
 </table>
+
+### Ejemplo con Borja · Apps
+
+<table>
+  <tr>
+    <th width="33%">Elige una fuente</th>
+    <th width="33%">Comprueba la huella</th>
+    <th width="33%">Explora sus apps</th>
+  </tr>
+  <tr>
+    <td><img src="images/alternatives-es.png" alt="Solo F-Droid activo en el reloj y seis opciones apagadas"></td>
+    <td><img src="images/alternatives-confirm-es.png" alt="Dirección y huella de Borja · Apps con los botones Cancelar y Activar"></td>
+    <td><img src="images/alternatives-results-es.png" alt="El filtro Borja · Apps muestra 12 resultados para el reloj de prueba"></td>
+  </tr>
+</table>
+
+Comprueba la huella en [la página del repositorio](https://borborborja.github.io/fdroid/). Si ya guardaste esa URL con otro nombre, busca su tarjeta en la lista principal. Se conservan el nombre, la huella, la prioridad y el estado del interruptor.
 
 ## Privacidad y estado del proyecto
 

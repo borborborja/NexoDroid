@@ -95,6 +95,8 @@
     <string name="review_wait">%1$s での確認を待っています</string>
     <string name="success">インストールが完了しました</string>
     <string name="changes">変更は %1$s と連携中のすべてのスマートフォンに適用されます。</string>
+    <string name="alternatives">その他のリポジトリ</string>
+    <string name="alternatives_hint">初期設定ではすべて無効です。NexoDroid は有効にしたリポジトリにのみ接続します。</string>
     <string name="add_repo">リポジトリを追加</string>
     <string name="repo_name">名前（省略可）</string>
     <string name="address">リポジトリの URL</string>

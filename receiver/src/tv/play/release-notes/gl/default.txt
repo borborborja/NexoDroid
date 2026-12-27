@@ -1,1 +1,1 @@
-Se o reloxo ou a televisión se desconectan ao engadir un repositorio, podes tentalo de novo desde o móbil sen perder os datos verificados. Explora cada repositorio por separado nos tres dispositivos. Inclúense aplicacións de móbil que poden ser difíciles de usar noutras pantallas.
+Escolle repositorios alternativos para cada dispositivo. Están desactivados por defecto. Comproba a pegada e activa só as fontes nas que confíes. Os teus repositorios manteñen a configuración e a prioridade.

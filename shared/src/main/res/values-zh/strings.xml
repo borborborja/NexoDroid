@@ -95,6 +95,8 @@
     <string name="review_wait">等待在 %1$s 上确认</string>
     <string name="success">安装完成</string>
     <string name="changes">更改将应用到 %1$s 及其关联的所有手机。</string>
+    <string name="alternatives">其他软件源</string>
+    <string name="alternatives_hint">默认关闭。NexoDroid 只会连接你启用的软件源。</string>
     <string name="add_repo">添加软件源</string>
     <string name="repo_name">名称（可选）</string>
     <string name="address">软件源网址</string>

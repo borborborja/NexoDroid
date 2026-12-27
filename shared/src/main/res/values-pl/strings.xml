@@ -95,6 +95,8 @@
     <string name="review_wait">Oczekiwanie na potwierdzenie na %1$s</string>
     <string name="success">Instalacja zakończona</string>
     <string name="changes">Zmiany dotyczą urządzenia %1$s i wszystkich połączonych z nim telefonów.</string>
+    <string name="alternatives">Alternatywne repozytoria</string>
+    <string name="alternatives_hint">Domyślnie wyłączone. NexoDroid łączy się tylko z włączonymi repozytoriami.</string>
     <string name="add_repo">Dodaj repozytorium</string>
     <string name="repo_name">Nazwa (opcjonalna)</string>
     <string name="address">Adres URL repozytorium</string>

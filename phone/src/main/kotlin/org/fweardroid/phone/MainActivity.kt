@@ -117,6 +117,7 @@ private fun Phone(vm: PhoneModel, theme: Int, onTheme: (Int) -> Unit, onLanguage
     var tab by rememberSaveable { mutableStateOf(Tab.EXPLORE) }
     var page by rememberSaveable { mutableStateOf(Page.HOME) }
     var detail by rememberSaveable { mutableStateOf("") }
+    var detailSource by rememberSaveable { mutableStateOf("") }
     var platform by rememberSaveable { mutableStateOf(Platform.WEAR) }
     var setup by rememberSaveable { mutableStateOf(Step.CHOOSE) }
     var menu by remember { mutableStateOf(false) }
@@ -137,7 +138,7 @@ private fun Phone(vm: PhoneModel, theme: Int, onTheme: (Int) -> Unit, onLanguage
     val sendApk = {
         if (dest.link == null) linkDevice() else launcher.launch(arrayOf("application/vnd.android.package-archive", "application/octet-stream"))
     }
-    val details: (Listing) -> Unit = { detail = it.app.id; page = Page.DETAILS }
+    val details: (Listing) -> Unit = { detail = it.app.id; detailSource = it.repo.key; page = Page.DETAILS }
     val openInstall: (Listing) -> Unit = { if (dest.link == null) linkDevice() else vm.choose(it) }
     val back = {
         when {
@@ -181,7 +182,7 @@ private fun Phone(vm: PhoneModel, theme: Int, onTheme: (Int) -> Unit, onLanguage
             if (message != null) notifications.launch { snackbar.showSnackbar(resources.getString(message)) }
         }
     }
-    val selected = library.rows.firstOrNull { it.app.id == detail }
+    val selected = if (page == Page.DETAILS) library.catalog.find(detail, detailSource) else null
     Scaffold(
         modifier = Modifier.imePadding(), containerColor = colors.background,
         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),

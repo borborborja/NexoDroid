@@ -1,1 +1,1 @@
-Se l’orologio o la TV si disconnette mentre aggiungi un repository, riprova dal telefono senza perdere i dati verificati. Esplora un repository alla volta su tutti i dispositivi. Sono incluse anche le app per telefono che potrebbero essere difficili da usare su altri schermi.
+Scegli repository alternativi per ogni dispositivo. Sono disattivati per impostazione predefinita. Controlla l’impronta e attiva solo le fonti affidabili. I repository esistenti conservano impostazioni e priorità.

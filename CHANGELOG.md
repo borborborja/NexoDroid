@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4](https://github.com/borborborja/NexoDroid/releases/tag/v0.1.4) · Optional repositories
+
+- Choose Borja · Apps, Guardian Project, IzzyOnDroid, KDE or NewPipe on a watch or TV. Wear OS also offers Hale’s stable watch repository. All alternatives start disabled.
+- Review the address and SHA-256 fingerprint offline. Enable a source for one device and sync that choice across its linked phones. Existing addresses keep their settings.
+- Explore a source’s own build of a new app when another publisher uses the same package ID. General browsing and updates retain their priority and signing rules.
+- Add translations and release notes for all 20 supported languages.
+
 ## [0.1.3](https://github.com/borborborja/NexoDroid/releases/tag/v0.1.3) · Custom repositories
 
 - Fix a disabled **Trust and add** button when a paired watch or TV goes offline. The phone keeps the verified form open and checks the receiver again on confirmation.

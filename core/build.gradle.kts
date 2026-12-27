@@ -32,3 +32,10 @@ tasks.register<JavaExec>("checkDiff") {
     maxHeapSize = "256m"
     args(rootProject.file(".local/catalog").absolutePath)
 }
+
+tasks.register<JavaExec>("checkAlternatives") {
+    description = "Manually download and verify all optional repository indexes using the production client"
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("org.fweardroid.core.CheckAlternativesKt")
+    maxHeapSize = "256m"
+}

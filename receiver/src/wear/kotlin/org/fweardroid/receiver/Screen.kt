@@ -48,6 +48,7 @@ import org.fweardroid.shared.R.string as S
     var screen by rememberSaveable { mutableStateOf(Screen.STORE) }
     var prior by rememberSaveable { mutableStateOf(Screen.STORE) }
     var id by rememberSaveable { mutableStateOf("") }
+    var detailSource by rememberSaveable { mutableStateOf("") }
     var query by rememberSaveable { mutableStateOf("") }
     var manual by remember { mutableStateOf(false) }
     var confirmRemove by remember { mutableStateOf("") }
@@ -56,6 +57,9 @@ import org.fweardroid.shared.R.string as S
     var removingRepo by remember { mutableStateOf(false) }
     val managed = config.sources.repos.firstOrNull { it.key == selectedRepo }
     val repos = config.sources.repos
+    val alternatives = remember(repos) { config.sources.alternatives(engine.platform) }
+    var reviewOption by remember(alternatives) { mutableStateOf<Repo?>(null) }
+    val option = reviewOption
     fun saveRepos(next: List<Repo>) {
         engine.localSources(config.sources, next)
         selectedRepo = ""
@@ -77,7 +81,9 @@ import org.fweardroid.shared.R.string as S
     val receipt = engine.receipt.collectAsStateWithLifecycle().value.visibleNotice()
     val toggle = connectionToggle(engine)
     val access = installAccess(engine)
-    val showDetail: (Listing) -> Unit = { id = it.app.id; prior = screen; screen = Screen.DETAILS }
+    val showDetail: (Listing) -> Unit = {
+        id = it.app.id; detailSource = it.repo.key; prior = screen; screen = Screen.DETAILS
+    }
     val back = {
         when {
             error != null -> engine.error.value = null
@@ -85,6 +91,7 @@ import org.fweardroid.shared.R.string as S
             progress?.stage == Stage.DOWNLOAD -> engine.cancelDownload()
             review != null -> engine.decline()
             removingRepo -> removingRepo = false
+            option != null -> reviewOption = null
             managed != null -> selectedRepo = ""
             confirmRemove.isNotBlank() -> confirmRemove = ""
             screen == Screen.DETAILS -> screen = prior
@@ -192,6 +199,19 @@ import org.fweardroid.shared.R.string as S
                 permissions.forEach { permission -> item { Label(permission) } }
             }
         }
+        option != null -> WristList(option.key) {
+            item { Label(option.title, large = true) }
+            item { Label(option.url.ltr()) }
+            item { Label(t(S.external_source), primary = true) }
+            item { Label(t(S.repo_trust)) }
+            item { Label(t(S.fingerprint), primary = true) }
+            item { Label(option.pin.chunked(8).joinToString(" ").ltr()) }
+            item { Chip(t(S.enable), Icons.Rounded.PowerSettingsNew, true) {
+                reviewOption = null
+                saveRepos(repos + option.copy(enabled = true))
+            } }
+            item { Chip(t(S.cancel), Icons.Rounded.Close) { reviewOption = null } }
+        }
         managed != null && removingRepo -> WristList("remove-repository") {
             item { Label(t(S.remove_repo, managed.title)) }
             item { Chip(t(S.cancel), Icons.Rounded.Close, true) { removingRepo = false } }
@@ -251,8 +271,9 @@ import org.fweardroid.shared.R.string as S
                     }
                 }
                 Screen.SEARCH -> {
-                    val results = remember(query, library.rows, options) {
-                        library.rows.browse(query, Platform.WEAR, all, options.key)
+                    val catalog = library.catalog.forSource(options.key)
+                    val results = remember(query, catalog, options) {
+                        catalog.browse(query, Platform.WEAR, all, options.key)
                     }
                     WristList("search") {
                         if (options.source == null) item { Label(t(S.search), primary = true) }
@@ -270,7 +291,7 @@ import org.fweardroid.shared.R.string as S
                     }
                 }
                 Screen.DETAILS -> {
-                    val row = library.rows.firstOrNull { it.app.id == id }
+                    val row = library.catalog.find(id, detailSource)
                     WristList(id) {
                         if (row == null) item { Label(t(S.no_results)) }
                         else {
@@ -344,6 +365,14 @@ import org.fweardroid.shared.R.string as S
                         Chip(t(S.restore), Icons.Rounded.Dns) { saveRepos(repos + Repo.OFFICIAL) }
                     }
                     item { Chip(t(S.refresh), Icons.Rounded.Sync) { engine.catalog.reload() } }
+                    if (alternatives.isNotEmpty()) {
+                        item { Label(t(S.alternatives), primary = true) }
+                        item { Label(t(S.alternatives_hint)) }
+                        items(alternatives.size) { i ->
+                            val repo = alternatives[i]
+                            Chip(repo.title, Icons.Rounded.RadioButtonUnchecked) { reviewOption = repo }
+                        }
+                    }
                     item { Label(t(S.privacy)) }
                     item { Label(t(S.credits)) }
                     item { Chip(t(S.licenses), Icons.Rounded.Description) { screen = Screen.LICENSES } }

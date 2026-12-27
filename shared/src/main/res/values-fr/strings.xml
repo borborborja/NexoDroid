@@ -95,6 +95,8 @@
     <string name="review_wait">En attente de confirmation sur %1$s</string>
     <string name="success">Installation terminée</string>
     <string name="changes">Les modifications s’appliquent à %1$s et à tous ses téléphones associés.</string>
+    <string name="alternatives">Dépôts alternatifs</string>
+    <string name="alternatives_hint">Désactivés par défaut. NexoDroid consulte uniquement les dépôts que vous activez.</string>
     <string name="add_repo">Ajouter un dépôt</string>
     <string name="repo_name">Nom (facultatif)</string>
     <string name="address">URL du dépôt</string>

@@ -294,15 +294,23 @@ class PhoneModel(private val app: Application) : AndroidViewModel(app) {
         found.value = Found(Repo(url, info.fingerprint, title).validated(), info.count, expected.isNotEmpty(), link.pin)
     }
 
-    fun addRepository(verified: Found) = editSources(verified.devicePin) { link ->
+    fun addRepository(verified: Found) = appendRepository(verified.devicePin, verified.repo) {
+        require(found.value == verified) { Issue.BAD_REPO.name }
+    }
+
+    fun enableAlternative(link: Link, option: Repo) = appendRepository(link.pin, option.copy(enabled = true)) {
+        require(option in link.state.sources.alternatives(link.state.device.platform)) { Issue.BAD_REPO.name }
+    }
+
+    private fun appendRepository(pin: String, repo: Repo, checkSelection: () -> Unit) = editSources(pin) { link ->
         // The last heartbeat can have expired while reviewing the fingerprint.
         // Re-read before appending so another phone's changes are preserved.
-        require(found.value == verified) { Issue.BAD_REPO.name }
+        checkSelection()
         val fresh = readStatus(link)
         remember(fresh)
         require(destination.value.selected == fresh.pin) { Issue.WRONG_DEVICE.name }
-        require(found.value == verified) { Issue.BAD_REPO.name }
-        val proposed = fresh.state.sources.proposeAddition(verified.repo) ?: return@editSources fresh
+        checkSelection()
+        val proposed = fresh.state.sources.proposeAddition(repo) ?: return@editSources fresh
         withContext(Dispatchers.IO) { remote.sync(fresh, proposed) }
     }
 

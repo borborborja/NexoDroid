@@ -95,6 +95,8 @@
     <string name="review_wait">%1$s 기기의 확인 대기 중</string>
     <string name="success">설치 완료</string>
     <string name="changes">변경사항은 %1$s 기기와 여기에 연결된 모든 휴대전화에 적용됩니다.</string>
+    <string name="alternatives">다른 저장소</string>
+    <string name="alternatives_hint">기본적으로 꺼져 있습니다. NexoDroid는 사용자가 켠 저장소에만 연결합니다.</string>
     <string name="add_repo">저장소 추가</string>
     <string name="repo_name">이름(선택사항)</string>
     <string name="address">저장소 URL</string>

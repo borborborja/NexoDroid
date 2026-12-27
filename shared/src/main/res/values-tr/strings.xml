@@ -95,6 +95,8 @@
     <string name="review_wait">%1$s cihazında onay bekleniyor</string>
     <string name="success">Yükleme tamamlandı</string>
     <string name="changes">Değişiklikler %1$s cihazı ve ona bağlı tüm telefonlar için geçerlidir.</string>
+    <string name="alternatives">Alternatif depolar</string>
+    <string name="alternatives_hint">Varsayılan olarak kapalıdır. NexoDroid yalnızca etkinleştirdiğiniz depolara bağlanır.</string>
     <string name="add_repo">Depo ekle</string>
     <string name="repo_name">Ad (isteğe bağlı)</string>
     <string name="address">Depo URL’si</string>

@@ -95,6 +95,8 @@
     <string name="review_wait">Agardando a confirmación en %1$s</string>
     <string name="success">Instalación completada</string>
     <string name="changes">Os cambios aplícanse a %1$s e a todos os teléfonos vinculados.</string>
+    <string name="alternatives">Repositorios alternativos</string>
+    <string name="alternatives_hint">Desactivados por defecto. NexoDroid só consulta os que actives.</string>
     <string name="add_repo">Engadir un repositorio</string>
     <string name="repo_name">Nome (opcional)</string>
     <string name="address">URL do repositorio</string>

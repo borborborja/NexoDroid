@@ -4,6 +4,7 @@ import androidx.compose.foundation.*
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -18,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -253,13 +255,40 @@ import java.util.Locale
 @Composable fun ReposScreen(dest: Destination, library: Library, vm: PhoneModel, connect: () -> Unit,
                             add: () -> Unit, explore: (Repo) -> Unit) {
     val link = dest.link
+    val alternatives = remember(dest.sources.repos, dest.target.platform) {
+        dest.sources.alternatives(dest.target.platform)
+    }
+    var review by remember(dest.selected, alternatives) { mutableStateOf<Repo?>(null) }
+    review?.let { repo ->
+        AlertDialog(onDismissRequest = { review = null }, title = { Text(repo.title) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (link != null) SmallText(t(S.changes, link.name))
+                    Text(repo.url.ltr(), style = MaterialTheme.typography.bodyMedium)
+                    Notice(t(S.external_source))
+                    SmallText(t(S.repo_trust))
+                    Fingerprint(t(S.fingerprint), repo.pin)
+                    if (link != null && !dest.connected) OfflineNotice(dest, vm::reconnect, Modifier.fillMaxWidth())
+                }
+            },
+            confirmButton = {
+                Button({
+                    review = null
+                    if (link == null) connect() else vm.enableAlternative(link, repo)
+                }) { Text(t(if (link == null) S.connect else S.enable)) }
+            },
+            dismissButton = { TextButton({ review = null }) { Text(t(S.cancel)) } })
+    }
     if (link == null) {
-        LinkCard(connect)
-        SmallText(t(S.independent), Modifier.padding(20.dp))
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 12.dp)) {
+            item { LinkCard(connect) }
+            item { SmallText(t(S.independent), Modifier.padding(20.dp)) }
+            item { AlternativeRepos(alternatives, Modifier.padding(horizontal = 16.dp)) { review = it } }
+        }
         return
     }
-    var remove by remember { mutableStateOf<Repo?>(null) }
     val repos = dest.sources.repos
+    var remove by remember(dest.selected, repos) { mutableStateOf<Repo?>(null) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item { SmallText(t(S.changes, link.name)) }
@@ -311,10 +340,34 @@ import java.util.Locale
                 Text(t(S.restore))
             }
         }
+        if (alternatives.isNotEmpty()) item { AlternativeRepos(alternatives) { review = it } }
     }
     remove?.let { repo -> AlertDialog(onDismissRequest = { remove = null }, text = { Text(t(S.remove_repo, repo.title)) },
         confirmButton = { TextButton({ vm.applySources(link, repos - repo); remove = null }) { Text(t(S.remove)) } },
         dismissButton = { TextButton({ remove = null }) { Text(t(S.cancel)) } }) }
+}
+
+@Composable private fun AlternativeRepos(options: List<Repo>, modifier: Modifier = Modifier, select: (Repo) -> Unit) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SectionTitle(t(S.alternatives), Modifier.padding(top = 6.dp))
+        SmallText(t(S.alternatives_hint))
+        Surface(Modifier.fillMaxWidth(), color = colors.surfaceContainer, shape = MaterialTheme.shapes.large) {
+            Column {
+                options.forEachIndexed { index, repo ->
+                    if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = colors.outlineVariant)
+                    Row(Modifier.fillMaxWidth().toggleable(false, role = Role.Switch) { select(repo) }
+                        .padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Column(Modifier.weight(1f)) {
+                            Text(repo.title, style = MaterialTheme.typography.titleMedium)
+                            SmallText(repo.url.removePrefix("https://").substringBefore('/').ltr())
+                        }
+                        Switch(checked = false, onCheckedChange = null)
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable fun RepoEditor(dest: Destination, vm: PhoneModel) {

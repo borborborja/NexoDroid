@@ -1,1 +1,1 @@
-Si la montre ou le téléviseur se déconnecte pendant l’ajout d’un dépôt, réessayez depuis le téléphone sans perdre les informations vérifiées. Explorez chaque dépôt séparément sur les trois appareils. Certaines applications mobiles peuvent être difficiles à utiliser sur d’autres écrans.
+Choisissez des dépôts alternatifs pour chaque appareil. Ils sont désactivés par défaut. Vérifiez l’empreinte et activez uniquement les dépôts de confiance. Vos dépôts actuels conservent leurs réglages et leur priorité.

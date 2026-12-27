@@ -4,6 +4,20 @@
 
 This is an emulator-tested preview. We used local Android SDK virtual devices, real Android package installers and repository data. The screenshots in this repository were captured from the running applications. The hardware, camera lens and power behavior of a retail device remain unverified.
 
+## Optional repositories · 0.1.4
+
+We tested the signed phone APK on Android 14 and updated Wear OS 6 and Android TV API 36 from 0.1.3 through **Devices → Update NexoDroid**. The emulator networks used local port forwarding. The original installation times, phone links and repository lists survived. The three installed APKs matched the signed release files.
+
+| Test | Result |
+| --- | --- |
+| Fresh configuration | Only F-Droid was active. The watch offered six inactive sources and the TV offered five. Hale appeared only for the watch. |
+| Existing custom repository | A phone on 0.1.3 saved a URL with an embedded fingerprint under the name `bor`. Upgrading to 0.1.4 preserved it without a second Borja · Apps entry. A disabled KDE source with a custom name on the TV stayed disabled. |
+| Two phones and one TV | Activating IzzyOnDroid from the second phone changed only the TV. Disabling it preserved its position. Removing it restored the inactive option. |
+| Local controls | Both receivers could review and enable Borja · Apps themselves. The paired phones saw that choice on sync. The phone showed 12 eligible results on the test devices. We did not test each third-party app. |
+| Shared package name | With F-Droid first, opening Hale directly showed the Wear OS build of OpenWatch. Its details identified version 0.12.1. General browsing retained the configured order. |
+
+The 25 core tests include legacy defaults, disabled sources, duplicate addresses and per-source browsing. Eight Android platform tests include a forced full refresh with all sources disabled. The separate [live publisher check](build.md#verify-optional-repositories) verified and read the six signed v2 indexes. Catalog contents can change.
+
 ## Custom repositories · 0.1.3
 
 We reproduced a disabled **Trust and add** button on 0.1.2 by closing the receiver after opening the repository form. The phone could verify the remote index independently, but the next failed device check disabled confirmation without an explanation.
