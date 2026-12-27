@@ -52,13 +52,33 @@ Per treure l’accés d’un mòbil, selecciona’l a **Telèfons vinculats** de
 - A partir de la 0.1.4, tria el dispositiu i obre **Repos → Repositoris alternatius**. Borja · Apps, Guardian Project, IzzyOnDroid, KDE i NewPipe estan desactivats per defecte. Al Wear OS també hi trobaràs Hale. Pots consultar l’URL i l’empremta sense connectar-te al repositori. Compara-la amb la [publicada pel responsable](setup.md#alternative-repositories) i prem **Activa** si hi confies. Al rellotge i al televisor, obre **Repositoris**. Si desactives una font, conserva la posició. Si l’elimines, torna a aparèixer com a opció desactivada.
 - Cada dispositiu té la seva llista de repositoris. Els telèfons que el gestionen en comparteixen els canvis. Afegeix una URL HTTPS compatible amb F-Droid v2 o escaneja el codi QR. Els APK de repositoris externs no passen per la revisió de F-Droid. Comprova l’empremta SHA-256 publicada pel responsable abans de confiar-hi. També pots canviar-ne l’ordre, desactivar-los o eliminar-los.
 - Pots enganxar l’enllaç sencer amb `?fingerprint=…`. El mòbil en verifica la signatura encara que el rellotge o el televisor estiguin desconnectats. Per desar el repositori, obre NexoDroid al dispositiu triat, connecta tots dos a la mateixa wifi i prem **Confia-hi i afegeix-lo**. Si es perd la connexió, prem **Torna-ho a provar** al mateix formulari i confirma l’operació. No cal activar l’ADB.
-- Prem **Explora** a la targeta del repositori per veure’n les aplicacions. Al rellotge o al televisor, tria la font a **Repositoris** i prem **Explora**. **Totes les aplicacions** inclou versions per a mòbil que poden ser difícils de fer servir en altres pantalles. Es mantenen els requisits de maquinari, versió d’Android i signatura. El catàleg general conserva l’ordre de prioritat. La × al costat del nom treu el filtre.
+- Prem **Explora** a la targeta del repositori per veure’n les aplicacions. Al rellotge o al televisor, tria la font a **Repositoris** i prem **Explora**. **Totes les aplicacions** inclou versions per a mòbil que poden ser difícils de fer servir en altres pantalles. Es mantenen els requisits de maquinari, versió d’Android i signatura. El catàleg general respecta la prioritat entre editors. Si coincideixen el paquet i la signatura, dona preferència a l’APK específic del dispositiu. La × al costat del nom treu el filtre.
 - A **Explora**, filtra per repositori o categoria. El catàleg inicial inclou [Immich Wear](https://f-droid.org/packages/fi.nikosavola.immichwear/), [ClockifyWearOS](https://f-droid.org/packages/fi.nikosavola.clockifywear.fdroid/) i [GlucoWatch](https://f-droid.org/packages/io.github.antonkulaga.glucowatch/). Les aplicacions que només mostren captures del rellotge poden necessitar un APK diferent.
 - A **Les meves apps**, sincronitza les dades per veure les actualitzacions disponibles. Tria **Consulta el catàleg complet** per comprovar altres aplicacions instal·lades. La primera baixada de l’índex complet pot ocupar desenes de megabytes. Si el repositori ho permet i la memòria cau es conserva, les properes baixades poden incloure només els canvis signats.
 - Per enviar un fitxer local, tria **Les meves apps → Tria un APK**. També pots triar l’arxiu a Baixades i tocar **Comparteix → NexoDroid**. Cal un únic APK signat i autònom de fins a 512 MiB. No s’admeten paquets dividits, XAPK ni AAB.
 - Un punt verd al botó d’actualitzacions del rellotge indica que hi ha una versió nova. Comprova les dues versions abans d’actualitzar. Si una baixada del repositori coincideix amb el catàleg del receptor, hi veuràs els avisos sobre publicitat, seguiment o serveis privatius. Un fitxer local pot no tenir avisos.
 - Revisa l’aplicació rebuda i confirma la instal·lació al rellotge o al televisor. Si Android t’ho demana, autoritza NexoDroid a instal·lar aplicacions desconegudes i torna a la pantalla de revisió.
 - Obre NexoDroid al receptor per gestionar-lo. **Mantén la connexió** permet que continuï disponible en segon pla. Consumeix més bateria i s’ha de tornar a activar després d’un reinici.
+
+### Si has instal·lat la versió de mòbil al rellotge
+
+**Encara tens NexoDroid 0.1.4?** Per a Haul, selecciona el rellotge i envia l’[APK de Wear OS 1.15.0 de Borja · Apps](https://borborborja.github.io/fdroid/repo/com.bor_devs.shoplist_11500_wear.apk) des de **Les meves apps → Tria un APK**. Comprova que ocupa 2,2 MB. Per detectar l’edició instal·lada, fes servir la [compilació 0.1.5](build.md#reproduce-a-published-release).
+
+A la versió 0.1.5, el nom de dalt indica el dispositiu de destinació. L’etiqueta **Per a Wear OS** identifica l’APK del rellotge. Si hi diu **Android genèric**, podria ser la versió de mòbil. Per veure també aquests APK en un repositori, tria **Totes les aplicacions**.
+
+1. Deixa l’aplicació instal·lada. Obre NexoDroid al rellotge i tria’l al mòbil.
+2. A **Repos**, comprova que la font estigui activa per a aquest rellotge. Prem **Sincronitza** i obre **Les meves apps → Actualitzacions**.
+3. En aplicacions com ara Haul, prem **Fes servir la versió de Wear OS**. Revisa l’APK, toca **Envia** i confirma la instal·lació al rellotge. Pots canviar d’edició encara que totes dues es diguin 1.15.0. El paquet i la signatura han de coincidir i el codi de versió no pot ser inferior.
+4. Comprova que a **Instal·lades** ara hi digui **Wear OS**. Si el rellotge encara té una versió anterior de NexoDroid i els codis coincideixen, obre la fitxa al mòbil i tria **Torna a instal·lar per a Wear OS**. Per detectar l’edició instal·lada, actualitza NexoDroid des de **Dispositius**.
+
+<table>
+  <tr><th width="33%">Fitxer local</th><th width="33%">Aplicació instal·lada</th><th width="34%">Confirmació al rellotge</th></tr>
+  <tr>
+    <td><img src="images/variant-choice-ca.png" alt="El mòbil ofereix la versió de Wear OS de Haul en comptes de l’APK genèric"></td>
+    <td><img src="images/variant-repair-ca.png" alt="Les meves apps detecta que la versió instal·lada és la d’Android genèric"></td>
+    <td align="center"><img src="images/variant-review-ca.png" alt="El rellotge mostra Haul per a Wear OS abans de la instal·lació"></td>
+  </tr>
+</table>
 
 ## Privacitat i llicència
 

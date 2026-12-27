@@ -162,20 +162,32 @@ import org.fweardroid.shared.R.string as S
             Heading(t(S.pending_install))
             LinearProgressIndicator()
         }
-        pending != null -> CenterPanel {
+        pending != null -> CenterPanel(compact = true) {
             val archive = pending.apk
-            Heading(t(S.review))
-            Text(archive.app.name, fontSize = 27.sp, color = Lime, fontWeight = FontWeight.SemiBold)
-            Text(archive.app.id + " · " + archive.versionLabel(device) + " · " + bytes(archive.file.length()))
-            Text(pending.repository.ifBlank { t(S.local_apk) } +
-                if (pending.from.isBlank()) "" else " · " + t(S.from_phone, pending.from))
+            val alternative = pending.alternative(library.catalog, Platform.TV)
+            Column(Modifier.focusable(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                SmallText(t(S.review))
+                Heading(archive.app.name)
+                Text(if (archive.dedicated) t(S.for_device, Platform.TV.label) else t(S.generic_apk),
+                    color = Mint, fontWeight = FontWeight.SemiBold)
+                if (!archive.dedicated) Text(t(S.mobile_warning, Platform.TV.label), color = Lime)
+                Text(archive.app.id + " · " + archive.versionLabel(device) + " · " + bytes(archive.file.length()))
+                Text(pending.repository.ifBlank { t(S.local_apk) } +
+                    if (pending.from.isBlank()) "" else " · " + t(S.from_phone, pending.from))
+            }
             if (!pending.officialSource) Text(t(S.external_source), color = Lime)
             if (pending.warnings.isNotEmpty()) Text(warningText(pending.warnings), Modifier.focusable(), color = Mint)
-            if (!device.canInstall) Text(t(S.permission_help))
+            if (alternative != null) Text(alternative.repo.title + " · " + alternative.info())
+            else if (!device.canInstall) Text(t(S.permission_help))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (!device.canInstall) TvButton(t(S.grant_settings), Icons.Rounded.Settings, auto = true, click = installAccess)
-                TvButton(t(S.install), Icons.Rounded.Download, auto = device.canInstall) { engine.install() }
-                TvButton(t(S.decline), Icons.Rounded.Close) { engine.decline() }
+                if (alternative != null) TvButton(t(S.use_variant, Platform.TV.label), Icons.Rounded.Tv, auto = true) {
+                    engine.useAlternative(pending, alternative)
+                } else if (!device.canInstall) TvButton(t(S.grant_settings), Icons.Rounded.Settings, auto = true, click = installAccess)
+                if (archive.dedicated) TvButton(t(S.install), Icons.Rounded.Download, auto = device.canInstall) { engine.install(pending) }
+                TvButton(t(S.decline), Icons.Rounded.Close, auto = device.canInstall && !archive.dedicated && alternative == null) { engine.decline() }
+                if (!archive.dedicated && alternative == null) {
+                    TvButton(t(S.install_anyway), Icons.Rounded.WarningAmber) { engine.install(pending) }
+                }
             }
             SmallText(t(S.signer) + " · " + archive.app.signer.chunked(8).joinToString(" ").ltr())
             SmallText(t(S.file_sha) + " · " + archive.hash.chunked(8).joinToString(" ").ltr(), Modifier.focusable())
@@ -210,7 +222,7 @@ import org.fweardroid.shared.R.string as S
                 if (managed.enabled) TvButton(t(S.explore), Icons.Rounded.Explore, auto = true) {
                     selectedRepo = ""
                     query = ""
-                    engine.searchOptions.value = SearchOptions(all = true, source = managed)
+                    engine.searchOptions.value = SearchOptions(source = managed)
                     page = Screen.SEARCH
                 }
                 TvButton(t(if (managed.enabled) S.disable else S.enable), Icons.Rounded.PowerSettingsNew, auto = !managed.enabled) {
@@ -360,13 +372,19 @@ import org.fweardroid.shared.R.string as S
                                 item { TvButton(t(S.full_index), Icons.Rounded.CloudDownload) { engine.catalog.complete() } }
                             }
                             items(library.updates) { row ->
-                                TvButton(row.app.name + " · " + row.versionLabel(), Icons.Rounded.Update) { show(row) }
+                                val variant = when {
+                                    row.changesVariant -> row.actionLabel()
+                                    row.variant == null -> t(S.generic_apk)
+                                    else -> Platform.TV.label
+                                }
+                                TvButton(row.app.name + " · " + variant + " · " + row.versionLabel(), Icons.Rounded.Update) { show(row) }
                             }
                             item { Heading(t(S.installed)) }
                             if (device.installed.isEmpty()) item { SmallText(t(S.no_installed)) }
                             items(device.installed) { app ->
                                 val row = library.rows.firstOrNull { it.app.id == app.id }
-                                TvButton(app.name + " · " + app.version, Icons.Rounded.Apps) {
+                                val variant = if (app.dedicated == true) Platform.TV.label else t(S.generic_apk)
+                                TvButton(app.name + " · " + variant + " · " + app.version, Icons.Rounded.Apps) {
                                     if (row != null) show(row) else context.openPackage(app.id)
                                 }
                             }
@@ -440,7 +458,12 @@ import org.fweardroid.shared.R.string as S
                 fontWeight = FontWeight.SemiBold, color = if (focused) Forest else Color.White, maxLines = 2,
                 overflow = TextOverflow.Ellipsis)
         }
-        Text(if (row.hasUpdate) t(S.update) else if (row.installed != null) t(S.up_to_date) else row.info(),
+        Text(when {
+            row.hasUpdate -> row.actionLabel()
+            row.variant == null || row.variantTooOld -> t(S.generic_apk)
+            row.installed != null -> t(S.up_to_date)
+            else -> row.info()
+        },
             color = if (focused) Forest else Mint, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
@@ -455,9 +478,11 @@ import org.fweardroid.shared.R.string as S
         Text(row.app.summary, fontSize = 19.sp)
         Text(row.repo.title + "   ·   " + row.info() + "   ·   " + row.app.license, color = Mint)
         if (!row.repo.usesOfficialKey) Text(t(S.external_source), color = Lime)
-        if (row.support(Platform.TV) != Support.NATIVE) Text(t(S.untested), color = Lime)
+        if (row.variant == null) Text(t(S.mobile_warning, Platform.TV.label), color = Lime)
+        else Text(t(S.for_device, Platform.TV.label), color = Mint)
+        if (row.variantTooOld) Text(t(S.err_downgrade), color = Lime)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (row.installed == null || row.hasUpdate) TvButton(t(if (row.hasUpdate) S.update else S.install),
+            if (row.installed == null || row.hasUpdate) TvButton(row.actionLabel(),
                 Icons.Rounded.Download, auto = true) { engine.download(row) }
             if (row.installed != null) TvButton(t(S.open), Icons.Rounded.Apps, auto = !row.hasUpdate) { context.openPackage(row.app.id) }
         }
@@ -503,10 +528,10 @@ import org.fweardroid.shared.R.string as S
     Text(title, fontSize = 30.sp, lineHeight = 34.sp, letterSpacing = (-.6).sp, fontWeight = FontWeight.SemiBold)
 }
 
-@Composable private fun CenterPanel(content: @Composable ColumnScope.() -> Unit) {
+@Composable private fun CenterPanel(compact: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(Modifier.widthIn(max = 690.dp).clip(RoundedCornerShape(30.dp)).background(colors.surfaceContainer)
-            .verticalScroll(rememberScrollState()).padding(34.dp),
-            verticalArrangement = Arrangement.spacedBy(17.dp), content = content)
+            .verticalScroll(rememberScrollState()).padding(if (compact) 24.dp else 34.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 11.dp else 17.dp), content = content)
     }
 }

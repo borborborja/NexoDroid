@@ -41,6 +41,12 @@
     <string name="suggested">Warto też sprawdzić</string>
     <string name="suggested_note">Te aplikacje pokazują zrzuty ekranu z %1$s, ale mogą wymagać innego pliku APK.</string>
     <string name="untested">Zgodność niepotwierdzona</string>
+    <string name="generic_apk">Ogólna wersja na Androida</string>
+    <string name="mobile_warning">To może być wersja na telefon. W pliku APK nie zadeklarowano obsługi %1$s.</string>
+    <string name="send_anyway">Mimo to chcę wysłać ten plik APK</string>
+    <string name="install_anyway">Zainstaluj mimo to</string>
+    <string name="use_variant">Użyj wersji na %1$s</string>
+    <string name="reinstall_variant">Zainstaluj ponownie wersję na %1$s</string>
     <string name="all_apps">Wszystkie aplikacje</string>
     <string name="native_only">Tylko aplikacje dedykowane</string>
     <string name="all_note">Obejmuje aplikacje na telefon. Niektóre mogą być trudne w obsłudze na tym ekranie.</string>
@@ -201,6 +207,7 @@
     <string name="err_invalid_apk">Wybierz podpisany, samodzielny APK. Pakiety dzielone nie są obsługiwane.</string>
     <string name="err_wrong_device">To nie jest wybrany typ urządzenia.</string>
     <string name="err_downgrade">Nowsza wersja jest już zainstalowana.</string>
+    <string name="err_variant">Wersja dla tego urządzenia jest już zainstalowana. Nie można jej zastąpić ogólnym plikiem APK na Androida.</string>
     <string name="err_incompatible">Ten APK nie jest zgodny z urządzeniem.</string>
     <string name="err_install_failed">Android nie mógł zainstalować tej aplikacji.</string>
     <string name="err_permission">Instalacja zablokowana. Sprawdź uprawnienie w ustawieniach.</string>

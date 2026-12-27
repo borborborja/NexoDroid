@@ -85,14 +85,14 @@ class RepositoryPresetsTest {
         assertEquals(32, full.repos.size)
     }
 
-    @Test fun browsingAnAlternativeRevealsItsOwnBuildWithoutChangingGeneralPriority() {
+    @Test fun browsingAnAlternativePreservesPriorityAcrossPublishers() {
         val device = Device.preview(Platform.WEAR)
         val option = Sources().alternatives(Platform.WEAR).single { it.url.contains("/wear/") }
         val repo = option.copy(enabled = true)
         val signer = "a".repeat(64)
         val apk = Blob("/app.apk", "b".repeat(64), 100)
         val general = Release(apk, "1.0", 1, signers = listOf(signer))
-        val watch = general.copy(code = 2, features = listOf(WATCH))
+        val watch = general.copy(code = 2, features = listOf(WATCH), signers = listOf("c".repeat(64)))
         val app = App("org.example.watch", "Phone", "", 0, listOf(general))
         val dedicated = app.copy(name = "Watch", releases = listOf(watch))
         val catalogs = listOf(Repo.OFFICIAL to listOf(app), repo to listOf(dedicated))
@@ -107,7 +107,7 @@ class RepositoryPresetsTest {
         assertTrue(rankCatalogs(catalogs, Device.preview(Platform.TV), repo.key).focused.isEmpty())
         assertTrue(rankCatalogs(listOf(option to listOf(dedicated)), device, option.key).focused.isEmpty())
 
-        val installed = Installed(app.id, "Installed", 1, "1.0", signer)
+        val installed = Installed(app.id, "Installed", 1, "1.0", watch.signers.single())
         val target = device.copy(installed = listOf(installed))
         val update = rankCatalogs(catalogs, target, repo.key)
         assertTrue(update.preferred.single().hasUpdate)

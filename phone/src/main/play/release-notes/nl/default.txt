@@ -1,1 +1,1 @@
-Kies per apparaat alternatieve pakketbronnen. Ze zijn standaard uitgeschakeld. Controleer de vingerafdruk en schakel alleen vertrouwde bronnen in. De instellingen en prioriteit van je bestaande bronnen blijven behouden.
+Controleer voor de installatie of een APK voor Wear OS of Android TV is. Pakketbronnen openen met het apparaatfilter aan. Je krijgt een waarschuwing als het de telefoonversie kan zijn. In Mijn apps kun je ook bij een gelijk versienummer naar de juiste uitvoering wisselen.

@@ -25,6 +25,11 @@ const val OFFICIAL_PIN = "43238d512c1e5eb2d6569f4a3afbf5523418b82e0a3ed1552770ab
 val SHA256 = Regex("[0-9a-f]{64}")
 val PACKAGE = Regex("[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+")
 
+fun Platform.declaredBy(features: Collection<String>) = when (this) {
+    Platform.WEAR -> WATCH in features
+    Platform.TV -> LEANBACK in features || TV in features
+}
+
 fun ByteArray.hex() = joinToString("") { (it.toInt() and 255).toString(16).padStart(2, '0') }
 fun ByteArray.sha256() = MessageDigest.getInstance("SHA-256").digest(this).hex()
 fun File.sha256() = inputStream().use { it.digest() }
@@ -46,7 +51,11 @@ fun String.searchKey(): String = Normalizer.normalize(lowercase(), Normalizer.Fo
     .replace(combiningMarks, "")
 
 @Serializable
-data class Installed(val id: String, val name: String, val code: Long, val version: String, val signer: String)
+data class Installed(
+    val id: String, val name: String, val code: Long, val version: String, val signer: String,
+    // Relative to the receiver. Older peers and saved inventories have no manifest information.
+    val dedicated: Boolean? = null
+)
 
 @Serializable
 data class Device(
@@ -155,14 +164,11 @@ data class Release(
     val warnings: List<String> = emptyList(),
     val permissions: List<String> = emptyList()
 ) {
-    fun dedicated(platform: Platform) = when (platform) {
-        Platform.WEAR -> WATCH in features
-        Platform.TV -> LEANBACK in features || TV in features
-    }
+    fun dedicated(platform: Platform) = platform.declaredBy(features)
 
     fun compatible(target: Device): Boolean {
-        if (target.platform == Platform.TV && WATCH in features) return false
-        if (target.platform == Platform.WEAR && (TV in features || LEANBACK in features)) return false
+        if (target.platform == Platform.TV && dedicated(Platform.WEAR)) return false
+        if (target.platform == Platform.WEAR && dedicated(Platform.TV)) return false
         if (target.api > 0 && (target.api < minApi || maxApi > 0 && target.api > maxApi)) return false
         if (target.abis.isNotEmpty() && abis.isNotEmpty() && abis.none { it in target.abis }) return false
         return target.features.isEmpty() || features.all { it in target.features }
@@ -190,7 +196,7 @@ data class App(
 
     fun best(target: Device, installed: Installed? = null): Release? {
         // A phone build can have a higher version code than its watch counterpart.
-        val dedicated = releases.any { it.dedicated(target.platform) }
+        val dedicated = installed?.dedicated == true || releases.any { it.dedicated(target.platform) }
         return releases.asSequence()
             .filter { (!dedicated || it.dedicated(target.platform)) && it.compatible(target) }
             .filter { installed == null || installed.signer.isNotEmpty() && installed.signer in it.signers }
@@ -204,7 +210,13 @@ data class Listing(val app: App, val repo: Repo, val release: Release, val insta
     // Built on the catalog worker. Typing and sorting must not normalize the entire index per key.
     val titleKey = app.name.searchKey()
     internal val searchText = "$titleKey ${app.id} ${app.summary} ${app.author} ${app.categories.joinToString()}".searchKey()
-    val hasUpdate get() = installed != null && release.code > installed.code
+    val variant = Platform.entries.firstOrNull(release::dedicated)
+    // Some publishers give both APKs the same version code. Offer repair once, only when
+    // the receiver actually reported an Android build without the target declaration.
+    val changesVariant get() = variant != null && installed?.dedicated == false && release.code >= installed.code
+    val variantTooOld get() = variant != null && installed?.dedicated == false && release.code < installed.code
+    val hasUpdate get() = installed != null && (release.code > installed.code || changesVariant)
+    val canReinstall get() = variant != null && installed != null && installed.dedicated == null && release.code == installed.code
     fun support(platform: Platform) = when {
         release.dedicated(platform) -> Support.NATIVE
         app.shots(platform).isNotEmpty() -> Support.SUGGESTED
@@ -237,6 +249,15 @@ data class CatalogListings(
     // Never switch publishers underneath an open details screen after a refresh.
     fun find(id: String, key: String) = focused.firstOrNull { it.app.id == id && it.repo.key == key }
         ?: preferred.firstOrNull { it.app.id == id && it.repo.key == key }
+
+    /** A local APK and a repository build can share a name without sharing a publisher. */
+    fun alternative(id: String, signer: String, platform: Platform): Listing? {
+        if (!signer.matches(SHA256)) return null
+        return (preferred.asSequence() + focused.asSequence()).firstOrNull {
+            it.app.id == id && it.variant == platform && it.release.signers.singleOrNull() == signer &&
+                (it.installed == null || it.release.code >= it.installed.code)
+        }
+    }
 }
 
 fun listings(catalogs: List<Pair<Repo, List<App>>>, target: Device) =
@@ -254,9 +275,12 @@ fun rankCatalogs(catalogs: List<Pair<Repo, List<App>>>, target: Device, focus: S
             val previous = result[app.id]
             val row = Listing(app, repo, release, local)
             if (repo.key == focus) focused.add(row)
-            // The first enabled repository wins a package name. Only an installed signer can
-            // authorize a higher version from another source. Never cross form factors on update.
-            if (previous == null || (local != null && release.code > previous.release.code &&
+            // Within one publisher a matching screen takes precedence over a generic APK,
+            // even if the generic file is newer. Preserve source priority across publishers.
+            val signer = release.signers.singleOrNull()
+            val betterVariant = previous != null && previous.variant == null && row.variant == target.platform &&
+                (local != null || signer != null && signer.matches(SHA256) && signer == previous.release.signers.singleOrNull())
+            if (previous == null || betterVariant || (local != null && release.code > previous.release.code &&
                     row.support(target.platform) <= previous.support(target.platform))) {
                 result[app.id] = row
             }

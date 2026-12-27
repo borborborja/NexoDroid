@@ -41,6 +41,12 @@
     <string name="suggested">इन्हें भी देखें</string>
     <string name="suggested_note">इन ऐप में %1$s के स्क्रीनशॉट हैं, लेकिन इनके लिए किसी दूसरे APK की ज़रूरत पड़ सकती है।</string>
     <string name="untested">संगतता की पुष्टि नहीं हुई है</string>
+    <string name="generic_apk">सामान्य Android</string>
+    <string name="mobile_warning">यह फ़ोन वाला वर्शन हो सकता है। इस APK में %1$s के लिए सपोर्ट का ज़िक्र नहीं है।</string>
+    <string name="send_anyway">फिर भी यह APK भेजें</string>
+    <string name="install_anyway">फिर भी इंस्टॉल करें</string>
+    <string name="use_variant">%1$s वाला वर्शन इस्तेमाल करें</string>
+    <string name="reinstall_variant">%1$s के लिए फिर से इंस्टॉल करें</string>
     <string name="all_apps">सभी ऐप</string>
     <string name="native_only">सिर्फ़ इस डिवाइस के लिए बने ऐप</string>
     <string name="all_note">इनमें फ़ोन के ऐप भी हैं। इस स्क्रीन पर कुछ ऐप इस्तेमाल करना मुश्किल हो सकता है।</string>
@@ -201,6 +207,7 @@
     <string name="err_invalid_apk">हस्ताक्षर किया हुआ स्वतंत्र APK चुनें। विभाजित पैकेज काम नहीं करते।</string>
     <string name="err_wrong_device">यह चुने गए प्रकार का डिवाइस नहीं है।</string>
     <string name="err_downgrade">नया वर्शन पहले से इंस्टॉल है।</string>
+    <string name="err_variant">इस डिवाइस के लिए बना वर्शन पहले से इंस्टॉल है। इसकी जगह सामान्य Android APK इंस्टॉल नहीं किया जा सकता।</string>
     <string name="err_incompatible">यह APK इस डिवाइस पर काम नहीं करता।</string>
     <string name="err_install_failed">Android इस ऐप को इंस्टॉल नहीं कर सका।</string>
     <string name="err_permission">इंस्टॉल करने से रोक दिया गया। सेटिंग में अनुमति जाँचें।</string>

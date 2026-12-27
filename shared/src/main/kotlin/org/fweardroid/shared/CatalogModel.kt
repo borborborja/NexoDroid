@@ -59,6 +59,8 @@ class CatalogModel(private val context: Context, private val scope: CoroutineSco
     fun refresh(key: CatalogQuery, force: Boolean = false, full: Boolean = false) {
         val (target, sources, all) = key
         if (!force && key == current && (library.value.ready || load?.isActive == true)) return
+        // A publisher may have added a device-specific APK since the last background check.
+        val opening = key.focus.takeIf { it.isNotEmpty() && it != current?.focus }
         if (key != current) library.value = Library()
         current = key
         load?.cancel()
@@ -104,7 +106,8 @@ class CatalogModel(private val context: Context, private val scope: CoroutineSco
                     val now = System.currentTimeMillis()
                     val needFull = full || key.needsFull(repo)
                     val missing = results[repo] == null || needFull && results[repo]?.header?.complete != true
-                    if (!force && !missing && now - lastChecked.getLong(repo.key, 0) in 0 until TimeUnit.HOURS.toMillis(6)) continue
+                    if (!force && !missing && repo.key != opening &&
+                        now - lastChecked.getLong(repo.key, 0) in 0 until TimeUnit.HOURS.toMillis(6)) continue
                     task.ensureActive()
                     try {
                         val changed = selected.sync(repo, needFull) { transfer ->

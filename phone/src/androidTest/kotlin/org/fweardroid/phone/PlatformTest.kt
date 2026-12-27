@@ -7,6 +7,7 @@ import org.fweardroid.core.*
 import org.fweardroid.shared.CatalogModel
 import org.fweardroid.shared.CatalogQuery
 import org.fweardroid.shared.LocalIdentity
+import org.fweardroid.shared.Library
 import org.fweardroid.shared.localized
 import org.fweardroid.shared.ownPackage
 import org.fweardroid.shared.supportedLanguages
@@ -157,6 +158,57 @@ class PlatformTest {
         assertEquals(apk.app, context.inspectForReceiver(file, target, offer = apk.offer()).app)
         file.writeText("a file with an apk extension")
         expect(Issue.INVALID_APK) { context.inspectForReceiver(file, target) }
+    }
+
+    @Test fun aGenericArchiveCannotMasqueradeAsAWatchApkOrOverwriteOne() {
+        val target = Device.preview(Platform.WEAR)
+        val file = File(InstrumentationRegistry.getInstrumentation().context.applicationInfo.sourceDir)
+        val generic = context.inspectForReceiver(file, target)
+        val app = generic.app
+        assertFalse(generic.dedicated)
+        val release = Release(Blob("/app.apk", generic.hash, file.length()), app.version, app.code,
+            signers = listOf(app.signer), features = listOf(WATCH))
+        val row = Listing(App(app.id, app.name, "", 0, listOf(release)), Repo.OFFICIAL, release, null)
+        expect(Issue.INCOMPATIBLE) { context.inspectForReceiver(file, target, row) }
+        val native = target.copy(installed = listOf(app.copy(dedicated = true)))
+        expect(Issue.WRONG_VARIANT) { context.inspectForReceiver(file, native) }
+        expect(Issue.WRONG_VARIANT) { context.inspectForReceiver(file, native, offer = generic.offer()) }
+        assertFalse(context.inspectForReceiver(file, target.copy(installed = listOf(app.copy(dedicated = false)))).dedicated)
+    }
+
+    @Test fun aScreenSwitchKeepsThePublicVersionWhenOnlyTheInternalCodesDiffer() = embedded(Platform.WEAR) { file ->
+        val target = Device.preview(Platform.WEAR)
+        val parsed = context.inspectForReceiver(file, target)
+        val wear = parsed.copy(app = parsed.app.copy(version = "1.91.0", code = 1000176))
+        val phone = wear.app.copy(code = 176, dedicated = false)
+        val release = Release(Blob("/wear.apk", wear.hash, file.length()), wear.app.version, wear.app.code,
+            signers = listOf(wear.app.signer), features = listOf(WATCH))
+        val row = Listing(App(phone.id, "Rumb", "", 0, listOf(release)), Repo.OFFICIAL, release, phone)
+        assertEquals("1.91.0".ltr(), row.versionLabel())
+        assertEquals(row.versionLabel(), wear.versionLabel(target.copy(installed = listOf(phone))))
+        assertEquals("176 → 1000176".ltr(), row.copy(installed = phone.copy(dedicated = true)).versionLabel())
+    }
+
+    @Test fun aSharedPhoneApkCanRedirectToAReviewedBuildByTheSameSigner() = embedded(Platform.WEAR) { file ->
+        val target = Device.preview(Platform.WEAR)
+        val archive = context.inspectForReceiver(file, target)
+        val app = archive.app
+        val watch = Release(Blob("/wear.apk", archive.hash, file.length()), app.version, app.code,
+            signers = listOf(app.signer), features = listOf(WATCH))
+        val row = Listing(App(app.id, app.name, "", 0, listOf(watch)), Repo.OFFICIAL, watch, null)
+        val library = Library(CatalogListings(listOf(row)))
+        val correct = Selection(archive = archive, pin = "one")
+        val mobile = correct.copy(archive = archive.copy(dedicated = false))
+        assertTrue(correct.dedicated(Platform.WEAR))
+        assertNull(correct.alternative(library, Platform.WEAR))
+        assertFalse(mobile.dedicated(Platform.WEAR))
+        assertEquals(row, mobile.alternative(library, Platform.WEAR))
+        assertNull(mobile.alternative(library, Platform.TV))
+        assertNull(mobile.alternative(Library(), Platform.WEAR))
+        val other = mobile.copy(archive = archive.copy(dedicated = false, app = app.copy(signer = "b".repeat(64))))
+        assertNull(other.alternative(library, Platform.WEAR))
+        val catalog = Selection(row.copy(release = watch.copy(features = emptyList())), pin = "one")
+        assertEquals(row, catalog.alternative(library, Platform.WEAR))
     }
 
     @Test fun packagedTranslationsAndDeviceKeyAreAvailable() {

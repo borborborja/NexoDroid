@@ -41,6 +41,12 @@
     <string name="suggested">Beste aukera batzuk</string>
     <string name="suggested_note">Aplikazio hauek %1$s plataformako irudiak dituzte, baina agian beste APK bat behar dute.</string>
     <string name="untested">Bateragarritasuna ez dago baieztatuta</string>
+    <string name="generic_apk">Android orokorra</string>
+    <string name="mobile_warning">Mugikorrerako bertsioa izan daiteke. APKak ez du adierazten %1$s sistemarekin bateragarria denik.</string>
+    <string name="send_anyway">Hala ere, APK hau bidali nahi dut</string>
+    <string name="install_anyway">Instalatu hala ere</string>
+    <string name="use_variant">Erabili %1$s sistemarako bertsioa</string>
+    <string name="reinstall_variant">Berrinstalatu %1$s sistemarako</string>
     <string name="all_apps">Aplikazio guztiak</string>
     <string name="native_only">Gailurako berariazkoak soilik</string>
     <string name="all_note">Telefonoko aplikazioak ere badaude. Baliteke batzuk pantaila honetan erabiltzea zaila izatea.</string>
@@ -201,6 +207,7 @@
     <string name="err_invalid_apk">Aukeratu sinatutako APK independente bat. Ez dira zatitutako paketeak onartzen.</string>
     <string name="err_wrong_device">Gailua ez da aukeratutako motakoa.</string>
     <string name="err_downgrade">Bertsio berriago bat instalatuta dago.</string>
+    <string name="err_variant">Gailu honetarako bertsioa instalatuta daukazu. Android APK orokor batek ezin du ordeztu.</string>
     <string name="err_incompatible">APK hau ez da bateragarria gailuarekin.</string>
     <string name="err_install_failed">Android-ek ezin izan du aplikazioa instalatu.</string>
     <string name="err_permission">Instalazioa blokeatuta dago. Begiratu baimena ezarpenetan.</string>

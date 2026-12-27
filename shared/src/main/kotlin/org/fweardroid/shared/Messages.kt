@@ -53,6 +53,7 @@ import org.fweardroid.shared.R.string as S
     Issue.WRONG_DEVICE -> S.err_wrong_device
     Issue.DOWNGRADE -> S.err_downgrade
     Issue.INCOMPATIBLE -> S.err_incompatible
+    Issue.WRONG_VARIANT -> S.err_variant
     Issue.INSTALL_FAILED -> S.err_install_failed
     Issue.PERMISSION -> S.err_permission
     Issue.ADB_PAIR -> S.err_adb_pair

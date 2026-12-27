@@ -1,1 +1,1 @@
-Wähle für jedes Gerät alternative Paketquellen aus. Sie sind standardmäßig deaktiviert. Prüfe den Fingerabdruck und aktiviere nur vertrauenswürdige Quellen. Einstellungen und Priorität deiner bisherigen Quellen bleiben erhalten.
+Prüfe vor der Installation, ob eine APK für Wear OS oder Android TV vorgesehen ist. Beim Öffnen einer Quelle ist der Gerätefilter aktiv. Eine Warnung weist auf mögliche Smartphone-Versionen hin. Unter „Meine Apps“ kannst du auch bei gleicher Versionsnummer zur passenden Variante wechseln.

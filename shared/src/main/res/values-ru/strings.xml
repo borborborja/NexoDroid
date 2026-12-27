@@ -41,6 +41,12 @@
     <string name="suggested">Ещё рекомендуем</string>
     <string name="suggested_note">У этих приложений есть снимки экрана для %1$s, но может потребоваться другой APK.</string>
     <string name="untested">Совместимость не подтверждена</string>
+    <string name="generic_apk">Обычная версия Android</string>
+    <string name="mobile_warning">Это может быть версия для телефона. В APK не указана поддержка %1$s.</string>
+    <string name="send_anyway">Всё равно отправить этот APK</string>
+    <string name="install_anyway">Всё равно установить</string>
+    <string name="use_variant">Использовать версию для %1$s</string>
+    <string name="reinstall_variant">Переустановить для %1$s</string>
     <string name="all_apps">Все приложения</string>
     <string name="native_only">Только для этого типа устройств</string>
     <string name="all_note">Показаны и приложения для телефонов. Некоторыми из них может быть неудобно пользоваться на этом экране.</string>
@@ -201,6 +207,7 @@
     <string name="err_invalid_apk">Выберите подписанный самостоятельный APK. Разделённые пакеты не поддерживаются.</string>
     <string name="err_wrong_device">Тип устройства отличается от выбранного.</string>
     <string name="err_downgrade">Уже установлена более новая версия.</string>
+    <string name="err_variant">Уже установлена версия для этого устройства. Заменить её обычным APK для Android нельзя.</string>
     <string name="err_incompatible">Этот APK несовместим с устройством.</string>
     <string name="err_install_failed">Android не удалось установить приложение.</string>
     <string name="err_permission">Установка заблокирована. Проверьте разрешение в настройках.</string>

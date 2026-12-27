@@ -83,12 +83,17 @@ fun PackageInfo.details(pm: PackageManager): Installed {
 }
 
 @Suppress("DEPRECATION")
+private fun PackageInfo.requiredFeatures() = reqFeatures.orEmpty()
+    .filter { it.flags and FeatureInfo.FLAG_REQUIRED != 0 }.mapNotNull { it.name }
+
+@Suppress("DEPRECATION")
 fun Context.inventory(platform: Platform): Device {
     val pm = packageManager
-    val installed = pm.getInstalledPackages(signingFlag).asSequence()
+    val installed = pm.getInstalledPackages(signingFlag or PackageManager.GET_CONFIGURATIONS).asSequence()
         .filter { it.packageName != packageName &&
             (it.applicationInfo?.flags?.and(ApplicationInfo.FLAG_SYSTEM) ?: 0) == 0 }
-        .map { it.details(pm) }.sortedBy { it.name.lowercase() }.toList()
+        .map { it.details(pm).copy(dedicated = platform.declaredBy(it.requiredFeatures())) }
+        .sortedBy { it.name.lowercase() }.toList()
     val features = pm.systemAvailableFeatures.mapNotNull { it.name }.toSet()
     return Device(modelName, platform, Build.VERSION.SDK_INT, Build.SUPPORTED_ABIS.toList(),
         features, installed, pm.canRequestPackageInstalls(), pm.getPackageInfo(packageName, 0).versionCode)
@@ -108,9 +113,7 @@ private fun PackageInfo.metadata(pm: PackageManager, file: File): ApkMetadata {
     info.sourceDir = file.absolutePath
     info.publicSourceDir = file.absolutePath
     require(splitNames.isNullOrEmpty()) { Issue.INVALID_APK.name }
-    return ApkMetadata(details(pm), info.minSdkVersion,
-        reqFeatures.orEmpty().filter { it.flags and FeatureInfo.FLAG_REQUIRED != 0 }.mapNotNull { it.name },
-        requestedPermissions.orEmpty().toList())
+    return ApkMetadata(details(pm), info.minSdkVersion, requiredFeatures(), requestedPermissions.orEmpty().toList())
 }
 
 @Suppress("DEPRECATION")
@@ -148,7 +151,11 @@ fun Context.inspectApk(
     val build = Release(Blob("", hash, file.length()), entry.version, entry.code, minApi = metadata.minApi,
         abis = abis, features = metadata.features)
     require(build.compatible(device)) { Issue.INCOMPATIBLE.name }
+    val dedicated = build.dedicated(device.platform)
+    // Neither a misleading index nor an old controller can silently replace a native app.
+    require(dedicated || expected?.variant == null) { Issue.INCOMPATIBLE.name }
+    require(dedicated || before?.dedicated != true) { Issue.WRONG_VARIANT.name }
     return Archive(file, entry, hash, metadata.permissions
         .filter { it.startsWith("android.permission.") }.map { it.removePrefix("android.permission.") },
-        build.dedicated(device.platform))
+        dedicated)
 }

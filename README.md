@@ -46,7 +46,9 @@ The screenshots above are from Android emulators running the apps. The project s
 
 Already installed the separate watch or TV APK? Use step 4, including for the first phone. The [illustrated setup guide](docs/setup.md) covers QR images, manual codes, manufacturer differences and reconnection.
 
-**Adding a repository?** Choose the device and open **Repos**. In 0.1.4, [alternative repositories](docs/setup.md#alternative-repositories) are off by default. Review a source and its fingerprint before choosing **Enable**. To add your own source, paste the full F-Droid link, including the fingerprint. After saving, use **Explore** on its card to see its apps, including phone builds. [How to verify and browse a repository](docs/setup.md#add-a-custom-repository).
+**Adding a repository?** Choose the device and open **Repos**. [Alternative repositories](docs/setup.md#alternative-repositories) are off by default. Review a source and its fingerprint before choosing **Enable**. To add your own source, paste the full F-Droid link, including the fingerprint. After saving, use **Explore** on its card. [How to verify and browse a repository](docs/setup.md#add-a-custom-repository).
+
+**Installed the phone version on a watch?** In the [0.1.5 source build](docs/build.md#reproduce-a-published-release), **My apps** can switch to a Wear OS build even when the version numbers match. [Check the APK and fix a wrong installation](docs/setup.md#choosing-the-right-apk).
 
 ## One phone, several devices. One TV, several phones.
 

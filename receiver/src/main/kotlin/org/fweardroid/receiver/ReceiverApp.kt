@@ -50,7 +50,10 @@ data class SearchOptions(val all: Boolean = false, val source: Repo? = null) {
     val key get() = source?.key.orEmpty()
 }
 data class Review(val apk: Archive, val from: String, val repository: String, val warnings: List<String>,
-                  val officialSource: Boolean)
+                  val officialSource: Boolean) {
+    fun alternative(catalog: CatalogListings, platform: Platform) =
+        if (apk.dedicated) null else catalog.alternative(apk.app.id, apk.app.signer, platform)
+}
 
 class ReceiverEngine(val app: ReceiverApp) : TargetHost {
     val platform = Platform.entries.single { it.packageId == app.packageName }
@@ -96,6 +99,7 @@ class ReceiverEngine(val app: ReceiverApp) : TargetHost {
                     val installed = if (apk.app.id == app.packageName) app.ownPackage()
                         else device.installed.firstOrNull { it.id == apk.app.id }
                     if (installed != null && installed.code >= apk.app.code && installed.signer == apk.app.signer &&
+                        (installed.dedicated == null || installed.dedicated == apk.dedicated) &&
                         receipt.value?.outcome == Outcome.INSTALLING) {
                         finishInstall(true)
                     } else {
@@ -368,8 +372,14 @@ class ReceiverEngine(val app: ReceiverApp) : TargetHost {
         if (abandon && id >= 0) runCatching { app.packageManager.packageInstaller.abandonSession(id) }
     }
 
-    @Synchronized fun install() {
-        val item = review.value ?: return
+    @Synchronized fun useAlternative(item: Review, row: Listing) {
+        if (review.value != item || item.alternative(catalog.library.value.catalog, platform) != row) return
+        decline()
+        download(row)
+    }
+
+    @Synchronized fun install(item: Review) {
+        if (review.value != item || item.alternative(catalog.library.value.catalog, platform) != null) return
         if (receipt.value?.outcome == Outcome.INSTALLING || !preparing.compareAndSet(false, true)) return
         progress.value = Transfer(Stage.INSTALL)
         scope.launch(Dispatchers.IO) {

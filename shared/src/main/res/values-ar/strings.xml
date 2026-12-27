@@ -41,6 +41,12 @@
     <string name="suggested">قد تعجبك أيضًا</string>
     <string name="suggested_note">تعرض هذه التطبيقات صورًا من %1$s، لكنها قد تحتاج إلى ملف APK مختلف.</string>
     <string name="untested">التوافق غير مؤكد</string>
+    <string name="generic_apk">أندرويد عام</string>
+    <string name="mobile_warning">قد تكون هذه نسخة الهاتف. لا يذكر ملف APK دعم %1$s.</string>
+    <string name="send_anyway">أريد إرسال ملف APK رغم ذلك</string>
+    <string name="install_anyway">تثبيت على أي حال</string>
+    <string name="use_variant">استخدام نسخة %1$s</string>
+    <string name="reinstall_variant">إعادة تثبيت نسخة %1$s</string>
     <string name="all_apps">كل التطبيقات</string>
     <string name="native_only">التطبيقات المخصّصة فقط</string>
     <string name="all_note">تشمل تطبيقات الهاتف. قد يصعب استخدام بعضها على هذه الشاشة.</string>
@@ -201,6 +207,7 @@
     <string name="err_invalid_apk">اختر ملف APK مستقلًا وموقّعًا. الحزم المجزّأة غير مدعومة.</string>
     <string name="err_wrong_device">هذا ليس نوع الجهاز المختار.</string>
     <string name="err_downgrade">يوجد إصدار أحدث مثبت بالفعل.</string>
+    <string name="err_variant">النسخة المخصّصة لهذا الجهاز مثبّتة بالفعل. لا يمكن استبدالها بملف APK عام لأندرويد.</string>
     <string name="err_incompatible">ملف APK هذا غير متوافق مع الجهاز.</string>
     <string name="err_install_failed">تعذّر على Android تثبيت التطبيق.</string>
     <string name="err_permission">التثبيت محظور. تحقّق من الإذن في الإعدادات.</string>

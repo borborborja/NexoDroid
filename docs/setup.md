@@ -6,7 +6,7 @@ Start by installing [**NexoDroid for the phone**](https://github.com/borborborja
 
 ## Upgrading from F-WearDroid
 
-1. Install `NexoDroid-0.1.4-phone.apk` over your existing phone app. Keep the installed app and its data. Each additional phone can update separately.
+1. Install the new phone APK over your existing phone app. Keep the installed app and its data. Each additional phone can update separately.
 2. Open the installed app on the linked watch or TV. Connect the phone to the same trusted network. On your phone open **Devices** and choose **Update NexoDroid** on the receiver's card.
 3. Check the destination and confirm on the phone. Approve the APK on the watch or TV and confirm the Android update. The old name can still appear during this step.
 4. Open NexoDroid again on the receiver. The devices reconnect using the existing keys. The update button disappears after synchronization. Repeat for your other receivers.
@@ -101,9 +101,30 @@ Review the request, enable installation from this source in Android if prompted,
 
 <p align="center"><img src="images/app.png" width="31%" alt="Immich Wear details, screenshots, package name and install action on the phone"> &nbsp; <img src="images/review.png" width="40%" alt="The watch requests review of the APK received from the phone"></p>
 
+### Choosing the right APK
+
+**Still on NexoDroid 0.1.4?** For Haul, select your watch and send the [Wear OS 1.15.0 APK from Borja · Apps](https://borborborja.github.io/fdroid/repo/com.bor_devs.shoplist_11500_wear.apk) through **My apps → Choose an APK**. Check the 2.2 MB file size. Use the [0.1.5 build](build.md#reproduce-a-published-release) to detect the installed edition.
+
+In 0.1.5, check the device name at the top and the APK label below the app name. **Made for Wear OS** and **Made for Android TV** refer to the build. **Standard Android** means the APK may be a phone build. The device label comes from declared features. An icon, version number or screenshot alone cannot identify the right file.
+
+If you picked a phone APK and NexoDroid finds the corresponding build in an enabled source, choose **Use the Wear OS version** or **Use the Android TV version**. Check the source, size and version in the new review before sending. If there is no match, only proceed with a standard Android file if you intend to try it on that screen.
+
+**Already installed a phone app on a watch?** Keep the app installed. Open NexoDroid on the watch. On the phone, select that watch, enable the publisher’s repository, refresh and check **My apps → Updates**. A switch may appear even when both APKs share a version number. After approval, open the app on the watch and check that **My apps** now shows **Wear OS**. Android still requires the installed signer and blocks downgrades.
+
+With an older receiver, open the app’s details and use **Reinstall for Wear OS** if the version codes match. For automatic detection, update the receiver from **Devices** and open it again.
+
+<table>
+  <tr><th width="33%">Choose the watch APK</th><th width="34%">Check the file on the watch</th><th width="33%">Verify the installed edition</th></tr>
+  <tr>
+    <td><img src="images/variant-choice-en.png" alt="Haul 1.15.0 has a 4.3 MB standard APK and a 2.2 MB Wear OS APK. Use the Wear OS version is offered."></td>
+    <td align="center"><img src="images/variant-review-en.png" alt="Wear OS shows Haul, Made for Wear OS, 1.15.0, 2.2 MB and the repository"></td>
+    <td><img src="images/variant-installed-en.png" alt="My apps confirms Haul for Wear OS 1.15.0 with no pending update"></td>
+  </tr>
+</table>
+
 ## 4. Updates and repositories
 
-Open **My apps** and refresh. On the watch, a green dot on the updates button means an update is available. Check the old and new versions before approving the installation. If both builds use the same name, the app shows the Android version codes. A newer stable version must match the installed signing certificate and the target's basic requirements. A signing key change or missing repository metadata can prevent an update from appearing.
+Open **My apps** and refresh. On the watch, a green dot on the updates button means an update or a change of edition is available. Check the old and new versions before approving the installation. Ordinary updates with the same version name show the Android version codes. A change of edition keeps the public version name visible. A newer stable version must match the installed signing certificate and the target's basic requirements. A signing key change or missing repository metadata can prevent an update from appearing.
 
 When the starter index cannot cover an installed app, **Check the full catalog** fetches the complete index. The official index used during testing was about 76 MiB before compression. Allow time and free storage. The store retains a compact copy. After the first full download, it can apply smaller signed updates when the repository provides them and Android retains the cache.
 
@@ -135,7 +156,7 @@ From 0.1.4, **Repos → Alternative repositories** offers these sources without 
 
 1. Select a source and check the URL, the selected device and the SHA-256 fingerprint against the publisher’s information. Each publisher decides which apps to include.
 2. Choose **Enable**. The device adds the source after existing repositories and checks its signed index. You can turn it off at any time using its switch. Removing it makes it available again as an inactive option.
-3. Use **Explore** on the saved source to include phone builds. Some repositories have few or no dedicated watch or TV apps. If an app is available from several sources, this view shows the selected source’s build for a new install. The general catalog keeps the configured priority. For installed apps all views use the same compatible update candidate.
+3. Use **Explore** on the saved source. Starting in 0.1.5, the device filter is on by default. Choose **All apps** to include phone builds. Some repositories have few or no dedicated watch or TV apps. A source view shows that publisher’s build for a new install. For installed apps all views use the same compatible update candidate.
 
 If you already added the same address, the existing name, fingerprint, switch and position take precedence. An update never adds it twice or turns it on again.
 
@@ -164,7 +185,7 @@ If you already added the same address, the existing name, fingerprint, switch an
 
 The package count from verification includes every app in the signed index. **All apps** includes phone builds whose compatibility with the screen is unconfirmed. Android version, hardware requirements and installed signatures still apply. Some apps need a touchscreen or a larger display.
 
-Tap a repository to inspect its fingerprint and change priority. The first enabled source takes priority for a new app. Removing a source keeps installed apps. If another phone edits the list at the same time and you see a conflict, refresh and review the list before trying again.
+Tap a repository to inspect its fingerprint and change priority. The first enabled source takes priority across publishers. For the same package and signing certificate, the device build takes precedence over a standard Android APK. Removing a source keeps installed apps. If another phone edits the list at the same time and you see a conflict, refresh and review the list before trying again.
 
 ## Troubleshooting
 

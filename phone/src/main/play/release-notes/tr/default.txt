@@ -1,1 +1,1 @@
-Her cihaz için alternatif depolar seçin. Bu depolar varsayılan olarak kapalıdır. Parmak izini kontrol edin ve yalnızca güvendiğiniz kaynakları etkinleştirin. Mevcut depolarınızın ayarları ve öncelikleri korunur.
+Yüklemeden önce APK dosyasının Wear OS veya Android TV için olup olmadığını kontrol edin. Depolar cihaz filtresi açık olarak açılır. Telefon sürümü olabilecek dosyalar için uyarı gösterilir. Sürüm numarası aynı olsa bile Uygulamalarım bölümünden uygun sürüme geçebilirsiniz.

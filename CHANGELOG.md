@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.5](docs/releases/v0.1.5.md) · Choose the right APK
+
+- Open repositories with the device filter on and check the selected source for new builds. Keep phone apps available under **All apps**.
+- Label the APK separately from the destination. Warn about possible phone versions in search, local file transfers and installation reviews. Offer a matching build from the same signer for separate review.
+- Detect the installed variant on the receiver. **My apps** can replace a generic APK with the watch or TV edition at the same version code. Keep the existing signer and downgrade checks.
+- Prevent a generic APK from replacing a dedicated installation. Ask for explicit confirmation when trying standard Android apps. Translate the controls and release notes into all 20 languages.
+
 ## [0.1.4](https://github.com/borborborja/NexoDroid/releases/tag/v0.1.4) · Optional repositories
 
 - Choose Borja · Apps, Guardian Project, IzzyOnDroid, KDE or NewPipe on a watch or TV. Wear OS also offers Hale’s stable watch repository. All alternatives start disabled.

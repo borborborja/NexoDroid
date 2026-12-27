@@ -1,1 +1,1 @@
-Escolle repositorios alternativos para cada dispositivo. Están desactivados por defecto. Comproba a pegada e activa só as fontes nas que confíes. Os teus repositorios manteñen a configuración e a prioridade.
+Comproba se o APK é para Wear OS ou Android TV antes de instalar. Os repositorios ábrense co filtro do dispositivo. Verás un aviso se o APK podería ser para móbil. As miñas aplicacións permite cambiar á edición axeitada aínda que coincidan os números de versión.

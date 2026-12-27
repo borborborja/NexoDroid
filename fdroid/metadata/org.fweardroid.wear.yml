@@ -13,9 +13,9 @@ Repo: https://github.com/borborborja/NexoDroid.git
 Binaries: https://github.com/borborborja/NexoDroid/releases/download/v%v/NexoDroid-%v-wear.apk
 
 Builds:
-  - versionName: 0.1.4
-    versionCode: 6
-    commit: v0.1.4
+  - versionName: 0.1.5
+    versionCode: 7
+    commit: v0.1.5
     subdir: receiver
     gradle:
       - wear
@@ -25,5 +25,5 @@ AllowedAPKSigningKeys: 308917e09425ac73ab08152157820373b88ec11d793aa0dc1cf3747ff
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
 UpdateCheckData: build.gradle.kts|versionCode\s*=\s*(\d+)|.|versionName\s*=\s*"(.*)"
-CurrentVersion: 0.1.4
-CurrentVersionCode: 6
+CurrentVersion: 0.1.5
+CurrentVersionCode: 7

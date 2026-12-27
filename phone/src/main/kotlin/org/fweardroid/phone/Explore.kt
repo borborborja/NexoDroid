@@ -69,6 +69,16 @@ data class Filters(val sort: Int = 0, val native: Boolean = false, val category:
             modifier = Modifier.padding(horizontal = 18.dp))
     }
     LazyColumn(Modifier.fillMaxSize(), scroll, contentPadding = PaddingValues(bottom = 24.dp)) {
+        if (filters.repo.isNotBlank()) item {
+            FlowRow(Modifier.padding(horizontal = 18.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(!filters.all, { vm.filter(filters.copy(all = false)) },
+                    label = { Text(platform.label) },
+                    leadingIcon = { Icon(platform.icon, null, Modifier.size(18.dp)) })
+                FilterChip(filters.all, { vm.filter(filters.copy(all = true, native = false)) },
+                    label = { Text(t(S.all_apps)) },
+                    leadingIcon = { Icon(Icons.Rounded.Apps, null, Modifier.size(18.dp)) })
+            }
+        }
         if (dest.link == null) {
             item {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 3.dp),
@@ -87,13 +97,16 @@ data class Filters(val sort: Int = 0, val native: Boolean = false, val category:
             CircularProgressIndicator() } }
         if (rows.isEmpty() && library.ready) item {
             EmptyBlock(Icons.Rounded.SearchOff, t(if (library.rows.isEmpty()) S.empty_catalog else S.no_results))
+            if (filters.repo.isNotBlank() && !filters.all) {
+                SmallText(t(S.all_apps) + " · " + t(S.all_note), Modifier.padding(horizontal = 20.dp))
+            }
         }
         if (filters.all || query.isNotBlank()) {
             if (rows.isNotEmpty()) item {
                 ListHeading(t(if (filters.all) S.all_apps else S.explore), rows.size)
                 if (filters.all) SmallText(t(S.all_note), Modifier.padding(horizontal = 20.dp, vertical = 5.dp))
             }
-            appRows(rows, dest, details, install, true)
+            appRows(rows, dest, details, install)
         } else {
             if (dedicated.isNotEmpty()) item { ListHeading(native, dedicated.size) }
             appRows(dedicated, dest, details, install)
@@ -103,7 +116,7 @@ data class Filters(val sort: Int = 0, val native: Boolean = false, val category:
             }
             appRows(suggested, dest, details, install)
         }
-        if (!filters.all && library.ready && !filters.native) item {
+        if (!filters.all && library.ready && !filters.native && filters.repo.isEmpty()) item {
             OutlinedButton({ vm.filter(filters.copy(all = true)) }, Modifier.padding(18.dp).fillMaxWidth()) { Text(t(S.all_apps)) }
         }
     }
@@ -231,8 +244,7 @@ data class Filters(val sort: Int = 0, val native: Boolean = false, val category:
     }
 }
 
-fun LazyListScope.appRows(rows: List<Listing>, dest: Destination, details: (Listing) -> Unit, install: (Listing) -> Unit,
-                          showSupport: Boolean = false) {
+fun LazyListScope.appRows(rows: List<Listing>, dest: Destination, details: (Listing) -> Unit, install: (Listing) -> Unit) {
     items(rows, key = { it.app.id }) { row ->
         Row(Modifier.fillMaxWidth().clickable { details(row) }.padding(start = 19.dp, end = 13.dp, top = 12.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -241,19 +253,42 @@ fun LazyListScope.appRows(rows: List<Listing>, dest: Destination, details: (List
                 Text(row.app.name, fontSize = 17.sp, lineHeight = 21.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     fontWeight = FontWeight.Medium, letterSpacing = (-.2).sp)
                 SmallText(row.app.summary.ifEmpty { row.app.id }, lines = 2)
-                val version = if (row.hasUpdate) row.versionLabel() else row.info()
-                Text(if (showSupport && row.support(dest.target.platform) != Support.NATIVE) t(S.untested) else version,
-                    style = MaterialTheme.typography.labelMedium, color = colors.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                val variant = row.variant
+                val tint = if (variant == null) colors.error else colors.primary
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Icon(variant?.icon ?: Icons.Rounded.WarningAmber, null, Modifier.size(16.dp), tint = tint)
+                    val info = when {
+                        variant == null -> t(S.generic_apk) + " · " + row.versionLabel()
+                        row.changesVariant -> t(S.use_variant, variant.label) + " · " + row.versionLabel()
+                        else -> variant.label + " · " + row.info()
+                    }
+                    Text(info, style = MaterialTheme.typography.labelMedium, color = tint,
+                        maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
             }
-            if (dest.link == null) {
+            if (dest.link == null || row.variant == null || row.canReinstall || row.variantTooOld) {
                 Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, t(S.details), tint = colors.outline)
             } else if (row.installed != null && !row.hasUpdate) {
                 Icon(Icons.Rounded.CheckCircle, t(S.up_to_date), tint = colors.primary)
             } else {
                 FilledTonalIconButton({ install(row) }, enabled = dest.connected) {
                     Icon(if (row.hasUpdate) Icons.Rounded.Update else Icons.Rounded.FileDownload,
-                        t(if (row.hasUpdate) S.update else S.install))
+                        row.actionLabel())
                 }
+            }
+        }
+    }
+}
+
+@Composable fun VariantNotice(platform: Platform, dedicated: Boolean) {
+    Surface(color = if (dedicated) colors.primaryContainer else colors.errorContainer, shape = MaterialTheme.shapes.medium) {
+        Row(Modifier.fillMaxWidth().padding(14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Icon(if (dedicated) platform.icon else Icons.Rounded.WarningAmber, null, Modifier.size(24.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(if (dedicated) t(S.for_device, platform.label) else t(S.generic_apk),
+                    style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                if (!dedicated) Text(t(S.mobile_warning, platform.label), style = MaterialTheme.typography.bodyMedium)
             }
         }
     }
@@ -274,15 +309,18 @@ fun LazyListScope.appRows(rows: List<Listing>, dest: Destination, details: (List
             }
         }
         Text(app.summary, style = MaterialTheme.typography.bodyLarge)
-        if (row.support(dest.target.platform) != Support.NATIVE) Notice(t(S.untested))
+        VariantNotice(dest.target.platform, row.variant == dest.target.platform)
+        if (row.variantTooOld) Notice(t(S.err_downgrade))
         if (dest.link != null && !dest.connected) SmallText(t(S.open_target))
+        if (dest.link != null) SmallText(t(S.send_to, dest.title))
         Button(install, Modifier.fillMaxWidth().heightIn(min = 52.dp), enabled = dest.link == null ||
-            dest.connected && (row.installed == null || row.hasUpdate)) {
+            dest.connected && (row.installed == null || row.hasUpdate || row.canReinstall)) {
             Icon(if (dest.link == null) Icons.Rounded.AddLink else Icons.Rounded.FileDownload, null)
             Spacer(Modifier.width(10.dp))
             Text(when {
                 dest.link == null -> t(S.connect)
-                row.hasUpdate -> t(S.update)
+                row.variantTooOld -> t(S.install)
+                row.hasUpdate || row.canReinstall -> row.actionLabel()
                 row.installed != null -> t(S.up_to_date)
                 else -> t(S.install) + "  ·  " + bytes(row.release.file.bytes)
             })

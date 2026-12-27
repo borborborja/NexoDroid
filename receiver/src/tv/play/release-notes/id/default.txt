@@ -1,1 +1,1 @@
-Pilih repositori alternatif untuk setiap perangkat. Semuanya dinonaktifkan secara default. Periksa sidik jari dan aktifkan hanya sumber yang Anda percayai. Pengaturan dan prioritas repositori Anda tetap sama.
+Periksa apakah APK dibuat untuk Wear OS atau Android TV sebelum menginstal. Repositori dibuka dengan filter perangkat aktif. Peringatan muncul bila APK mungkin untuk ponsel. Aplikasi saya menawarkan versi yang sesuai meskipun nomor versinya sama.

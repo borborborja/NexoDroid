@@ -4,6 +4,20 @@
 
 This is an emulator-tested preview. We used local Android SDK virtual devices, real Android package installers and repository data. The screenshots in this repository were captured from the running applications. The hardware, camera lens and power behavior of a retail device remain unverified.
 
+## Choosing the right APK · 0.1.5
+
+We tested signed APKs with an Android 14 phone, a 454 × 454 Wear OS 6 watch and an Android TV API 36 emulator. We used local port forwarding to connect the emulator networks. The phone retained its two links when updated from 0.1.4. Both receivers accepted the bundled update from the phone and retained their original installation times.
+
+| Test | Result |
+| --- | --- |
+| Reproduce the mistake | With 0.1.4, we sent the Haul 1.14.1 phone APK to the watch as a local file. Its setup screen was clipped. After enabling the current Borja · Apps index, the phone offered Haul 1.15.0. Updating opened the Wear OS activity and kept the Android installation time. |
+| Same package, signer and code | The two Haul 1.15.0 APKs share code 11500. Version 0.1.4 reported no updates with the phone build installed. The updated phone offered manual reinstallation for the older receiver. After updating the watch, both devices detected the wrong variant. |
+| File picker and local watch store | Selecting the same Haul phone APK offered the separate 2.2 MB watch download. After a second review, Android installed the exact published watch APK. Repeating the change directly on the watch also matched its SHA-256 digest. The repair disappeared after each installation. Sending the generic file over the watch edition was blocked. |
+| Same name, different codes | Rumb 1.91.0 switched from the phone APK (176) to the watch APK (1000176). The installed digest matched the repository and Android kept the original installation time. |
+| Other standard APKs | The phone required an explicit choice before sending an APK without a known device edition. On the watch the prominent action was to decline. The TV remote initially focused **Decline**. We declined both requests and checked that neither package was installed. |
+
+These are package installation tests. We did not pair the Wear OS emulator to a Google account or test Haul list synchronization with a physical phone. Preserving an Android installation does not establish that the two editions use the same internal data format.
+
 ## Optional repositories · 0.1.4
 
 We tested the signed phone APK on Android 14 and updated Wear OS 6 and Android TV API 36 from 0.1.3 through **Devices → Update NexoDroid**. The emulator networks used local port forwarding. The original installation times, phone links and repository lists survived. The three installed APKs matched the signed release files.

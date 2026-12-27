@@ -41,6 +41,12 @@
     <string name="suggested">També et poden interessar</string>
     <string name="suggested_note">Aquestes aplicacions mostren imatges de %1$s, però poden necessitar un altre APK.</string>
     <string name="untested">Compatibilitat sense confirmar</string>
+    <string name="generic_apk">Android genèric</string>
+    <string name="mobile_warning">Podria ser la versió de mòbil. L’APK no indica compatibilitat amb %1$s.</string>
+    <string name="send_anyway">Vull enviar aquest APK igualment</string>
+    <string name="install_anyway">Instal·la igualment</string>
+    <string name="use_variant">Fes servir la versió de %1$s</string>
+    <string name="reinstall_variant">Torna a instal·lar per a %1$s</string>
     <string name="all_apps">Totes les aplicacions</string>
     <string name="native_only">Només aplicacions específiques</string>
     <string name="all_note">Inclou aplicacions de mòbil. Algunes poden ser difícils de fer servir en aquesta pantalla.</string>
@@ -201,6 +207,7 @@
     <string name="err_invalid_apk">Tria un APK únic i signat. Els paquets dividits no són compatibles.</string>
     <string name="err_wrong_device">No és el tipus de dispositiu triat.</string>
     <string name="err_downgrade">Ja hi ha instal·lada una versió més nova.</string>
+    <string name="err_variant">Ja tens la versió per a aquest dispositiu. Un APK d’Android genèric no la pot substituir.</string>
     <string name="err_incompatible">Aquest APK no és compatible amb el dispositiu.</string>
     <string name="err_install_failed">Android no ha pogut instal·lar l\'aplicació.</string>
     <string name="err_permission">Instal·lació bloquejada. Revisa el permís a Configuració.</string>

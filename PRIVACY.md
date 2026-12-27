@@ -4,7 +4,7 @@ NexoDroid has no account system, advertising SDK, behavioral analytics, hosted p
 
 ## What stays on the devices
 
-- **Phone.** The app stores your theme, language, device aliases, chosen receiver, paired certificate fingerprints, last network addresses and the most recent snapshot of each receiver. A snapshot includes device capabilities, installed user app names, package IDs, versions, signing certificate hashes, repositories and the most recent installation result.
+- **Phone.** The app stores your theme, language, device aliases, chosen receiver, paired certificate fingerprints, last network addresses and the most recent snapshot of each receiver. A snapshot includes device capabilities, installed user app names, package IDs, versions, signing certificate hashes, repositories and the most recent installation result. Since 0.1.5, it also records whether each installed app declares support for that screen.
 - **Watch and TV.** The app stores its own repositories, their signing fingerprints, an authorization list with phone names and certificate fingerprints, the last installation result and any APK awaiting review. A pending file can survive a restart so you can finish reviewing it. Accepting a successful installation or declining a review removes the staged file.
 - **All devices.** The app stores compact catalogs, compressed package data for incremental updates, verified icons and screenshots locally. Removing a repository stops future refreshes for that device. A cached index or image can remain on disk until app storage is cleared or the cache is evicted. Private link keys are created with Android Keystore. Automatic backup is disabled and the app excludes its stored files and preferences from cloud backup and device transfer.
 

@@ -60,7 +60,9 @@ import java.util.Locale
             val app = installed.firstOrNull { it.id == receipt.packageId }
             val title = when {
                 receipt.packageId == dest.target.platform.packageId -> t(S.app_name)
-                receipt.outcome == Outcome.INSTALLED && app != null -> app.name + " · " + app.version.ltr()
+                receipt.outcome == Outcome.INSTALLED && app != null -> listOfNotNull(app.name,
+                    app.dedicated?.let { if (it) dest.target.platform.label else t(S.generic_apk) },
+                    app.version.ltr()).joinToString(" · ")
                 else -> receipt.packageId.ltr()
             }
             Box(Modifier.padding(16.dp)) { Notice(result + "\n" + title) }
@@ -92,7 +94,13 @@ import java.util.Locale
                 AppIcon(row, 46.dp, app.name)
                 Column(Modifier.weight(1f)) {
                     Text(app.name, fontWeight = FontWeight.Medium)
-                    SmallText(app.version + " · " + (row?.repo?.title ?: app.id), lines = 2)
+                    app.dedicated?.let { dedicated ->
+                        Text(if (dedicated) dest.target.platform.label else t(S.generic_apk),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (dedicated) colors.primary else colors.onSurfaceVariant)
+                    }
+                    val matching = row?.takeIf { !it.changesVariant && !it.variantTooOld }
+                    SmallText(app.version + " · " + (matching?.repo?.title ?: app.id), lines = 2)
                 }
                 if (row?.hasUpdate == true) Icon(Icons.Rounded.Update, t(S.update), tint = colors.primary)
             }
@@ -111,25 +119,48 @@ import java.util.Locale
     }
 }
 
-@Composable fun SendDialog(choice: Selection, dest: Destination, vm: PhoneModel) {
+@Composable fun SendDialog(choice: Selection, dest: Destination, library: Library, vm: PhoneModel) {
     val local = choice.archive
     val row = choice.row
     val hash = row?.release?.file?.hash ?: local!!.hash
-    AlertDialog(onDismissRequest = vm::discardSelection, icon = { Icon(dest.target.platform.icon, null) },
-        title = { Text(t(S.send_to, dest.title)) },
+    val platform = dest.target.platform
+    val dedicated = choice.dedicated(platform)
+    val alternative = remember(choice, library.catalog, platform) { choice.alternative(library, platform) }
+    var allowGeneric by remember(choice, alternative) { mutableStateOf(false) }
+    AlertDialog(onDismissRequest = vm::discardSelection,
+        title = { Text(t(S.send_to, dest.title), style = MaterialTheme.typography.titleLarge) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.verticalScroll(remember(choice) { ScrollState(0) }), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val id = row?.app?.id ?: local!!.app.id
                 val title = if (choice.companionUpdate) t(S.app_name) else row?.app?.name ?: local!!.app.name.takeUnless { it == id }
                     ?: dest.target.installed.firstOrNull { it.id == id }?.name ?: id
                 Text(title, style = if (title == id) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge)
                 if (title != id) SmallText(id.ltr())
                 if (!dest.connected) Notice(t(S.open_target))
+                VariantNotice(platform, dedicated)
                 Text((row?.repo?.title ?: t(S.local_apk)) + " · " + (row?.versionLabel() ?: local!!.versionLabel(dest.target)) +
                     " · " + bytes(row?.release?.file?.bytes ?: local!!.file.length()))
+                if (alternative != null) {
+                    Surface(shape = MaterialTheme.shapes.medium, color = colors.primaryContainer) {
+                        Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Icon(platform.icon, null)
+                            Column {
+                                Text(t(S.for_device, platform.label), style = MaterialTheme.typography.titleSmall)
+                                Text(alternative.repo.title + " · " + alternative.info(), style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                } else if (!dedicated) {
+                    Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small)
+                        .toggleable(allowGeneric, role = Role.Checkbox, onValueChange = { allowGeneric = it }),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Checkbox(allowGeneric, onCheckedChange = null, modifier = Modifier.padding(10.dp))
+                        Text(t(S.send_anyway), Modifier.weight(1f).padding(vertical = 12.dp))
+                    }
+                }
                 if (choice.companionUpdate) Notice(t(S.companion_note))
                 else if (row?.repo?.usesOfficialKey != true) Notice(t(S.external_source))
-                if (row?.support(dest.target.platform) != Support.NATIVE && local?.dedicated != true) Notice(t(S.untested))
                 if (row?.release?.warnings?.isNotEmpty() == true) SmallText(warningText(row.release.warnings))
                 Fingerprint(t(S.file_sha), hash)
                 if (local != null) {
@@ -141,8 +172,17 @@ import java.util.Locale
                 }
             }
         }, confirmButton = {
-            Button(vm::send, enabled = dest.connected && dest.selected == choice.pin) {
-                Text(t(if (choice.companionUpdate || row?.hasUpdate == true) S.update else S.send))
+            val connected = dest.connected && dest.selected == choice.pin
+            if (alternative != null) {
+                Button({ vm.choose(alternative) }, enabled = connected) {
+                    Text(t(S.use_variant, platform.label))
+                }
+            } else Button({ vm.send(choice, allowGeneric) }, enabled = connected && (dedicated || allowGeneric)) {
+                Text(when {
+                    choice.companionUpdate -> t(S.update)
+                    row?.hasUpdate == true && !row.changesVariant -> t(S.update)
+                    else -> t(S.send)
+                })
             }
         }, dismissButton = { TextButton(vm::discardSelection) { Text(t(S.cancel)) } })
 }

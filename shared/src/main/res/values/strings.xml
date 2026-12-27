@@ -41,6 +41,12 @@
     <string name="suggested">Also worth exploring</string>
     <string name="suggested_note">These apps show %1$s images but may need a different APK.</string>
     <string name="untested">Compatibility unconfirmed</string>
+    <string name="generic_apk">Standard Android</string>
+    <string name="mobile_warning">This could be the phone version. The APK does not declare support for %1$s.</string>
+    <string name="send_anyway">Send this APK anyway</string>
+    <string name="install_anyway">Install anyway</string>
+    <string name="use_variant">Use the %1$s version</string>
+    <string name="reinstall_variant">Reinstall for %1$s</string>
     <string name="all_apps">All apps</string>
     <string name="native_only">Only dedicated apps</string>
     <string name="all_note">Includes phone apps. Some may be hard to use on this screen.</string>
@@ -201,6 +207,7 @@
     <string name="err_invalid_apk">Choose a signed standalone APK. Split packages are not supported.</string>
     <string name="err_wrong_device">This is not the selected type of device.</string>
     <string name="err_downgrade">A newer version is already installed.</string>
+    <string name="err_variant">The installed app is already built for this device. A standard Android APK cannot replace it.</string>
     <string name="err_incompatible">This APK is incompatible with the device.</string>
     <string name="err_install_failed">Android could not install this app.</string>
     <string name="err_permission">Installation blocked. Check the permission in Settings.</string>

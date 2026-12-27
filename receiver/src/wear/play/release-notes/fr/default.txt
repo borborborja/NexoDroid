@@ -1,1 +1,1 @@
-Choisissez des dépôts alternatifs pour chaque appareil. Ils sont désactivés par défaut. Vérifiez l’empreinte et activez uniquement les dépôts de confiance. Vos dépôts actuels conservent leurs réglages et leur priorité.
+Vérifiez si un APK est prévu pour Wear OS ou Android TV avant de l’installer. Le filtre de l’appareil est actif à l’ouverture d’un dépôt. Une alerte signale les versions possibles pour téléphone. Mes applis propose la bonne édition même à numéro de version égal.

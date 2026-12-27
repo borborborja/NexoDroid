@@ -29,7 +29,16 @@ data class Destination(
 }
 
 data class Selection(val row: Listing? = null, val archive: Archive? = null, val pin: String,
-                     val companionUpdate: Boolean = false)
+                     val companionUpdate: Boolean = false) {
+    fun dedicated(platform: Platform) = archive?.dedicated ?: (row?.variant == platform)
+
+    fun alternative(library: Library, platform: Platform): Listing? {
+        if (dedicated(platform)) return null
+        val id = archive?.app?.id ?: row?.app?.id ?: return null
+        val signer = archive?.app?.signer ?: row?.release?.signers?.singleOrNull() ?: return null
+        return library.catalog.alternative(id, signer, platform)
+    }
+}
 data class Found(val repo: Repo, val count: Int, val provided: Boolean, val devicePin: String)
 
 class PhoneModel(private val app: Application) : AndroidViewModel(app) {
@@ -338,6 +347,7 @@ class PhoneModel(private val app: Application) : AndroidViewModel(app) {
 
     fun choose(row: Listing) {
         val link = destination.value.link ?: return
+        selection.value?.archive?.file?.delete()
         selection.value = Selection(row, pin = link.pin)
     }
 
@@ -387,10 +397,12 @@ class PhoneModel(private val app: Application) : AndroidViewModel(app) {
         viewModelScope.launch(Dispatchers.IO) { token.cancel() }
     }
 
-    fun send() = work(Stage.SEND) {
-        val chosen = checkNotNull(selection.value)
+    fun send(chosen: Selection, allowGeneric: Boolean) = work(Stage.SEND) {
+        require(selection.value == chosen) { Issue.REPO_CONFLICT.name }
         val link = checkNotNull(destination.value.link) { Issue.CONNECTION.name }
         require(link.pin == chosen.pin) { Issue.WRONG_DEVICE.name }
+        val platform = link.state.device.platform
+        require(chosen.dedicated(platform) || allowGeneric) { Issue.INCOMPATIBLE.name }
         val row = chosen.row
         val file = chosen.archive?.file ?: File.createTempFile("out-", ".apk", app.cacheDir)
         val stop = TransferStop()
@@ -403,6 +415,15 @@ class PhoneModel(private val app: Application) : AndroidViewModel(app) {
                 stop.checkActive()
                 busy.value = Transfer(Stage.VALIDATE)
                 app.inspectForReceiver(file, link.state.device, row)
+            }
+            // A refresh can finish during review or download. Never substitute APKs after
+            // confirmation. Require a fresh review when a matching build became available.
+            if (!archive.dedicated) {
+                val latest = catalog.library.value.catalog
+                require(latest.alternative(archive.app.id, archive.app.signer, platform) == null &&
+                    (row == null || latest.find(row.app.id, row.repo.key)?.release?.file?.hash == archive.hash)) {
+                    Issue.REPO_CONFLICT.name
+                }
             }
             lock(link.pin).withLock {
                 val updated = withContext(Dispatchers.IO) {

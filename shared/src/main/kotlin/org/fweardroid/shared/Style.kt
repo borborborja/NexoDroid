@@ -78,18 +78,27 @@ fun shortTime(value: Long): String = DateFormat.getDateTimeInstance(DateFormat.S
 @Composable fun bytes(value: Long) = Formatter.formatShortFileSize(LocalContext.current, value)
 @Composable fun Transfer.text() = t(stage.label()) + item.takeIf { it.isNotBlank() }?.let { " · $it" }.orEmpty()
 
-// Two builds may share a version name. Show the codes when the names would hide an update.
-private fun versionLabel(before: Installed?, name: String, code: Long): String {
+// A device switch is already labelled. Keep the public version visible in that case.
+// For regular updates use codes when matching names would hide a version change.
+private fun versionLabel(before: Installed?, name: String, code: Long, dedicated: Boolean): String {
     val next = name.ifBlank { code.toString() }
     if (before == null || before.code >= code) return next.ltr()
     val previous = before.version.ifBlank { before.code.toString() }
+    if (previous == next && dedicated && before.dedicated == false) return next.ltr()
     return (if (previous == next) "${before.code} → $code" else "$previous → $next").ltr()
 }
 
-fun Listing.versionLabel() = versionLabel(installed, release.version, release.code)
+fun Listing.versionLabel() = versionLabel(installed, release.version, release.code, variant != null)
 fun Archive.versionLabel(device: Device) =
-    versionLabel(device.installed.firstOrNull { it.id == app.id }, app.version, app.code)
+    versionLabel(device.installed.firstOrNull { it.id == app.id }, app.version, app.code, dedicated)
 @Composable fun Listing.info() = versionLabel() + "   ·   " + bytes(release.file.bytes)
+
+@Composable fun Listing.actionLabel() = when {
+    changesVariant -> t(S.use_variant, checkNotNull(variant).label)
+    canReinstall -> t(S.reinstall_variant, checkNotNull(variant).label)
+    hasUpdate -> t(S.update)
+    else -> t(S.install)
+}
 
 /** Leave outstanding requests visible. A completed transfer is a temporary notification. */
 @Composable fun Receipt?.visibleNotice(): Receipt? {

@@ -41,6 +41,12 @@
     <string name="suggested">こちらもおすすめ</string>
     <string name="suggested_note">%1$s のスクリーンショットがあるアプリです。別の APK が必要な場合があります。</string>
     <string name="untested">互換性は未確認です</string>
+    <string name="generic_apk">汎用 Android 版</string>
+    <string name="mobile_warning">スマートフォン版の可能性があります。この APK には %1$s 対応の記載がありません。</string>
+    <string name="send_anyway">この APK をそのまま送信する</string>
+    <string name="install_anyway">このままインストール</string>
+    <string name="use_variant">%1$s 版を使用</string>
+    <string name="reinstall_variant">%1$s 版を再インストール</string>
     <string name="all_apps">すべてのアプリ</string>
     <string name="native_only">専用アプリのみ</string>
     <string name="all_note">スマートフォン向けのアプリも含まれます。この画面では使いにくい場合があります。</string>
@@ -201,6 +207,7 @@
     <string name="err_invalid_apk">署名済みの単体 APK を選択してください。分割パッケージはサポートしていません。</string>
     <string name="err_wrong_device">選択した種類のデバイスではありません。</string>
     <string name="err_downgrade">新しいバージョンがすでにインストールされています。</string>
+    <string name="err_variant">この端末向けのアプリはすでにインストール済みです。汎用 Android 版の APK では置き換えられません。</string>
     <string name="err_incompatible">この APK はデバイスに対応していません。</string>
     <string name="err_install_failed">Android でこのアプリをインストールできませんでした。</string>
     <string name="err_permission">インストールがブロックされました。設定で権限を確認してください。</string>

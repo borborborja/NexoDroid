@@ -1,1 +1,1 @@
-Escolha repositórios alternativos para cada dispositivo. Eles vêm desativados por padrão. Confira a impressão digital e ative apenas as fontes em que você confia. Seus repositórios mantêm as configurações e a prioridade.
+Confira se o APK foi feito para Wear OS ou Android TV antes de instalar. Os repositórios abrem com o filtro do dispositivo. Um aviso indica se o APK pode ser para celular. Em Meus apps, você pode trocar para a edição correta mesmo se o número da versão for igual.

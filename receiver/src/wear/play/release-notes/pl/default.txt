@@ -1,1 +1,1 @@
-Wybierz alternatywne repozytoria dla każdego urządzenia. Domyślnie są wyłączone. Sprawdź odcisk klucza i włącz tylko zaufane źródła. Ustawienia i priorytety obecnych repozytoriów pozostają bez zmian.
+Przed instalacją sprawdź, czy APK jest przeznaczony na Wear OS lub Android TV. Repozytoria otwierają się z filtrem urządzenia. Jeśli APK może być wersją na telefon, zobaczysz ostrzeżenie. W sekcji Moje aplikacje możesz wybrać właściwą wersję nawet przy takim samym numerze.

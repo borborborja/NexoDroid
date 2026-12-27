@@ -236,7 +236,7 @@ private fun Phone(vm: PhoneModel, theme: Int, onTheme: (Int) -> Unit, onLanguage
                         Tab.DEVICES -> DeviceScreen(dest, vm, linkDevice, sendApk, onSelect = { vm.select(it); tab = Tab.EXPLORE })
                         Tab.REPOS -> ReposScreen(dest, library, vm, linkDevice, { page = Page.REPO }) { repo ->
                             query = ""
-                            vm.filter(Filters(repo = repo.key, all = true))
+                            vm.filter(Filters(repo = repo.key))
                             tab = Tab.EXPLORE
                         }
                     }
@@ -297,7 +297,7 @@ private fun Phone(vm: PhoneModel, theme: Int, onTheme: (Int) -> Unit, onLanguage
                     TextButton(vm::cancelTransfer) { Text(t(S.cancel)) }
                 }
             })
-    } else selection?.let { choice -> SendDialog(choice, dest, vm) }
+    } else selection?.let { choice -> SendDialog(choice, dest, library, vm) }
     if (success) AlertDialog(onDismissRequest = { success = false }, icon = { Icon(Icons.Rounded.CheckCircle, null) },
         title = { Text(t(S.linked)) }, text = { Text(t(S.turn_off)) },
         confirmButton = { Button({ success = false }) { Text(t(S.done)) } })

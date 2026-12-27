@@ -41,6 +41,12 @@
     <string name="suggested">Ook het bekijken waard</string>
     <string name="suggested_note">Deze apps tonen beelden van %1$s, maar hebben mogelijk een andere APK nodig.</string>
     <string name="untested">Compatibiliteit niet bevestigd</string>
+    <string name="generic_apk">Algemene Android-versie</string>
+    <string name="mobile_warning">Dit kan de telefoonversie zijn. De APK vermeldt geen ondersteuning voor %1$s.</string>
+    <string name="send_anyway">Deze APK toch sturen</string>
+    <string name="install_anyway">Toch installeren</string>
+    <string name="use_variant">Versie voor %1$s gebruiken</string>
+    <string name="reinstall_variant">Opnieuw installeren voor %1$s</string>
     <string name="all_apps">Alle apps</string>
     <string name="native_only">Alleen apps voor dit apparaat</string>
     <string name="all_note">Bevat ook telefoonapps. Sommige zijn lastig te gebruiken op dit scherm.</string>
@@ -201,6 +207,7 @@
     <string name="err_invalid_apk">Kies één ondertekende, zelfstandige APK. Gesplitste pakketten worden niet ondersteund.</string>
     <string name="err_wrong_device">Dit is niet het geselecteerde apparaattype.</string>
     <string name="err_downgrade">Er is al een nieuwere versie geïnstalleerd.</string>
+    <string name="err_variant">De versie voor dit apparaat is al geïnstalleerd. Een algemene Android-APK kan deze niet vervangen.</string>
     <string name="err_incompatible">Deze APK is niet compatibel met het apparaat.</string>
     <string name="err_install_failed">Android kon deze app niet installeren.</string>
     <string name="err_permission">Installatie geblokkeerd. Controleer het recht in Instellingen.</string>

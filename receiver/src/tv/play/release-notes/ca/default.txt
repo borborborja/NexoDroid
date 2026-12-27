@@ -1,1 +1,1 @@
-Tria repositoris alternatius per a cada dispositiu. Estan desactivats per defecte. Comprova l’empremta i activa només les fonts en què confiïs. Els teus repositoris conserven la configuració i la prioritat.
+Comprova si l’APK és per a Wear OS o Android TV abans d’instal·lar-lo. Els repositoris s’obren amb el filtre del dispositiu. Si l’APK podria ser de mòbil, veuràs un avís. A Les meves apps pots triar l’edició adequada encara que coincideixin els números de versió.

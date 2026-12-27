@@ -1,1 +1,1 @@
-Choose alternative repositories for each device. They are off by default. Review the fingerprint and enable only the sources you trust. Your current repositories keep their settings and priority.
+See which APK is for Wear OS or Android TV before you install. Repositories open with device filters on. Standard Android files show a phone-version warning. My apps offers the matching build even when the version numbers are the same.

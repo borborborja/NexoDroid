@@ -41,6 +41,12 @@
     <string name="suggested">Keşfetmeye değer</string>
     <string name="suggested_note">Bu uygulamalarda %1$s ekran görüntüleri var ancak farklı bir APK gerekebilir.</string>
     <string name="untested">Uyumluluk doğrulanmadı</string>
+    <string name="generic_apk">Genel Android sürümü</string>
+    <string name="mobile_warning">Bu, telefon sürümü olabilir. APK dosyasında %1$s desteği belirtilmemiş.</string>
+    <string name="send_anyway">Bu APK dosyasını yine de gönder</string>
+    <string name="install_anyway">Yine de yükle</string>
+    <string name="use_variant">%1$s sürümünü kullan</string>
+    <string name="reinstall_variant">%1$s için yeniden yükle</string>
     <string name="all_apps">Tüm uygulamalar</string>
     <string name="native_only">Yalnızca bu cihaz türüne özel olanlar</string>
     <string name="all_note">Telefon uygulamalarını da içerir. Bazılarının bu ekranda kullanımı zor olabilir.</string>
@@ -201,6 +207,7 @@
     <string name="err_invalid_apk">İmzalı, bağımsız bir APK seçin. Bölünmüş paketler desteklenmiyor.</string>
     <string name="err_wrong_device">Bu cihaz seçtiğiniz türde değil.</string>
     <string name="err_downgrade">Daha yeni bir sürüm zaten yüklü.</string>
+    <string name="err_variant">Bu cihaza özel sürüm zaten yüklü. Genel bir Android APK dosyası bu sürümün yerini alamaz.</string>
     <string name="err_incompatible">Bu APK cihazla uyumlu değil.</string>
     <string name="err_install_failed">Android bu uygulamayı yükleyemedi.</string>
     <string name="err_permission">Yükleme engellendi. Ayarlar’dan izni kontrol edin.</string>

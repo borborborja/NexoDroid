@@ -41,6 +41,12 @@
     <string name="suggested">Coba lihat juga</string>
     <string name="suggested_note">Aplikasi ini menampilkan gambar %1$s, tetapi mungkin memerlukan APK lain.</string>
     <string name="untested">Kompatibilitas belum dipastikan</string>
+    <string name="generic_apk">Android umum</string>
+    <string name="mobile_warning">Ini mungkin versi ponsel. APK ini tidak mencantumkan dukungan untuk %1$s.</string>
+    <string name="send_anyway">Tetap kirim APK ini</string>
+    <string name="install_anyway">Tetap instal</string>
+    <string name="use_variant">Gunakan versi %1$s</string>
+    <string name="reinstall_variant">Instal ulang untuk %1$s</string>
     <string name="all_apps">Semua aplikasi</string>
     <string name="native_only">Hanya aplikasi khusus</string>
     <string name="all_note">Termasuk aplikasi ponsel. Beberapa mungkin sulit digunakan di layar ini.</string>
@@ -201,6 +207,7 @@
     <string name="err_invalid_apk">Pilih APK mandiri yang ditandatangani. Paket terpisah tidak didukung.</string>
     <string name="err_wrong_device">Jenis perangkat berbeda dengan yang dipilih.</string>
     <string name="err_downgrade">Versi yang lebih baru sudah terinstal.</string>
+    <string name="err_variant">Versi khusus perangkat ini sudah terinstal. APK Android umum tidak dapat menggantikannya.</string>
     <string name="err_incompatible">APK ini tidak kompatibel dengan perangkat.</string>
     <string name="err_install_failed">Android tidak dapat menginstal aplikasi ini.</string>
     <string name="err_permission">Penginstalan diblokir. Periksa izin di Setelan.</string>

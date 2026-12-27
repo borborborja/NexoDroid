@@ -176,19 +176,30 @@ import org.fweardroid.shared.R.string as S
         }
         pending != null -> WristList(pending.apk.hash) {
             val apk = pending.apk
+            val alternative = pending.alternative(library.catalog, Platform.WEAR)
             item { Label(t(S.review), primary = true) }
             item { Label(apk.app.name, large = true) }
+            item { Label(if (apk.dedicated) t(S.for_device, Platform.WEAR.label) else t(S.generic_apk), primary = true) }
+            if (!apk.dedicated) item { Label(t(S.mobile_warning, Platform.WEAR.label)) }
             item { Label(apk.versionLabel(device) + "\n" + bytes(apk.file.length())) }
             item { Label(pending.repository.ifBlank { t(S.local_apk) }) }
             if (pending.from.isNotBlank()) item { Label(t(S.from_phone, pending.from)) }
             if (!pending.officialSource) item { Label(t(S.external_source), primary = true) }
             if (pending.warnings.isNotEmpty()) item { Label(warningText(pending.warnings), primary = true) }
-            if (!device.canInstall) {
+            if (alternative != null) {
+                item { Label(alternative.repo.title + " · " + alternative.info()) }
+                item { Chip(t(S.use_variant, Platform.WEAR.label), Icons.Rounded.Watch, true) {
+                    engine.useAlternative(pending, alternative)
+                } }
+            } else if (!device.canInstall) {
                 item { Label(t(S.permission_help)) }
                 item { Chip(t(S.grant_settings), Icons.Rounded.Settings, true, onClick = access) }
             }
-            item { Chip(t(S.install), Icons.Rounded.FileDownload, true) { engine.install() } }
-            item { Chip(t(S.decline), Icons.Rounded.Close) { engine.decline() } }
+            if (apk.dedicated) item { Chip(t(S.install), Icons.Rounded.FileDownload, true) { engine.install(pending) } }
+            item { Chip(t(S.decline), Icons.Rounded.Close, !apk.dedicated && alternative == null) { engine.decline() } }
+            if (!apk.dedicated && alternative == null) item {
+                Chip(t(S.install_anyway), Icons.Rounded.WarningAmber) { engine.install(pending) }
+            }
             item { Label(apk.app.id) }
             item { Label(t(S.signer), primary = true) }
             item { Label(apk.app.signer.chunked(8).joinToString(" ").ltr()) }
@@ -226,7 +237,7 @@ import org.fweardroid.shared.R.string as S
                 Chip(t(S.explore), Icons.Rounded.Explore, true) {
                     selectedRepo = ""
                     query = ""
-                    engine.searchOptions.value = SearchOptions(all = true, source = managed)
+                    engine.searchOptions.value = SearchOptions(source = managed)
                     screen = Screen.SEARCH
                 }
             }
@@ -297,11 +308,14 @@ import org.fweardroid.shared.R.string as S
                         else {
                             item { AppIcon(row, 43.dp) }
                             item { Label(row.app.name, large = true) }
+                            item { Label(if (row.variant == Platform.WEAR) t(S.for_device, Platform.WEAR.label)
+                                else t(S.generic_apk), primary = true) }
                             item { Label(if (row.hasUpdate) row.versionLabel() + "\n" + bytes(row.release.file.bytes) else row.info()) }
+                            if (row.variant == null) item { Label(t(S.mobile_warning, Platform.WEAR.label)) }
+                            if (row.variantTooOld) item { Label(t(S.err_downgrade)) }
                             if (!row.repo.usesOfficialKey) item { Label(t(S.external_source), primary = true) }
-                            if (row.support(Platform.WEAR) != Support.NATIVE) item { Label(t(S.untested)) }
                             if (row.installed == null || row.hasUpdate) item {
-                                Chip(t(if (row.hasUpdate) S.update else S.install), Icons.Rounded.FileDownload, true) { engine.download(row) }
+                                Chip(row.actionLabel(), Icons.Rounded.FileDownload, true) { engine.download(row) }
                             }
                             if (row.installed != null) item { Chip(t(S.open), Icons.AutoMirrored.Rounded.OpenInNew, true) { context.openPackage(id) } }
                             if (receipt?.packageId == id && receipt.outcome == Outcome.INSTALLED &&
@@ -456,8 +470,12 @@ private fun ScalingLazyListScope.appItems(rows: List<Listing>, show: (Listing) -
             Text(row.app.name, fontSize = if (row.app.name.length > 12 && ' ' !in row.app.name) 12.sp else 14.sp,
                 lineHeight = 16.sp, fontWeight = FontWeight.Medium, maxLines = 2,
                 overflow = TextOverflow.Ellipsis)
-            Text(if (row.hasUpdate) t(S.update) else if (row.installed != null) t(S.up_to_date) else bytes(row.release.file.bytes),
-                color = Mint, fontSize = 12.sp, lineHeight = 15.sp)
+            Text(when {
+                row.hasUpdate -> row.actionLabel()
+                row.variant == null || row.variantTooOld -> t(S.generic_apk)
+                row.installed != null -> t(S.up_to_date)
+                else -> Platform.WEAR.label + " · " + bytes(row.release.file.bytes)
+            }, color = if (row.variant == null) Lime else Mint, fontSize = 12.sp, lineHeight = 15.sp)
         }
     }
 }

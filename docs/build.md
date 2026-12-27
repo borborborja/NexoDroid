@@ -60,6 +60,8 @@ Open the app and follow [the setup guide](setup.md). Debug and release builds us
 
 ## Reproduce a published release
 
+This checkout also includes the [0.1.5 signature manifest](../signatures/v0.1.5.json). To reproduce this build, run the commands below from the root of your clean checkout, starting at `python3 -m venv`. The output is `dist/NexoDroid-0.1.5-phone.apk` and the matching Wear OS and TV APKs. The clone command selects the published 0.1.4 release.
+
 Use a fresh checkout on Linux. Check out the release tag and build with JDK 21, Android platform 36, Build Tools 35.0.0, Git, Python 3.12 and the SDK tools described above. Keep the virtual environment outside the tracked source tree.
 
 ```sh

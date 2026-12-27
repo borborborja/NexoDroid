@@ -71,7 +71,7 @@ Cada teléfono tiene su propia autorización. Para retirar el acceso a uno, sele
 - En **Mis apps** verás las instaladas y las actualizaciones compatibles. Sincroniza para comprobar cambios. Usa **Consultar el catálogo completo** para buscar actualizaciones de otras apps instaladas. La primera descarga completa puede ocupar decenas de megabytes. Las siguientes pueden descargar solo los cambios firmados si el repositorio los ofrece y se conserva la caché.
 - En **Repos** añade la URL HTTPS de un repositorio F-Droid v2 o escanea su QR. Los APK de repositorios externos quedan fuera de la revisión de F-Droid. Contrasta la huella SHA-256 con la publicada por su responsable antes de pulsar **Confiar y añadir**. El orden, las altas y las bajas se aplican al dispositivo seleccionado y se comparten con sus teléfonos. Si alguien ha cambiado la lista, sincroniza y revisa los cambios.
 - Puedes pegar el enlace completo con `?fingerprint=…`. El móvil verifica la firma aunque el reloj o la tele estén sin conexión. Para guardar, abre NexoDroid en el dispositivo elegido, conecta ambos a la misma wifi y pulsa **Confiar y añadir**. Si falla la conexión, conserva el formulario abierto y pulsa **Reintentar**. Confirma la incorporación cuando se conecte. No necesitas activar ADB.
-- Para ver el contenido de una fuente, toca **Explorar** en su tarjeta. En el reloj o la tele, abre **Repositorios**, selecciona la fuente y elige **Explorar**. **Todas las apps** incluye versiones para móvil. Si varias fuentes ofrecen la misma app, esta vista muestra la versión de la fuente elegida para una instalación nueva. El catálogo general mantiene el orden de prioridad. Los requisitos del dispositivo y la firma de las apps instaladas pueden reducir el número de resultados. La × junto al nombre quita el filtro.
+- Para ver el contenido de una fuente, toca **Explorar** en su tarjeta. En el reloj o la tele, abre **Repositorios**, selecciona la fuente y elige **Explorar**. **Todas las apps** incluye versiones para móvil. Si varias fuentes ofrecen la misma app, esta vista muestra la versión de la fuente elegida para una instalación nueva. El catálogo general respeta la prioridad entre editores. Si coinciden el paquete y la firma, da preferencia al APK específico del dispositivo. Los requisitos del dispositivo y la firma de las apps instaladas pueden reducir el número de resultados. La × junto al nombre quita el filtro.
 - Para un archivo local elige **Mis apps → Elegir un APK** o el botón de archivo junto al selector de dispositivo. También puedes seleccionar el archivo en Descargas y tocar **Compartir → NexoDroid**. Se admite un APK firmado e independiente de hasta 512 MiB. No se admiten conjuntos de APK divididos, XAPK ni AAB. Revisa el destino, la firma y los permisos.
 - Un punto verde sobre el botón de actualizaciones del reloj indica que hay una versión nueva. Comprueba las dos versiones antes de actualizar. Si una descarga del repositorio coincide con el catálogo del receptor, verás sus avisos sobre publicidad, seguimiento o servicios privativos. Un archivo local puede carecer de avisos.
 - Confirma cada solicitud en el reloj o la tele y luego en el instalador de Android. Si Android lo pide, permite a NexoDroid instalar apps desconocidas y vuelve a la revisión. Para desinstalar una app usa los ajustes de Android.
@@ -87,6 +87,27 @@ Cada teléfono tiene su propia autorización. Para retirar el acceso a uno, sele
   </tr>
 </table>
 
+### Si has instalado la versión de móvil en el reloj
+
+**¿Sigues en NexoDroid 0.1.4?** Para Haul, selecciona el reloj y envía el [APK de Wear OS 1.15.0 de Borja · Apps](https://borborborja.github.io/fdroid/repo/com.bor_devs.shoplist_11500_wear.apk) desde **Mis apps → Elegir un APK**. Comprueba los 2,2 MB. Para detectar la edición instalada, usa la [compilación 0.1.5](build.md#reproduce-a-published-release).
+
+En la 0.1.5, el nombre de arriba indica el destino. La etiqueta **Para Wear OS** identifica el APK del reloj. **Android genérico** significa que podría ser la versión de móvil. Para verla en un repositorio, elige **Todas las apps**.
+
+1. Deja la app instalada. Abre NexoDroid en el reloj y selecciónalo en el móvil.
+2. Comprueba en **Repos** que la fuente de la app esté activa para ese reloj. Pulsa **Sincronizar** y abre **Mis apps → Actualizaciones**.
+3. En apps como Haul, elige **Usar versión de Wear OS**. Revisa el APK, pulsa **Enviar** y confirma en el reloj. Es posible cambiar de edición aunque ambas se llamen 1.15.0. El paquete y la firma deben coincidir y el código de versión no puede ser inferior.
+4. Comprueba que ahora figura **Wear OS** bajo el nombre de la app en **Instaladas**. Si el reloj aún tiene una versión anterior de NexoDroid y los códigos coinciden, abre la ficha en el móvil y pulsa **Reinstalar para Wear OS**. Para que el reloj identifique la edición instalada, actualiza NexoDroid desde **Dispositivos**.
+
+Si elegiste un archivo local de móvil y el catálogo tiene una edición de reloj con la misma firma, **Usar versión de Wear OS** abre otra pantalla de revisión. Comprueba el origen y el tamaño antes de enviar. En Android TV funciona igual.
+
+<p align="center">
+  <img src="images/variant-choice-es.png" width="31%" alt="Haul 1.15.0, APK genérico de 4,3 MB y alternativa para Wear OS de 2,2 MB">
+  &nbsp;
+  <img src="images/variant-send-es.png" width="31%" alt="Confirmación de Haul para Wear OS con botón Enviar">
+  &nbsp;
+  <img src="images/variant-installed-es.png" width="31%" alt="Instalación completada con la etiqueta Wear OS bajo Haul en Mis apps">
+</p>
+
 ### Ejemplo con Borja · Apps
 
 <table>
@@ -98,7 +119,7 @@ Cada teléfono tiene su propia autorización. Para retirar el acceso a uno, sele
   <tr>
     <td><img src="images/alternatives-es.png" alt="Solo F-Droid activo en el reloj y seis opciones apagadas"></td>
     <td><img src="images/alternatives-confirm-es.png" alt="Dirección y huella de Borja · Apps con los botones Cancelar y Activar"></td>
-    <td><img src="images/alternatives-results-es.png" alt="El filtro Borja · Apps muestra 12 resultados para el reloj de prueba"></td>
+    <td><img src="images/alternatives-results-es.png" alt="El filtro Wear OS de Borja · Apps muestra Haul, Rumb y NexoDroid para el reloj de prueba"></td>
   </tr>
 </table>
 
