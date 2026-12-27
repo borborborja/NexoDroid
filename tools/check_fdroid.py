@@ -21,12 +21,16 @@ def check_text(path, limit, single_line=False):
         raise SystemExit(f"Missing or invalid {path.relative_to(ROOT)} (1–{limit} characters)")
 
 
+def release_version():
+    gradle = (ROOT / "build.gradle.kts").read_text()
+    version = re.search(r'versionName\s*=\s*"([^"]+)"', gradle)[1]
+    return version, int(re.search(r"versionCode\s*=\s*(\d+)", gradle)[1])
+
+
 def main():
     languages = [item.get(ANDROID_NAME) for item in ET.parse(RES / "xml/locales_config.xml").getroot()]
     expected = {LOCALES.get(lang, lang) for lang in languages}
-    gradle = (ROOT / "build.gradle.kts").read_text()
-    version = re.search(r'versionName\s*=\s*"([^"]+)"', gradle)[1]
-    code = re.search(r"versionCode\s*=\s*(\d+)", gradle)[1]
+    version, code = release_version()
     image_count = 0
     for screen, module in MODULES.items():
         play = ROOT / module / "play"

@@ -6,10 +6,10 @@
 
 Download from [GitHub Releases](https://github.com/borborborja/NexoDroid/releases). The **phone APK** includes both receivers. The standalone **wear** and **tv** APKs are useful for a manual installation or for testing. A release folder also includes the application sources, the LGPL library sources and `SHA256SUMS`.
 
-From the release directory, use [Android SDK Build Tools](https://developer.android.com/tools/apksigner) to verify each APK. On Linux, run these commands with Build Tools on your path.
+Download [SHA256SUMS](https://github.com/borborborja/NexoDroid/releases/download/v0.1.2/SHA256SUMS) alongside the files you want to check in an otherwise empty directory. Use [Android SDK Build Tools](https://developer.android.com/tools/apksigner) to verify each APK. On Linux, run these commands with Build Tools on your path. Check for an `OK` line for each downloaded file.
 
 ```sh
-sha256sum -c SHA256SUMS
+sha256sum --ignore-missing -c SHA256SUMS
 for apk in NexoDroid-*.apk; do
     apksigner verify --verbose --print-certs "$apk"
 done
@@ -75,6 +75,13 @@ tools/release.sh --reproduce
 [The release manifest](../signatures/v0.1.2.json) holds only public APK signing blocks, offsets and SHA-256 digests. The build first compiles both receivers from source. [apksigcopier](https://github.com/obfusk/apksigcopier) applies their public signatures and Android verifies them before they enter the phone assets. The phone itself is then built unsigned. The release script applies the phone signature, checks the expected signer and compares each complete APK with its recorded digest. An altered payload cannot pass these checks. This procedure only reproduces an existing signed build. Use a debug build or your own key for modified code.
 
 Release builds omit AGP's encrypted dependency data and the Git revision field. The latter would make the release commit depend on its own hash since it contains the public signatures. The tag and source archive identify the release. The script starts from a clean compiler state to avoid differences from incremental Compose compilation.
+
+The three signed APKs should be byte-identical across builds. Git's gzip implementation can vary between systems, so two source downloads can differ in compressed size even when the tar streams match. Always use the published checksum to verify the published download. To compare a local archive with the public tag independently, run these two commands in the checkout. The digests of the uncompressed streams should match.
+
+```sh
+gzip -dc dist/NexoDroid-0.1.2-source.tar.gz | sha256sum
+git archive --format=tar --prefix=NexoDroid-0.1.2/ v0.1.2 | sha256sum
+```
 
 ## Sign a distribution
 

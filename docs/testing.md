@@ -10,6 +10,17 @@ We paired an Android 14 phone with a 454 × 454 Wear OS 6 watch and an Android T
 
 After reopening the receivers, the phone synced with both without a new pairing and the update buttons disappeared. Android reported the original installation times and each receiver as its own installer. All three installed APKs matched the [initial GitHub Actions test build](https://github.com/borborborja/NexoDroid/actions/runs/52133762595) (version code 3) byte for byte. The watch used shared virtual Wi-Fi. The TV used a forwarded loopback connection because its emulator Ethernet was isolated.
 
+We then upgraded all three installations to **version code 4** using the same workflow. The links and original installation times persisted. Android reported each receiver as its own installer. The phone synchronized with both receivers again. We tested the [new source warnings](fdroid.md#what-users-approve) on all three devices.
+
+| Test on build 4 | Result |
+| --- | --- |
+| Send Immich Wear 0.1.6 from Downloads | The phone and watch displayed the external source warning. The watch preserved the warning and pending review across a process restart. Declining on the watch left the app uninstalled. |
+| Send the identical APK through the verified F-Droid catalog | Both apps identified the publisher as F-Droid. Android installed the app on the watch after confirmation. |
+| Send CastBay 1.15.0 from Downloads | The phone and TV showed the warning. The D-pad could confirm installation. The phone received the result and listed the installed app. |
+| Add IzzyOnDroid to the TV from the phone | After checking the publisher fingerprint and granting trust, the TV synced the extra repository. The watch still listed only F-Droid. |
+
+[GitHub Actions](https://github.com/borborborja/NexoDroid/actions/runs/52137060528) built and published [v0.1.2](https://github.com/borborborja/NexoDroid/releases/tag/v0.1.2). We downloaded all six assets without an account. Each APK matched the installed copy, the local signed build and an independent rebuild from a fresh checkout of the public tag. The two standalone receiver APKs also matched the files inside the phone APK. The application source archive contained all 436 files from the tagged checkout.
+
 The following upgrade and feature tests describe earlier builds. The [release verification procedure](build.md#reproduce-a-published-release) and [F-Droid checks](fdroid.md#testing-with-fdroidserver) can be repeated independently.
 
 ## Upgrading from 0.1.0 to 0.1.1
