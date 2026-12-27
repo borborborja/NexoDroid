@@ -1,0 +1,104 @@
+# Set up F-WearDroid
+
+[Home](../README.md) · [Español](es.md) · [Català](ca.md) · [Security](../SECURITY.md)
+
+Start by installing **F-WearDroid for the phone**. This one APK includes the watch and TV installers. The watch and TV are called receivers below. They keep working independently after setup.
+
+## 1. Install from your phone
+
+Use this route only for your own receiver on a network you trust. If F-WearDroid is already on it, [link by QR](#2-link-another-phone) instead.
+
+1. Connect the phone and receiver to the same Wi-Fi network. Keep the receiver awake. A TV can also use Ethernet on the same local network if its debugging mode supports it.
+2. On the phone, tap **Link a device**. Choose **Wear OS** or **Android TV**.
+3. On the receiver, enable developer options. Labels vary by manufacturer.
+   - On Wear OS, look in **Settings → System → About → Versions**. Tap **Build number** seven times. On Galaxy Watch models, look under **About watch → Software information** and tap the software version repeatedly.
+   - On Android TV or Google TV, go to **Settings → System → About**. Press **Android TV OS build** seven times with the remote.
+4. Open **Developer options**. Enable **ADB debugging** when present and **Wireless debugging**. Only allow the trusted network.
+5. On the phone, choose **Pair over Wi-Fi**. On the receiver, choose **Pair new device** under Wireless debugging. Select the matching address on the phone or type it. Enter the six-digit code shown by Android.
+6. Return to the receiver's main Wireless debugging screen. Select or enter the **connection** address. The port shown for pairing will not work for this step. For example, a device might show `192.168.1.25:37173` for pairing and `192.168.1.25:38761` for connecting. Use the actual numbers on your screen.
+7. Some watches hide the switch for installing unknown apps. If yours does, **Allow install requests** lets the wizard request this permission through ADB. You still confirm installations. This option is off by default.
+8. Tap **Install and link**. The first phone is registered by the installer. Once the receiver opens and the phone reports success, **turn off wireless debugging and ADB**. You can also forget the ADB pairing on the receiver. The app link has its own identity.
+
+<table>
+  <tr>
+    <td width="33%"><img src="images/setup.png" alt="Guided wireless debugging setup on the phone"></td>
+    <td width="33%"><img src="images/linked.png" alt="The wizard confirms the first link and asks the user to switch off debugging"></td>
+    <td width="33%"><img src="images/watch-apps.png" alt="Three installed apps for the selected watch"></td>
+  </tr>
+</table>
+
+Android's [ADB guide](https://developer.android.com/tools/adb) and [Wear OS Wi-Fi debugging guide](https://developer.android.com/training/wearables/get-started/debug-wifi) explain the Android settings. The Android version, vendor, network and device policy determine which routes are available.
+
+### Older devices and manual installation
+
+If the receiver explicitly offers older network debugging, you can select **Use legacy ADB over network**. Enter the IP and port shown by that device, often 5555, and approve the prompt there. Older ADB can lack transport encryption. Never use it on a shared or public network.
+
+If wireless installation is unavailable, install the matching standalone APK using the device's supported local installer or your own authorized development computer. Select the correct receiver by serial if multiple devices are connected.
+
+```sh
+adb devices
+adb -s SERIAL install -r F-WearDroid-0.1.0-wear.apk
+# For a TV, use this command instead
+adb -s SERIAL install -r F-WearDroid-0.1.0-tv.apk
+```
+
+Open the installed app and use the QR procedure below. A device without a usable system package installer may still browse the catalog but cannot complete normal installs.
+
+## 2. Link another phone
+
+1. On the watch or TV, open **Linked phones → Add a phone**. On the watch, tap the devices icon on the home screen.
+2. On the new phone, open **Link a device → Scan QR code**. Aim the camera at the entire QR square. You can also open a saved image of a still-valid QR code.
+3. Compare the **new** six-digit PIN on both screens. If you did not initiate pairing or the numbers differ, decline. When they match, choose **Allow** on the receiver. You may need to scroll on a small watch.
+4. Verify that both phones appear in **Linked phones**. Devices of the same model can be distinguished by the short identifier shown in the phone's settings.
+
+<p align="center"><img src="images/add-phone.png" alt="TV displaying a temporary QR code and a manual pairing code" width="72%"> <img src="images/watch-qr.png" alt="Round watch showing an invitation and manual keypad icon" width="24%"></p>
+
+<table>
+  <tr>
+    <td width="25%"><img src="images/compare-phone.png" alt="The phone displays the comparison PIN"></td>
+    <td><img src="images/compare-tv.png" alt="The TV displays the matching comparison PIN and asks for approval"></td>
+  </tr>
+</table>
+
+The illustrated codes are expired. Each invitation is single use and lasts two minutes. There is a separate one-minute confirmation window. Without a camera, tap **Enter code manually**. Enter the receiver address, including its port, and the temporary code shown on the receiver. On the watch use the keypad icon below the QR code. Check the subsequent PIN as usual.
+
+<p align="center"><img src="images/two-phones.png" alt="A single TV lists two separately authorized phones" width="76%"></p>
+
+To revoke access, select the phone in **Linked phones** on the receiver and confirm. Removing one phone keeps the other links, apps and repositories intact. Forgetting a device locally on an offline phone only removes its local record. Revoke that phone on the receiver as well.
+
+## 3. Find and install apps
+
+- **From your phone**, select your watch or TV at the top. Search by app name, summary, category, author or package ID. Open the filters to sort, limit results to dedicated apps or include the full catalog. Tap an app to check its version, permissions, source and digest.
+- **From the watch**, tap the magnifying glass to search. Swipe up to see the rest of the catalog, updates and repositories. Tap a result to see its details. Swipe back to return.
+- **From the TV**, use the directional pad to select a section and move into the app grid. Press the center button to open an app. Use Back to return.
+- **From a file**, on the phone open **My apps → Choose an APK** or use the file icon next to your device. You can also select an APK in an Android file manager, tap **Share → F-WearDroid** and choose a destination. Check the recipient, signer and digest before sending. Only send a single signed APK you trust. The app does not extract APK bundles.
+
+The receiver checks the package again. Review the request, enable installation from this source in Android if prompted, return and choose **Install**. Confirm in the system installer. Declining a request deletes the pending file. The result appears under **My apps** on the linked phone.
+
+<p align="center"><img src="images/app.png" width="31%" alt="Immich Wear details, screenshots, package name and install action on the phone"> &nbsp; <img src="images/review.png" width="40%" alt="The watch requests review of the APK received from the phone"></p>
+
+## 4. Updates and repositories
+
+Open **My apps** and refresh. Select an available update and confirm it like a new installation. A newer stable version must match the installed signing certificate and the target's basic requirements. A signing key change or missing repository metadata can prevent an update from appearing.
+
+When the starter index cannot cover an installed app, **Check the full catalog** fetches the complete index. The official index used during testing was about 76 MiB before compression. Allow time and free storage. The store retains a compact copy. After the first full download, it can apply smaller signed updates when the repository provides them and Android retains the cache.
+
+Select a device before opening **Repos** on the phone. For example, keeping only F-Droid on the watch and enabling a second store on the TV gives the two devices independent catalogs. All linked phones share the receiver's choices.
+
+1. Choose **Add repository**. Paste an HTTPS F-Droid v2 URL or tap **Scan QR code** to fill the form from a repository QR. A `?fingerprint=…` parameter is supported. Scanning alone never enables a source.
+2. Get the SHA-256 certificate fingerprint from an independent, trusted publication by the repository owner. Compare all 64 hexadecimal digits. A matching fingerprint proves continuity with that key, not the safety of the apps.
+3. Select **Verify**, review the result and select **Trust and add**. If a simultaneous edit is reported, refresh and check the new list before retrying.
+4. Tap a repository to inspect its fingerprint and change priority. The top enabled repository has priority for a new app. Removing the repository keeps installed apps.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| The setup wizard sees no addresses | Check both devices are on the same LAN. Enter the exact IP and port manually. Guest networks, VPNs and client isolation can block discovery or connections. |
+| ADB paired but did not install | Return to the main Wireless debugging page for the second port. Keep the phone app running between steps. Re-pair if the phone process restarted. |
+| The link appears offline | Open the receiver app. Check Wi-Fi on the watch, even with Bluetooth connected. **Linked phones → Stay connected** keeps a foreground service available until stopped or interrupted by Android. |
+| The router changed the address | Allow discovery a few seconds. In **Devices**, edit the receiver address using the one in **Linked phones**. The phone verifies the saved certificate before accepting the change. |
+| A previously linked phone was reset | Review and remove its old entry on the receiver, then issue a new QR code. A second ADB installation cannot silently add another controller. |
+| Android blocked installation | Check the unknown-apps permission for F-WearDroid on the receiver. A managed device or a missing system installer can block installation. |
+| The app was installed but cannot be opened | Some APKs have no TV launcher or need a touchscreen. Try a dedicated build. Manage or remove the app from Android settings. |
+| A signature or digest changed | Stop and verify the source. Never ignore a failed check. A previous verified catalog can still be displayed with a warning. |

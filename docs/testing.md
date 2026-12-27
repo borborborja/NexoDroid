@@ -1,0 +1,86 @@
+# Testing 0.1.0
+
+[Home](../README.md) · [Build guide](build.md) · [Setup](setup.md) · [Report a problem](../CONTRIBUTING.md)
+
+This is an emulator-tested preview. The following checks were performed during development of 0.1.0 using local Android SDK virtual devices, real Android package installers and repository data. The screenshots in this repository were captured from those running applications. The hardware, camera lens and power behavior of a retail device remain unverified.
+
+## Device matrix
+
+| Virtual device | Display | Observed behavior |
+| --- | --- | --- |
+| Android 14 phone, API 34, two instances | 1080 × 2400 | Initial ADB install of both receivers, QR camera and image workflows, simultaneous management, language changes, search and APK transfer. |
+| Android 8 phone, API 26 | 1080 × 1920 | Initial catalog, manual pairing, system file picker, Share from Downloads, APK requiring API 33 sent to API 36, repository QR image and synchronization with the other phone. |
+| Wear OS 6, API 36 | 454 × 454 round | Wireless debugging, automatic first link, independent catalog, permission flow, system installation, manual APK update, two linked phones. |
+| Wear OS 5, API 34 | 384 × 384 round | Manual and QR links, Arabic layout, approval, rejection, repository management, interrupted review recovery and full catalog search. |
+| Wear OS, API 28 | 384 × 384 round | Install and launch of the receiver and catalog UI. Some current watch apps require a newer API. |
+| Android TV, API 36 | 1920 × 1080 | ADB install, D-pad navigation, QR approval, two phones, custom repositories, background listener, revocation and system installation. |
+| Android TV, API 26 | 1920 × 1080 | Install, launch, local catalog, app images and remote focus. |
+
+The modern virtual devices used the emulator's shared Wi-Fi network. The virtual TV needed a test-only request for its secondary Wi-Fi transport because its default Ethernet address was isolated. The Android 8 phone used a forwarded loopback route to the receiver because its emulator network was separate. This verified the application protocol on API 26. It did not test LAN discovery on that older OS. The camera test fed the receiver's actual invitation to a virtual camera. File selection was tested separately with camera permission denied.
+
+## Findings from the official repository
+
+The signed full index used for the starter contained 5,184 package entries and was 80,177,794 bytes. The stable APK parser produced 5,183 records. Broad preview matching found **30** watch candidates and **104** TV candidates, including apps with screenshots or a banner. Only **3** and **9** respectively declared the relevant platform features. Counts on a real device can be lower after compatibility filtering. The same app may have metadata for both screens.
+
+| App | Observed installation |
+| --- | --- |
+| [Immich Wear](https://f-droid.org/packages/fi.nikosavola.immichwear/) 0.1.6 | Downloaded and installed directly from the Wear OS catalog. |
+| [ClockifyWearOS](https://f-droid.org/packages/fi.nikosavola.clockifywear.fdroid/) 0.1.4 | Selected on a phone, transferred and approved on the watch. |
+| [GlucoWatch](https://f-droid.org/packages/io.github.antonkulaga.glucowatch/) 0.1.42 → 0.1.44 | Installed as a selected APK, then updated through the phone catalog. Android reported the new version and F-WearDroid as installer. |
+| [CastBay](https://f-droid.org/packages/com.weenas.castbay/) 1.15.0 | Installed on Android TV using the remote and Android's confirmation UI. |
+
+These observations cover installation and version detection. They do not evaluate the apps' functionality, online services or suitability for any particular purpose.
+
+The 384-pixel watch downloaded, processed and searched the full index. Its compact catalog occupied about 4.8 MB, with an additional 28.3 MB of evictable baseline data for incremental updates. In an offline JVM check, an authenticated 2,941,738-byte official diff was reapplied to the current data with a synthetic baseline timestamp. All 5,183 application records stayed byte-identical. This tests idempotence. Separate signed test repositories exercise actual transitions between versions, removal and cache loss.
+
+## Repeatable checks
+
+From the checkout with a configured Android SDK, run the following.
+
+```sh
+python3 tools/check_translations.py
+python3 tools/check_docs.py
+./gradlew :core:test :phone:assembleDebug :phone:assembleDebugAndroidTest
+./gradlew :phone:lintDebug :shared:lintDebug :receiver:lintWearDebug :receiver:lintTvDebug
+tools/verify_apks.sh debug
+```
+
+- The [JVM tests](../core/src/test/kotlin/org/fweardroid/core) cover local TLS with two phones, invitations and expiry, matching PINs, denial and disconnect during approval, conflicting edits, transfers, revocation and persistence. Catalog tests use signed local fixtures over HTTPS to check signer continuity, metadata, device requirements, stable releases, search, digests, updates and rollback.
+- The translation checker requires the same keys and formatting parameters in every language. Phone and small-watch home screens were exercised in all 20 languages. This does not substitute for complete linguistic or accessibility review.
+- Android lint completed without errors. Warnings include dependency version suggestions, optional API attributes, Kotlin conveniences, locale qualifiers and the ADB library's trust manager. Read the [security notes](../SECURITY.md) before using ADB.
+- On a signed build, run `tools/verify_apks.sh release` as well. A successful verification checks both embedded APKs, shared signer, package IDs, APK alignment and packaged assets.
+
+### Android instrumentation
+
+Use a disposable phone emulator containing the matching debug build. Replace `PHONE_SERIAL` with its exact ADB serial. The [platform tests](../phone/src/androidTest/kotlin/org/fweardroid/phone/PlatformTest.kt) work offline.
+
+```sh
+adb -s PHONE_SERIAL install -r phone/build/outputs/apk/debug/phone-debug.apk
+adb -s PHONE_SERIAL install -r phone/build/outputs/apk/androidTest/debug/phone-debug-androidTest.apk
+adb -s PHONE_SERIAL shell am instrument -w \
+  -e class org.fweardroid.phone.PlatformTest \
+  org.fweardroid.phone.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+The tests inspect the real embedded APKs through Android, check package identities and incompatible targets, compare signer and version, read the bundled catalog, check translated strings and access the device key. Four offline checks and one live F-Droid signature check passed on API 26 and 34. To repeat the live check, run the following separately.
+
+```sh
+adb -s PHONE_SERIAL shell am instrument -w \
+  -e class 'org.fweardroid.phone.BootstrapTest#readFDroidEntry' -e verifyIndex yes \
+  org.fweardroid.phone.test/androidx.test.runner.AndroidJUnitRunner
+```
+
+[BootstrapTest](../phone/src/androidTest/kotlin/org/fweardroid/phone/BootstrapTest.kt) also has an opt-in install-and-link test. It changes the selected receiver and claims the initial phone identity. Only use fresh, disposable emulators on a trusted network. Specify `testTarget` as the connection IP and port, `pairPort` as the pairing port, `code` as the fresh Android pairing code and `platform` as `WEAR` or `TV`. Keep codes out of shell history and reports. The normal user-facing wizard was tested independently with the minified release APKs.
+
+### Check the signed catalog locally
+
+Follow [the starter catalog instructions](build.md#rebuild-the-starter-catalog). With the signed inputs available in `.local/catalog/`, place a matching publisher diff of up to 6 MiB in that directory as `diff.json`. Run `./gradlew :core:checkDiff`. The test verifies the official entry signature and the two referenced digests. It creates a temporary baseline, checks every projected record and deletes the temporary data.
+
+## Physical device checklist
+
+- Install on a watch and a TV from the same phone. Verify both links still work after closing the apps and disabling debugging.
+- Add a second phone by QR, compare the code on real displays and confirm on the receiver. Try rejecting one request first.
+- Add an independently verified [IzzyOnDroid](https://apt.izzysoft.de/fdroid/) repository on one device. Verify both phones reflect the change and the other receiver is unaffected. Revoke one phone and confirm the other can still sync.
+- Review an APK, deny installation once, then retry with a known test app. Confirm that the package manager reports the expected version.
+- Check routing on Wi-Fi, wired TV and phone-proxied Wear OS, including sleep, network changes, reboot and multicast isolation.
+- Record battery use for default behavior and optional **Stay connected** mode. Test the smallest round display, a large system font, TalkBack, a physical crown and a hardware TV remote.

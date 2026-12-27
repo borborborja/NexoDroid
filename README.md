@@ -1,0 +1,103 @@
+<p align="center">
+  <img src="docs/images/icon.svg" width="86" alt="F-WearDroid watch and download icon">
+</p>
+<h1 align="center">F-WearDroid</h1>
+<p align="center">
+  Browse F-Droid, install APKs and keep apps up to date on Wear OS and Android TV.<br>
+  Manage both from an Android phone or use each device on its own.
+</p>
+<p align="center">
+  <a href="docs/es.md">Español</a> · <a href="docs/ca.md">Català</a> · <a href="docs/setup.md">Setup guide</a> · <a href="docs/build.md">Build</a> · <a href="PRIVACY.md">Privacy</a> · <a href="LICENSE">CC0</a>
+</p>
+
+<table>
+  <tr>
+    <td width="28%" rowspan="2" align="center"><img src="docs/images/phone.png" alt="Phone catalog with a link button and three Wear OS apps" width="100%"></td>
+    <td align="center"><img src="docs/images/tv.png" alt="Android TV catalog with remote navigation, CastBay and a grid of TV apps" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/images/watch.png" alt="Watch home with GlucoWatch and Immich Wear installed" width="29%">
+      &nbsp;
+      <img src="docs/images/review.png" alt="Reviewing the incoming Immich Wear APK on a small watch" width="29%">
+      &nbsp;
+      <img src="docs/images/watch-ja.png" alt="Linked phones page in Japanese on a round display" width="29%">
+    </td>
+  </tr>
+</table>
+
+**0.1.0 · First testing release.** Start with `F-WearDroid-0.1.0-phone.apk`. It contains the signed watch and TV apps. A build from source also includes both companions. The three apps run without an account, analytics SDK, relay server or cloud pairing service.
+
+The screenshots above are from Android emulators running the apps. The project still needs feedback from physical watches and TVs. [Tested configurations and limits](docs/testing.md).
+
+## Get started
+
+1. **Install the phone APK** on an Android 8.0 or newer phone. Use the release files and [verify the package](docs/build.md#check-a-download), or [build a debug APK](docs/build.md#build-from-source).
+2. **Link your first device.** Put both devices on a trusted local network. In the phone app choose **Link a device**, select **Wear OS** or **Android TV** and follow the wireless debugging steps. The pairing and connection ports are different. The wizard installs the matching app and links this phone automatically. **Turn off ADB and wireless debugging afterwards.**
+3. **Explore and install.** Choose the device at the top of the phone screen. Search the catalog, review the app and send it. On the watch or TV, review the request and confirm with Android. You can also search, install and update directly on the watch or TV.
+4. **Add another phone.** Open **Linked phones → Add a phone** on the receiver. On the new phone, choose **Link a device → Scan QR code**. Compare the six digits on both screens. Approve on the watch or TV only if they match.
+
+Already installed the separate watch or TV APK? Use step 4, including for the first phone. The [illustrated setup guide](docs/setup.md) covers QR images, manual codes, manufacturer differences and reconnection.
+
+## One phone, several devices. One TV, several phones.
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/devices.png" alt="One phone managing My Watch and Living room TV"></td>
+    <td width="33%"><img src="docs/images/repos-tv.png" alt="F-Droid and IzzyOnDroid enabled on the TV"></td>
+    <td width="33%"><img src="docs/images/repos-watch.png" alt="The watch only has F-Droid enabled"></td>
+  </tr>
+</table>
+
+- Each watch or TV owns its repository list and access list. Adding a TV repository leaves the watch untouched. All linked phones see the change on their next sync. A stale edit triggers a conflict instead of overwriting another person's work.
+- Add an HTTPS F-Droid v2 repository by URL or QR code. Verify the fingerprint through the publisher, enable or disable the source, change its priority or remove it. When a suitable signed update is available, the store downloads just the catalog changes.
+- **My apps** compares installed package names, signing certificates and version codes with compatible stable releases. Refresh to check again. A smaller starter catalog keeps the first run usable on a watch. Choose **Check the full catalog** for other installed apps.
+- **Send an APK** uses the phone's file picker. You can also choose **Share → F-WearDroid** in an Android file manager. Both routes accept a single signed Android APK up to 512 MiB. Check the target, signer, digest and requested permissions. Split APK sets, XAPK and app bundles are unsupported.
+- The link persists when you close the app. Open F-WearDroid on the receiver when managing it, or enable **Stay connected** for a foreground service. The service consumes more battery and stops after a reboot. Revoke a single phone from the receiver at any time.
+
+## Are there Wear OS apps on F-Droid?
+
+Yes. The [starter index](shared/src/main/assets/official.jsonl) is derived from the signed official repository of **26 December 2026**. It contains three stable packages declaring the watch feature. All three installed in the Wear OS 6 emulator. Availability changes over time.
+
+| App | What it does |
+| --- | --- |
+| [Immich Wear](https://f-droid.org/packages/fi.nikosavola.immichwear/) | Browse photos on an Immich server |
+| [ClockifyWearOS](https://f-droid.org/packages/fi.nikosavola.clockifywear.fdroid/) | Control Clockify timers from the wrist |
+| [GlucoWatch](https://f-droid.org/packages/io.github.antonkulaga.glucowatch/) | Display readings from Dexcom or Nightscout |
+
+The store prioritizes packages declaring watch, television or Leanback features. Apps with matching screenshots or a TV banner appear separately because they may need another build. **All apps** includes phone apps after basic hardware and Android version checks. Touch controls, a missing launcher or dependencies can still make an app unusable. A catalog match is no guarantee of usability.
+
+## Requirements
+
+| Component | Minimum | Notes |
+| --- | --- | --- |
+| Phone | Android 8.0, API 26 | Camera optional. QR images and manual pairing are available. |
+| Watch | Android API 28 | Wear OS with a working Android package installer. |
+| TV | Android 8.0, API 26 | Android TV or Google TV with Leanback and a remote. |
+| Local link | Private IPv4 network | Wi-Fi, or a TV on Ethernet on the same LAN. No router port forwarding. |
+
+The guided first install needs wireless debugging or legacy ADB over the network. The minimum Android versions above do not guarantee that the manufacturer exposes those settings. ADB has extensive privileges. Use your own devices and a trusted network. Regular management uses a separate, mutually authenticated TLS connection. [Security model](SECURITY.md) · [Android wireless debugging](https://developer.android.com/tools/adb) · [Wear OS Wi-Fi debugging](https://developer.android.com/training/wearables/get-started/debug-wifi).
+
+## Languages
+
+English · Español · Català · Euskara · Galego · Português · Français · Italiano · Deutsch · Nederlands · Polski · Українська · Русский · Türkçe · 简体中文 · 日本語 · 한국어 · العربية · हिन्दी · Bahasa Indonesia
+
+Change the phone language under **Settings**. The watch and TV follow their system language. App metadata comes from each repository and can fall back to another language. Native-speaker reviews of the interface are welcome.
+
+## Development
+
+Kotlin, Jetpack Compose, Android PackageInstaller and a shared JVM core. The watch uses a circular, scrollable interface and the TV supports directional-pad focus. The design takes inspiration from [Droid-ify](https://github.com/Droid-ify/client).
+
+```sh
+python3 tools/check_translations.py
+./gradlew :core:test :phone:assembleDebug
+tools/verify_apks.sh debug
+```
+
+See the [build guide](docs/build.md), [architecture](docs/architecture.md), [test report](docs/testing.md) and [contribution guide](CONTRIBUTING.md). The [changelog](CHANGELOG.md) tracks releases.
+
+## Public domain and attribution
+
+The original work is dedicated to the public domain under [CC0 1.0](LICENSE) to the extent allowed by law. You may reuse and adapt it. Third-party software, repository content, screenshots of upstream apps and trademarks retain their respective terms. See [third-party notices and source availability](THIRD_PARTY_NOTICES.md).
+
+F-WearDroid is an independent project. It is not affiliated with F-Droid, Google or Droid-ify.

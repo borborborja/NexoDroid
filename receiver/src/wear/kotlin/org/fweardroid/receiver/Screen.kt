@@ -1,0 +1,423 @@
+package org.fweardroid.receiver
+
+import android.os.Build
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.automirrored.rounded.Undo
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.wear.compose.foundation.lazy.*
+import org.fweardroid.core.*
+import org.fweardroid.shared.*
+import org.fweardroid.shared.R.string as S
+
+@Composable fun ReceiverScreen(engine: ReceiverEngine) {
+    FwdTheme(true) {
+        Surface(modifier = Modifier.fillMaxSize(), color = Color.Black, contentColor = Color.White) { Watch(engine) }
+    }
+}
+
+@Composable private fun Watch(engine: ReceiverEngine) {
+    val context = LocalContext.current
+    var screen by rememberSaveable { mutableStateOf(Screen.STORE) }
+    var prior by rememberSaveable { mutableStateOf(Screen.STORE) }
+    var id by rememberSaveable { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
+    var manual by remember { mutableStateOf(false) }
+    var confirmRemove by remember { mutableStateOf("") }
+    val config by engine.config.collectAsStateWithLifecycle()
+    var selectedRepo by rememberSaveable { mutableStateOf("") }
+    var removingRepo by remember { mutableStateOf(false) }
+    val managed = config.sources.repos.firstOrNull { it.key == selectedRepo }
+    val repos = config.sources.repos
+    fun saveRepos(next: List<Repo>) {
+        engine.localSources(config.sources, next)
+        selectedRepo = ""
+        removingRepo = false
+    }
+    LaunchedEffect(managed) { if (managed == null) { selectedRepo = ""; removingRepo = false } }
+    val device by engine.inventory.collectAsStateWithLifecycle()
+    val progress by engine.progress.collectAsStateWithLifecycle()
+    val prompt by engine.prompt.collectAsStateWithLifecycle()
+    val invitation by engine.window.collectAsStateWithLifecycle()
+    val waiting by engine.waitingForNetwork.collectAsStateWithLifecycle()
+    val address by engine.address.collectAsStateWithLifecycle()
+    val review by engine.review.collectAsStateWithLifecycle()
+    val error by engine.error.collectAsStateWithLifecycle()
+    val library by engine.catalog.library.collectAsStateWithLifecycle()
+    val all by engine.showAll.collectAsStateWithLifecycle()
+    val keep by engine.background.collectAsStateWithLifecycle()
+    val receipt by engine.receipt.collectAsStateWithLifecycle()
+    val toggle = connectionToggle(engine)
+    val access = installAccess(engine)
+    val showDetail: (Listing) -> Unit = { id = it.app.id; prior = screen; screen = Screen.DETAILS }
+    val back = {
+        when {
+            error != null -> engine.error.value = null
+            prompt != null || invitation != null || waiting -> engine.dismissPairing()
+            progress?.stage == Stage.DOWNLOAD -> engine.cancelDownload()
+            review != null -> engine.decline()
+            removingRepo -> removingRepo = false
+            managed != null -> selectedRepo = ""
+            confirmRemove.isNotBlank() -> confirmRemove = ""
+            screen == Screen.DETAILS -> screen = prior
+            screen == Screen.REPO_ADD -> screen = Screen.REPOS
+            else -> screen = Screen.STORE
+        }
+    }
+    BackHandler(screen != Screen.STORE || prompt != null || invitation != null || waiting || review != null || error != null) { back() }
+    val loading = progress
+    val question = prompt
+    val window = invitation
+    val pending = review
+    val permissions = permissionLabels(pending?.apk?.permissions.orEmpty())
+    val warning = error
+    when {
+        warning != null -> WristList("error") {
+            item { Icon(Icons.Rounded.Info, null, tint = Lime) }
+            item { Label(t(warning.label())) }
+            item { Chip(t(S.close), Icons.Rounded.Close, primary = true) { engine.error.value = null } }
+        }
+        question != null -> {
+            WakeWhileShown()
+            WristList("pin") {
+                item { Label(t(S.compare), primary = true) }
+                item { Pin(question.request.pin) }
+                item { Label(t(S.compare_target, question.request.phone.name)) }
+                item { Chip(t(S.allow), Icons.Rounded.Check, primary = true) { question.response.complete(true) } }
+                item { Chip(t(S.decline), Icons.Rounded.Close) { question.response.complete(false) } }
+            }
+        }
+        waiting || window != null && address == null -> {
+            WakeWhileShown()
+            WristList("network") {
+                item { Label(t(S.stage_connect), primary = true) }
+                item { Label(t(S.wifi_step)) }
+                item { Chip(t(S.grant_settings), Icons.Rounded.Wifi) { context.openNetworkSettings() } }
+                item { Chip(t(S.cancel), Icons.Rounded.Close) { engine.dismissPairing() } }
+            }
+        }
+        window != null -> {
+            WakeWhileShown()
+            val seconds = expiry(window.expires)
+            if (seconds <= 0 || manual) WristList("manual") {
+                if (seconds <= 0) {
+                    item { Label(t(S.expired)) }
+                    item { Chip(t(S.try_again), Icons.Rounded.Refresh, true) { manual = false; engine.invite() } }
+                } else {
+                    item { Label(t(S.manual_code), primary = true) }
+                    item { Pin(window.manualCode) }
+                    item { Label("${address.orEmpty()}:$LINK_PORT".ltr()) }
+                    item { Label(t(S.expires, seconds)) }
+                    item { Chip(t(S.show_qr), Icons.Rounded.QrCode) { manual = false } }
+                }
+                item { Chip(t(S.close), Icons.Rounded.Close) { engine.dismissPairing() } }
+            } else BoxWithConstraints(Modifier.fillMaxSize()) {
+                QRCode(address.orEmpty(), window, Modifier.size(maxWidth * .665f).align(Alignment.Center))
+                Text(seconds.toString(), Modifier.align(Alignment.TopCenter).padding(top = 5.dp), color = Mint, fontSize = 12.sp)
+                Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth(.56f).height(maxHeight * .17f)
+                    .clip(CircleShape).clickable { manual = true }, contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.Dialpad, t(S.manual), Modifier.size(21.dp), tint = Mint)
+                }
+            }
+        }
+        loading != null -> {
+            WakeWhileShown()
+            Column(Modifier.fillMaxSize().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center) {
+                Text(loading.text(), Modifier.fillMaxWidth(), color = Mint, textAlign = TextAlign.Center,
+                    fontSize = 14.sp, lineHeight = 17.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Spacer(Modifier.height(9.dp))
+                ProgressLine(loading)
+                loading.fraction?.let { Label("${(it * 100).toInt()} %") }
+                if (loading.stage == Stage.DOWNLOAD) {
+                    Chip(t(S.cancel), Icons.Rounded.Close, onClick = engine::cancelDownload)
+                }
+            }
+        }
+        pending != null && receipt?.outcome == Outcome.INSTALLING -> WristList("waiting") {
+            item { Label(t(S.pending_install), primary = true) }
+            item { CircularProgressIndicator(Modifier.size(30.dp)) }
+        }
+        pending != null -> WristList(pending.apk.hash) {
+            val apk = pending.apk
+            item { Label(t(S.review), primary = true) }
+            item { Label(apk.app.name, large = true) }
+            item { Label(apk.app.version + " · " + bytes(apk.file.length())) }
+            item { Label(pending.repository.ifBlank { t(S.local_apk) }) }
+            if (pending.from.isNotBlank()) item { Label(t(S.from_phone, pending.from)) }
+            if (!device.canInstall) {
+                item { Label(t(S.permission_help)) }
+                item { Chip(t(S.grant_settings), Icons.Rounded.Settings, true, onClick = access) }
+            }
+            item { Chip(t(S.install), Icons.Rounded.FileDownload, true) { engine.install() } }
+            item { Chip(t(S.decline), Icons.Rounded.Close) { engine.decline() } }
+            item { Label(apk.app.id) }
+            item { Label(t(S.signer), primary = true) }
+            item { Label(apk.app.signer.chunked(8).joinToString(" ").ltr()) }
+            item { Label(t(S.file_sha), primary = true) }
+            item { Label(apk.hash.chunked(8).joinToString(" ").ltr()) }
+            if (apk.permissions.isNotEmpty()) {
+                item { Label(t(S.permissions), primary = true) }
+                permissions.forEach { permission -> item { Label(permission) } }
+            }
+        }
+        managed != null && removingRepo -> WristList("remove-repository") {
+            item { Label(t(S.remove_repo, managed.title)) }
+            item { Chip(t(S.cancel), Icons.Rounded.Close, true) { removingRepo = false } }
+            item { Chip(t(S.remove), Icons.Rounded.DeleteOutline) { saveRepos(repos - managed) } }
+        }
+        managed != null -> WristList(managed.key) {
+            item { Label(managed.title, large = true) }
+            item { Label(managed.url.ltr()) }
+            library.errors[managed.key]?.let { issue -> item { Label(t(issue.label())) } }
+            library.dates[managed.key]?.let { date -> item { Label(t(S.checked, shortDate(date))) } }
+            item {
+                Chip(t(if (managed.enabled) S.disable else S.enable), Icons.Rounded.PowerSettingsNew, true) {
+                    saveRepos(repos.map { if (it == managed) it.copy(enabled = !it.enabled) else it })
+                }
+            }
+            if (managed != repos.firstOrNull()) item {
+                Chip(t(S.priority), Icons.Rounded.VerticalAlignTop) { saveRepos(listOf(managed) + (repos - managed)) }
+            }
+            item { Chip(t(S.remove), Icons.Rounded.DeleteOutline) { removingRepo = true } }
+            item { Label(t(S.fingerprint), primary = true) }
+            item { Label(managed.pin.chunked(8).joinToString(" ").ltr()) }
+            item { Chip(t(S.back), Icons.AutoMirrored.Rounded.ArrowBack) { selectedRepo = "" } }
+        }
+        else -> key(screen) {
+            when (screen) {
+                Screen.STORE -> WristList("main") {
+                    item { Label("F-WearDroid", large = true) }
+                    item {
+                        Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                            Bubble(Icons.Rounded.Search, t(S.search), true) { screen = Screen.SEARCH }
+                            Bubble(Icons.Rounded.SystemUpdateAlt, t(S.apps), badge = library.updates.size) { screen = Screen.APPS }
+                            Bubble(Icons.Rounded.Phonelink, t(S.phones)) { screen = Screen.PHONES }
+                        }
+                    }
+                    val sync = library.loading
+                    if (sync != null) item { ProgressLine(sync) }
+                    if (library.errors.isNotEmpty()) item { Label(t(library.errors.values.first().label())) }
+                    val native = library.rows.filter { it.support(Platform.WEAR) == Support.NATIVE }
+                    val more = library.rows.filter { it.support(Platform.WEAR) == Support.SUGGESTED }
+                    appItems(native, showDetail)
+                    if (library.ready && native.isEmpty() && more.isEmpty()) item { Label(t(S.empty_catalog)) }
+                    item { Chip(t(S.updates), Icons.Rounded.Update, count = library.updates.size) { screen = Screen.APPS } }
+                    item { Chip(t(S.repositories), Icons.Rounded.Dns) { screen = Screen.REPOS } }
+                    item { Chip(t(S.refresh), Icons.Rounded.Refresh) { engine.catalog.reload() } }
+                    if (more.isNotEmpty()) {
+                        item { Label(t(S.suggested), primary = true) }
+                        item { Label(t(S.untested)) }
+                        appItems(more, showDetail)
+                    }
+                }
+                Screen.SEARCH -> {
+                    val results = remember(query, library.rows, all) {
+                        library.rows.search(query).filter { all || it.support(Platform.WEAR) != Support.OTHER }
+                    }
+                    WristList("search") {
+                        item { Label(t(S.search), primary = true) }
+                        item { WristInput(query, t(S.search_hint)) { query = it } }
+                        item { Chip(t(S.all_apps), if (all) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked) {
+                            engine.showAll.value = !all
+                        } }
+                        if (all) item { Label(t(S.all_note)) }
+                        library.loading?.let { item { ProgressLine(it) } }
+                        if (results.isEmpty() && library.ready) item { Label(t(S.no_results)) }
+                        appItems(results, showDetail)
+                    }
+                }
+                Screen.DETAILS -> {
+                    val row = library.rows.firstOrNull { it.app.id == id }
+                    WristList(id) {
+                        if (row == null) item { Label(t(S.no_results)) }
+                        else {
+                            item { AppIcon(row, 43.dp) }
+                            item { Label(row.app.name, large = true) }
+                            item { Label(row.info()) }
+                            if (row.support(Platform.WEAR) != Support.NATIVE) item { Label(t(S.untested)) }
+                            if (row.installed == null || row.hasUpdate) item {
+                                Chip(t(if (row.hasUpdate) S.update else S.install), Icons.Rounded.FileDownload, true) { engine.download(row) }
+                            }
+                            if (row.installed != null) item { Chip(t(S.open), Icons.AutoMirrored.Rounded.OpenInNew, true) { context.openPackage(id) } }
+                            if (receipt?.packageId == id && receipt?.outcome == Outcome.INSTALLED) item { Label(t(S.success)) }
+                            item { Label(row.app.summary) }
+                            item { Label(row.repo.title + " · " + row.app.license, primary = true) }
+                            if (row.release.warnings.isNotEmpty()) item { Label(row.release.warnings.joinToString()) }
+                            item { Label(row.app.id) }
+                        }
+                        item { Chip(t(S.back), Icons.AutoMirrored.Rounded.Undo, onClick = back) }
+                    }
+                }
+                Screen.APPS -> WristList("apps") {
+                    item { Label(t(S.updates), large = true) }
+                    if (config.sources.repos.none { it.enabled }) item { Label(t(S.no_repos_note)) }
+                    else if (library.noUpdates(device))
+                        item { Label(t(S.no_updates)) }
+                    if (library.missingApps(device) && library.loading == null)
+                        item { Chip(t(S.full_index), Icons.Rounded.CloudDownload) { engine.catalog.complete() } }
+                    appItems(library.updates, showDetail)
+                    item { Chip(t(S.refresh), Icons.Rounded.Sync) { engine.refreshInventory(); engine.catalog.reload() } }
+                    item { Label(t(S.installed), primary = true) }
+                    if (device.installed.isEmpty()) item { Label(t(S.no_installed)) }
+                    items(device.installed.size) { i ->
+                        val app = device.installed[i]
+                        val row = library.rows.firstOrNull { it.app.id == app.id }
+                        if (row != null) AppChip(row) { showDetail(row) }
+                        else Chip(app.name, Icons.Rounded.Apps) { context.openPackage(app.id) }
+                    }
+                }
+                Screen.PHONES -> WristList("phones") {
+                    item { Label(t(S.phones), large = true) }
+                    item { Chip(t(S.add_phone), Icons.Rounded.QrCode, true) { manual = false; engine.invite() } }
+                    if (config.controllers.isEmpty()) item { Label(t(S.no_phones)) }
+                    items(config.controllers.size) { i ->
+                        val phone = config.controllers[i]
+                        if (confirmRemove == phone.pin) {
+                            Chip(t(S.unlink_question, phone.name + " · " + phone.pin.take(6)), Icons.Rounded.LinkOff, true) {
+                                engine.forget(phone.pin); confirmRemove = ""
+                            }
+                        } else Chip(phone.name + " · " + phone.pin.take(6), Icons.Rounded.Smartphone) { confirmRemove = phone.pin }
+                    }
+                    item { Chip(t(S.keep_connected), if (keep) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
+                        onClick = toggle) }
+                    item { Label(t(S.background_note)) }
+                    item { Label(address?.let { "$it:$LINK_PORT".ltr() } ?: t(S.offline)) }
+                    if (address == null) item { Chip(t(S.grant_settings), Icons.Rounded.Wifi) { context.openNetworkSettings() } }
+                    item { Chip(t(S.grant), Icons.Rounded.Settings, onClick = access) }
+                }
+                Screen.REPOS -> WristList("repos") {
+                    item { Label(t(S.repositories), large = true) }
+                    items(repos.size) { i ->
+                        val repo = repos[i]
+                        Chip(repo.title, if (repo.enabled) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked) {
+                            selectedRepo = repo.key
+                        }
+                    }
+                    if (repos.none { it.enabled }) item { Label(t(S.no_repos)) }
+                    item { Chip(t(S.add_repo), Icons.Rounded.Add) { screen = Screen.REPO_ADD } }
+                    if (repos.none { it.url == Repo.OFFICIAL.url }) item {
+                        Chip(t(S.restore), Icons.Rounded.Dns) { saveRepos(repos + Repo.OFFICIAL) }
+                    }
+                    item { Chip(t(S.refresh), Icons.Rounded.Sync) { engine.catalog.reload() } }
+                    item { Label(t(S.privacy)) }
+                    item { Label(t(S.credits)) }
+                    item { Chip(t(S.licenses), Icons.Rounded.Description) { screen = Screen.LICENSES } }
+                }
+                Screen.REPO_ADD -> {
+                    val editor = remember { LocalRepoEditor(engine) }
+                    WristList("add") {
+                        item { Label(t(S.add_repo), primary = true) }
+                        item { WristInput(editor.url, t(S.address)) { editor.url = it; editor.found = null } }
+                        item { WristInput(editor.pin, t(S.fingerprint_hint)) { editor.pin = it; editor.found = null } }
+                        if (editor.found == null) item { Chip(t(S.verify), Icons.Rounded.Verified, true) { editor.verify() } }
+                        if (editor.loading) item { CircularProgressIndicator(Modifier.size(24.dp)) }
+                        editor.found?.let { repo ->
+                            item { Label(t(S.repo_trust)) }
+                            item { Label(repo.pin.chunked(8).joinToString(" ").ltr()) }
+                            item { Chip(t(S.trust), Icons.Rounded.Add, true) {
+                                saveRepos(repos + repo); screen = Screen.REPOS
+                            } }
+                        }
+                    }
+                }
+                Screen.LICENSES -> LicenseReader(Platform.WEAR) { screen = Screen.REPOS }
+            }
+        }
+    }
+}
+
+@Composable private fun WristList(key: String, items: ScalingLazyListScope.() -> Unit) {
+    key(key) {
+        ScalingLazyColumn(Modifier.fillMaxSize(), state = rememberScalingLazyListState(initialCenterItemIndex = 0),
+            contentPadding = PaddingValues(start = 11.dp, end = 11.dp, top = 23.dp, bottom = 36.dp),
+            autoCentering = null, verticalArrangement = Arrangement.spacedBy(6.dp),
+            scalingParams = ScalingLazyColumnDefaults.scalingParams(edgeScale = .77f, edgeAlpha = .45f),
+            content = items)
+    }
+}
+
+@Composable private fun Label(text: String, primary: Boolean = false, large: Boolean = false) {
+    Text(text, Modifier.fillMaxWidth().padding(horizontal = 9.dp, vertical = 2.dp),
+        color = if (primary) Mint else if (large) Color.White else colors.onSurfaceVariant,
+        fontWeight = if (large || primary) FontWeight.SemiBold else FontWeight.Normal,
+        fontSize = if (large) 18.sp else 14.sp, lineHeight = if (large) 21.sp else 17.sp, textAlign = TextAlign.Center)
+}
+
+@Composable private fun Pin(pin: String) {
+    Text(pin.prettyPin(), color = Lime, fontSize = 29.sp, fontWeight = FontWeight.Bold)
+}
+
+@Composable private fun Bubble(icon: ImageVector, label: String, main: Boolean = false, badge: Int = 0, onClick: () -> Unit) {
+    Box(Modifier.size(46.dp).clip(CircleShape).background(if (main) Lime else colors.primaryContainer)
+        .clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Icon(icon, label, tint = if (main) Forest else Mint)
+        if (badge > 0) Box(Modifier.size(9.dp).align(Alignment.TopEnd).background(Lime, CircleShape))
+    }
+}
+
+@Composable private fun Chip(text: String, icon: ImageVector, primary: Boolean = false, count: Int = 0, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(if (primary) Lime else colors.surfaceContainerHigh)
+        .clickable(onClick = onClick).heightIn(min = 49.dp).padding(horizontal = 13.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Icon(icon, null, Modifier.size(20.dp), tint = if (primary) Forest else Mint)
+        Text(if (count > 0) "$text · $count" else text, fontSize = 14.sp, lineHeight = 16.sp,
+            color = if (primary) Forest else Color.White, fontWeight = FontWeight.Medium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+private fun ScalingLazyListScope.appItems(rows: List<Listing>, show: (Listing) -> Unit) {
+    items(rows.size) { i -> AppChip(rows[i]) { show(rows[i]) } }
+}
+
+@Composable private fun AppChip(row: Listing, click: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(29.dp)).background(colors.surfaceContainer)
+        .clickable(onClick = click).heightIn(min = 54.dp).padding(horizontal = 12.dp, vertical = 7.dp),
+        horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
+        AppIcon(row, 33.dp)
+        Column(Modifier.weight(1f)) {
+            Text(row.app.name, fontSize = if (row.app.name.length > 12 && ' ' !in row.app.name) 12.sp else 14.sp,
+                lineHeight = 16.sp, fontWeight = FontWeight.Medium, maxLines = 2,
+                overflow = TextOverflow.Ellipsis)
+            Text(if (row.hasUpdate) t(S.update) else if (row.installed != null) t(S.up_to_date) else bytes(row.release.file.bytes),
+                color = Mint, fontSize = 12.sp, lineHeight = 15.sp)
+        }
+    }
+}
+
+@Composable private fun WristInput(value: String, hint: String, update: (String) -> Unit) {
+    val focus = LocalFocusManager.current
+    BasicTextField(value, update, modifier = Modifier.fillMaxWidth().clip(CircleShape).background(colors.primaryContainer)
+        .padding(horizontal = 14.dp, vertical = 14.dp), singleLine = true,
+        cursorBrush = SolidColor(Lime), textStyle = TextStyle(color = Color.White, fontSize = 15.sp),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
+        decorationBox = { input -> Box { if (value.isBlank()) Text(hint, fontSize = 13.sp, color = Mint, maxLines = 1); input() } })
+}

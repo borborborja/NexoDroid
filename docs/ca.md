@@ -1,0 +1,53 @@
+# F-WearDroid
+
+[English](../README.md) · [Español](es.md) · [Compilació](build.md) · [Proves](testing.md)
+
+Explora F-Droid, instal·la APK i actualitza les aplicacions del rellotge Wear OS i d’Android TV. Pots gestionar tots dos dispositius des del mòbil o fer servir la botiga al rellotge i al televisor.
+
+<table>
+  <tr>
+    <td width="28%" rowspan="2" align="center"><img src="images/phone-ca.png" alt="F-WearDroid en català al mòbil"></td>
+    <td align="center"><img src="images/tv-ca.png" alt="Catàleg d’aplicacions a Android TV"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/watch-ca.png" width="38%" alt="Aplicacions al dia al rellotge"></td>
+  </tr>
+</table>
+
+## Comença pel mòbil
+
+Instal·la **F-WearDroid-0.1.0-phone.apk** en un telèfon amb Android 8 o posterior. Inclou els dos instal·ladors. També pots [compilar l’aplicació](build.md). El rellotge ha de tenir Android API 28 o superior i el televisor Android TV o Google TV amb API 26 o superior. Les opcions de depuració i l’instal·lador del sistema depenen del fabricant.
+
+1. Connecta el mòbil i el rellotge o televisor a la mateixa xarxa wifi de confiança. Mantén les pantalles enceses. Toca **Vincula un dispositiu** i tria **Wear OS** o **Android TV**.
+2. Al rellotge, obre **Configuració → Sistema → Informació → Versions** i toca set vegades el número de compilació. Als Galaxy Watch, busca la versió del programari. Al televisor, ves a **Configuració → Sistema → Informació** i prem set vegades la compilació d’Android TV amb el comandament.
+3. A les opcions de desenvolupador, activa la depuració ADB si hi apareix i la depuració sense fil. Autoritza només la teva xarxa.
+4. Al mòbil, tria **Vincula per wifi**. A la pantalla de depuració sense fil del receptor, tria l’opció per vincular un dispositiu nou. Comprova l’adreça IP i el port suggerits o escriu-los. Introdueix al mòbil el codi de sis xifres que et mostra Android.
+5. Torna a la pantalla principal de depuració sense fil i introdueix el port de connexió. És diferent del port de vinculació. Si el rellotge amaga el permís per instal·lar aplicacions, pots activar **Permet sol·licitar instal·lacions**. Continuaràs confirmant cada instal·lació.
+6. Prem **Instal·la i vincula**. El primer telèfon queda vinculat automàticament. **Desactiva ADB i la depuració sense fil** tan bon punt acabis. La gestió habitual es fa per la xarxa local.
+
+ADB dona un accés ampli al dispositiu. Utilitza’l només en equips propis. Si el fabricant no ofereix depuració per wifi, pots instal·lar a mà l’APK de rellotge o televisor i seguir els passos del QR.
+
+## Comparteix un receptor entre diversos mòbils
+
+Al rellotge o al televisor, obre **Telèfons vinculats → Afegeix un telèfon**. Al mòbil nou, prem **Vincula un dispositiu → Escaneja el codi QR**. També pots obrir una imatge del QR o introduir l’adreça i el codi a mà. Al rellotge, toca la icona del teclat sota el QR per veure’ls.
+
+Compara el PIN que apareix a les dues pantalles. Si coincideix i has iniciat la petició, confirma-la al receptor. El QR dura dos minuts i només es pot fer servir un cop. Tens un minut per confirmar el PIN. No cal tornar a activar ADB.
+
+Per treure l’accés d’un mòbil, selecciona’l a **Telèfons vinculats** del receptor. Els altres mòbils continuaran vinculats. Si has oblidat el dispositiu al telèfon mentre estava fora de línia, revoca també el telèfon al receptor.
+
+## Aplicacions i repositoris
+
+- Cada dispositiu té la seva llista de repositoris. Els telèfons que el gestionen en comparteixen els canvis. Afegeix una URL HTTPS compatible amb F-Droid v2 o escaneja el codi QR. Comprova l’empremta SHA-256 publicada pel responsable abans de confiar-hi. També pots canviar-ne l’ordre, desactivar-los o eliminar-los.
+- A **Explora**, filtra per repositori o categoria. El catàleg inicial inclou [Immich Wear](https://f-droid.org/packages/fi.nikosavola.immichwear/), [ClockifyWearOS](https://f-droid.org/packages/fi.nikosavola.clockifywear.fdroid/) i [GlucoWatch](https://f-droid.org/packages/io.github.antonkulaga.glucowatch/). Les aplicacions que només mostren captures del rellotge poden necessitar un APK diferent.
+- A **Les meves apps**, sincronitza les dades per veure les actualitzacions disponibles. Tria **Consulta el catàleg complet** per comprovar altres aplicacions instal·lades. La primera baixada de l’índex complet pot ocupar desenes de megabytes. Si el repositori ho permet i la memòria cau es conserva, les properes baixades poden incloure només els canvis signats.
+- Per enviar un fitxer local, tria **Les meves apps → Tria un APK**. També pots triar l’arxiu a Baixades i tocar **Comparteix → F-WearDroid**. Cal un únic APK signat i autònom de fins a 512 MiB. No s’admeten paquets dividits, XAPK ni AAB.
+- Revisa l’aplicació rebuda i confirma la instal·lació al rellotge o al televisor. Si Android t’ho demana, autoritza F-WearDroid a instal·lar aplicacions desconegudes i torna a la pantalla de revisió.
+- Obre F-WearDroid al receptor per gestionar-lo. **Mantén la connexió** permet que continuï disponible en segon pla. Consumeix més bateria i s’ha de tornar a activar després d’un reinici.
+
+## Privacitat i llicència
+
+No cal cap compte. Els mòbils autoritzats poden veure les aplicacions instal·lades i canviar els repositoris. Els repositoris reben les peticions dels índexs, les imatges i els APK. Consulta els detalls de [privacitat](../PRIVACY.md) i [seguretat](../SECURITY.md).
+
+La versió 0.1.0 s’ha provat en emuladors. Encara cal validar-la en dispositius físics de diferents marques. La interfície és disponible en 20 idiomes i les descripcions externes depenen del repositori.
+
+El treball original es dedica al domini públic mitjançant [CC0](../LICENSE) en la mesura que permet la llei. Les dependències i els recursos de tercers conserven les seves [llicències](../THIRD_PARTY_NOTICES.md).

@@ -1,0 +1,67 @@
+# F-WearDroid
+
+[English](../README.md) · [Català](ca.md) · [Compilación](build.md) · [Pruebas](testing.md)
+
+Busca, instala y actualiza apps de F-Droid en tu reloj Wear OS o en Android TV. Puedes hacerlo desde el móvil o directamente con la pantalla del reloj y el mando de la tele.
+
+<table>
+  <tr>
+    <td width="33%"><img src="images/phone-es.png" alt="Inicio de F-WearDroid en castellano"></td>
+    <td width="33%"><img src="images/devices-es.png" alt="El teléfono gestiona un reloj y un televisor"></td>
+    <td width="33%"><img src="images/watch-apps-es.png" alt="Apps que ya están instaladas en el reloj"></td>
+  </tr>
+</table>
+
+## Qué instalar
+
+Empieza por **F-WearDroid-0.1.0-phone.apk** en un móvil con Android 8 o posterior. El paquete lleva dentro las versiones de Wear OS y Android TV. Puedes [compilarlo](build.md) usando el código del repositorio. Los APK independientes del reloj y la tele sirven para instalaciones manuales.
+
+El reloj necesita Android API 28 o posterior y la tele Android TV o Google TV con API 26 o posterior. La instalación guiada depende de las opciones de depuración del fabricante. Para instalar otras apps, el dispositivo necesita un instalador de paquetes accesible.
+
+## Primera instalación desde el móvil
+
+1. Conecta el móvil y el reloj o la tele a la misma wifi de confianza. Mantén las pantallas encendidas. Pulsa **Vincular dispositivo** en el móvil y elige **Wear OS** o **Android TV**.
+2. En un reloj, abre **Ajustes → Sistema → Información → Versiones** y pulsa siete veces **Número de compilación**. En Galaxy Watch busca la versión de software en la información del reloj. En una tele, abre **Ajustes → Sistema → Información** y pulsa siete veces la compilación de Android TV con el mando. Los nombres varían según el modelo.
+3. En **Opciones de desarrollador**, activa la depuración ADB si aparece y la depuración inalámbrica. Autoriza solo tu red.
+4. En el móvil elige **Emparejar por wifi**. En el reloj o la tele abre **Depuración inalámbrica → Vincular nuevo dispositivo**. Comprueba la IP y el puerto detectados o introdúcelos a mano. Escribe el código de seis cifras de Android en el móvil.
+5. Regresa a la pantalla principal de **Depuración inalámbrica**. Introduce el **puerto de conexión**, distinto del de vinculación. Si el fabricante oculta el permiso de instalación en el reloj, puedes marcar **Permitir solicitar instalaciones**. Seguirás confirmando cada instalación.
+6. Pulsa **Instalar y vincular**. El primer teléfono queda registrado. **Desactiva ADB y la depuración inalámbrica al terminar**. La app conserva el vínculo por la red local.
+
+ADB da acceso amplio al dispositivo. Úsalo solo en tus equipos. Algunos modelos antiguos ofrecen ADB por red clásico, a menudo en el puerto 5555. Úsalo únicamente si el dispositivo ofrece ese modo y en una red privada de confianza. Si la depuración inalámbrica no está disponible, instala manualmente el APK correspondiente y sigue el apartado del QR.
+
+## Añadir otro teléfono
+
+En el receptor abre **Teléfonos vinculados → Añadir teléfono**. En un reloj encontrarás esta sección en el icono de dispositivos. En el otro móvil elige **Vincular dispositivo → Escanear QR**. También puedes abrir una imagen del QR o introducir la dirección y el código a mano. El icono del teclado bajo el QR del reloj muestra esos datos.
+
+**Compara el PIN que aparece después en ambas pantallas**. Si coincide y has iniciado tú la solicitud, confirma en el reloj o la tele. El QR dura dos minutos y solo sirve una vez. La confirmación posterior caduca al cabo de un minuto. No necesitas volver a activar ADB.
+
+<p align="center"><img src="images/watch-qr.png" width="25%" alt="QR temporal en un reloj redondo"> <img src="images/compare-tv.png" width="69%" alt="Comparación del PIN en Android TV, con un código de ejemplo ya caducado"></p>
+
+Cada teléfono tiene su propia autorización. Para retirar el acceso a uno, selecciónalo en **Teléfonos vinculados** y confirma. Si lo has olvidado en el móvil mientras estaba sin conexión, revoca el teléfono también en el receptor.
+
+## Usar la tienda
+
+- En **Dispositivos** puedes cambiar de reloj o tele, ponerle un nombre local y corregir su dirección si cambia la red. Abre F-WearDroid en el receptor para gestionarlo. Si prefieres que siga disponible en segundo plano, activa **Mantener conexión**. Consume más batería y tendrás que activarlo de nuevo tras reiniciar.
+- En **Explorar** busca por nombre o identificador y filtra por repositorio o categoría. El catálogo inicial encontró [Immich Wear](https://f-droid.org/packages/fi.nikosavola.immichwear/), [ClockifyWearOS](https://f-droid.org/packages/fi.nikosavola.clockifywear.fdroid/) y [GlucoWatch](https://f-droid.org/packages/io.github.antonkulaga.glucowatch/) con la función de reloj declarada. Las apps con capturas para esa pantalla se muestran aparte. Algunas necesitan otro APK.
+- En **Mis apps** verás las instaladas y las actualizaciones compatibles. Sincroniza para comprobar cambios. Usa **Consultar el catálogo completo** para buscar actualizaciones de otras apps instaladas. La primera descarga completa puede ocupar decenas de megabytes. Las siguientes pueden descargar solo los cambios firmados si el repositorio los ofrece y se conserva la caché.
+- En **Repos** añade la URL HTTPS de un repositorio F-Droid v2 o escanea su QR. Contrasta la huella SHA-256 con la publicada por su responsable antes de pulsar **Confiar y añadir**. El orden, las altas y las bajas se aplican al dispositivo seleccionado y se comparten con sus teléfonos. Si alguien ha cambiado la lista, sincroniza y revisa los cambios.
+- Para un archivo local elige **Mis apps → Elegir un APK** o el botón de archivo junto al selector de dispositivo. También puedes seleccionar el archivo en Descargas y tocar **Compartir → F-WearDroid**. Se admite un APK firmado e independiente de hasta 512 MiB. No se admiten conjuntos de APK divididos, XAPK ni AAB. Revisa el destino, la firma y los permisos.
+- Confirma cada solicitud en el reloj o tele y luego en el instalador de Android. Si Android lo pide, permite a F-WearDroid instalar apps desconocidas y vuelve a la revisión. Para desinstalar una app usa los ajustes de Android.
+
+<table>
+  <tr>
+    <td width="28%" rowspan="2"><img src="images/apk-es.png" alt="Destino del APK, huella y permisos en castellano antes del envío"></td>
+    <td align="center"><img src="images/tv-es.png" alt="Tienda en Android TV en castellano"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/watch-es.png" width="36%" alt="Tienda en el reloj en castellano"></td>
+  </tr>
+</table>
+
+## Privacidad y estado del proyecto
+
+No se necesita cuenta. Los móviles vinculados pueden consultar las apps instaladas y cambiar los repositorios. Los servidores de los repositorios reciben las peticiones de catálogos, imágenes y descargas. La búsqueda se hace en el dispositivo. Consulta [privacidad](../PRIVACY.md) y [seguridad](../SECURITY.md).
+
+La 0.1.0 es una primera versión de pruebas verificada en emuladores. Falta validar los menús, permisos y comportamiento de batería en dispositivos físicos de diferentes marcas. La interfaz incluye 20 idiomas. Los textos de terceros dependen de cada repositorio.
+
+El trabajo original se dedica al dominio público mediante [CC0](../LICENSE) en la medida permitida por la ley. Las dependencias y los recursos de terceros conservan sus [licencias](../THIRD_PARTY_NOTICES.md).

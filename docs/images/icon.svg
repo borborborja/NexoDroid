@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108" role="img" aria-label="F-WearDroid">
+  <rect width="108" height="108" rx="33" fill="#143d34"/>
+  <path fill="#ade6d0" d="M41 21H67L71 35H37ZM37 73H71L67 87H41Z"/>
+  <rect x="28" y="30" width="52" height="48" rx="14" fill="#c5f58b" stroke="#142e2a" stroke-width="4"/>
+  <path fill="none" stroke="#13332c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M54 42V63M44 54L54 64L64 54"/>
+</svg>
